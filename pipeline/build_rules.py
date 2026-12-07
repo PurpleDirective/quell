@@ -48,6 +48,9 @@ LIST_URLS = [
     "https://secure.fanboy.co.nz/fanboy-cookiemonster.txt",
     "https://ublockorigin.github.io/uAssetsCDN/thirdparties/easylist-cookies.txt",
 ]
+# Distinct exit status for "every mirror refused or timed out". The weekly workflow treats it
+# as a warning (keeps the last good rules); every other failure stays a hard failure.
+EXIT_SOURCE_UNREACHABLE = 75
 ROOT = Path(__file__).resolve().parent.parent
 RULES_DIR = ROOT / "extension" / "rules"
 
@@ -205,7 +208,8 @@ def main():
         except Exception as e:
             print(f"  failed: {e}")
     if text is None:
-        sys.exit("FATAL: no list source reachable")
+        print("FATAL: no list source reachable", file=sys.stderr)
+        sys.exit(EXIT_SOURCE_UNREACHABLE)
 
     net, generic, domains, stats = parse(text.splitlines())
 
@@ -417,7 +421,8 @@ def build_popups():
     for cat, urls in POPUP_SOURCES.items():
         text = fetch_first(urls)
         if text is None:
-            sys.exit(f"FATAL: no source reachable for pop-ups/{cat}")
+            print(f"FATAL: no source reachable for pop-ups/{cat}", file=sys.stderr)
+            sys.exit(EXIT_SOURCE_UNREACHABLE)
         out[cat] = build_popup_category(cat, text)
         if len(out[cat]["generic"]) < POPUP_FLOORS[cat]:
             sys.exit(f"FATAL: pop-ups/{cat} suspiciously small "

@@ -39,7 +39,17 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Regenerate rules
-        run: python3 pipeline/build_rules.py
+        # A blocked or down list host must not turn the job red forever: exit 75 means no mirror
+        # answered, so keep the rules already in the repo and say so. Any other failure (a format
+        # change upstream, a too-small output) still fails the job.
+        run: |
+          rc=0
+          python3 pipeline/build_rules.py || rc=$?
+          if [ "$rc" -eq 75 ]; then
+            echo "::warning title=Rules refresh skipped::No EasyList mirror was reachable from this runner; keeping the last good rules in extension/rules. Next run is next Monday, or run the workflow by hand."
+            exit 0
+          fi
+          exit "$rc"
 
       - name: Breakage reports (last 7 days)
         env:
@@ -63,7 +73,7 @@ jobs:
           git push -u origin "$BR"
           # POST /repos/{repo}/pulls — what `gh pr create` calls. urlopen raises on any non-2xx, failing the step.
           BR="$BR" TITLE="chore(quell): weekly cookie-rules refresh $(date +%Y-%m-%d)" python3 - <<'PY'
-          import json, os, urllib.request
+          import json, os, urllib.error, urllib.request
           body = ("Automated EasyList regeneration (Cookie List + the pop-ups annoyance lists) "
                   "(pipeline/build_rules.py). Review the diff stats, run tests/run.sh "
                   "locally, and bump the extension version before any store release. Not auto-merged "
@@ -75,6 +85,18 @@ jobs:
               headers={"Authorization": f"Bearer {os.environ['GH_TOKEN']}",
                        "Accept": "application/vnd.github+json"},
               method="POST")
-          with urllib.request.urlopen(req, timeout=60) as r:
-              print("opened", json.load(r)["html_url"])
+          try:
+              with urllib.request.urlopen(req, timeout=60) as r:
+                  print("opened", json.load(r)["html_url"])
+          except urllib.error.HTTPError as e:
+              if e.code != 403:
+                  raise
+              # The refresh branch is already pushed, so nothing is lost. 403 here means the
+              # repository setting "Allow GitHub Actions to create and approve pull requests"
+              # is off (the workflow-permissions API reports can_approve_pull_request_reviews=false).
+              repo = os.environ["GITHUB_REPOSITORY"]
+              print(f"::warning title=Refresh PR not opened::GitHub refused PR creation (403). "
+                    f"Branch {os.environ['BR']} is pushed; open the PR by hand: "
+                    f"https://github.com/{repo}/pull/new/{os.environ['BR']} "
+                    f"(or turn on Settings > Actions > Allow GitHub Actions to create pull requests).")
           PY
