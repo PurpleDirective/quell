@@ -48,6 +48,9 @@ LIST_URLS = [
     "https://secure.fanboy.co.nz/fanboy-cookiemonster.txt",
     "https://ublockorigin.github.io/uAssetsCDN/thirdparties/easylist-cookies.txt",
 ]
+# Distinct exit status for "every mirror refused or timed out". The weekly workflow treats it
+# as a warning (keeps the last good rules); every other failure stays a hard failure.
+EXIT_SOURCE_UNREACHABLE = 75
 ROOT = Path(__file__).resolve().parent.parent
 RULES_DIR = ROOT / "extension" / "rules"
 
@@ -194,6 +197,7 @@ def parse(lines):
 
 
 def main():
+    """Fetch + build the cookie rules. Returns {filename: text}; writes nothing."""
     text = None
     for url in LIST_URLS:
         print(f"fetching {url}")
@@ -205,7 +209,8 @@ def main():
         except Exception as e:
             print(f"  failed: {e}")
     if text is None:
-        sys.exit("FATAL: no list source reachable")
+        print("FATAL: no list source reachable", file=sys.stderr)
+        sys.exit(EXIT_SOURCE_UNREACHABLE)
 
     net, generic, domains, stats = parse(text.splitlines())
 
@@ -222,17 +227,11 @@ def main():
 
     rules = [{"id": i + 1, "priority": 1, "action": {"type": "block"}, "condition": c}
              for i, c in enumerate(net)]
-    (RULES_DIR / "cookie-cmp-easylist.json").write_text(
-        json.dumps(rules, separators=(",", ":")) + "\n")
-
-    (RULES_DIR / "cookie-generic.css").write_text(generic_css(generic))
-
-    (RULES_DIR / "cookie-domains.json").write_text(
-        json.dumps(domains, separators=(",", ":")) + "\n")
-
-    for f in ("cookie-cmp-easylist.json", "cookie-generic.css", "cookie-domains.json"):
-        kb = (RULES_DIR / f).stat().st_size // 1024
-        print(f"  wrote extension/rules/{f} ({kb} KB)")
+    return {
+        "cookie-cmp-easylist.json": json.dumps(rules, separators=(",", ":")) + "\n",
+        "cookie-generic.css": generic_css(generic),
+        "cookie-domains.json": json.dumps(domains, separators=(",", ":")) + "\n",
+    }
 
 
 # --------------------------------------------------------------------------
@@ -413,18 +412,18 @@ def build_popup_category(cat, text):
 
 
 def build_popups():
+    """Fetch + build the pop-ups rules. Returns {filename: text}; writes nothing."""
     out = {}
     for cat, urls in POPUP_SOURCES.items():
         text = fetch_first(urls)
         if text is None:
-            sys.exit(f"FATAL: no source reachable for pop-ups/{cat}")
+            print(f"FATAL: no source reachable for pop-ups/{cat}", file=sys.stderr)
+            sys.exit(EXIT_SOURCE_UNREACHABLE)
         out[cat] = build_popup_category(cat, text)
         if len(out[cat]["generic"]) < POPUP_FLOORS[cat]:
             sys.exit(f"FATAL: pop-ups/{cat} suspiciously small "
                      f"({len(out[cat]['generic'])} < {POPUP_FLOORS[cat]}) — not writing.")
-    (RULES_DIR / "popups.json").write_text(json.dumps(out, separators=(",", ":"), sort_keys=True) + "\n")
-    kb = (RULES_DIR / "popups.json").stat().st_size // 1024
-    print(f"  wrote extension/rules/popups.json ({kb} KB)")
+    return {"popups.json": json.dumps(out, separators=(",", ":"), sort_keys=True) + "\n"}
 
 
 # --------------------------------------------------------------------------
@@ -497,17 +496,28 @@ def links_ruleset():
 
 
 def build_links():
+    """No network. Returns {filename: text}; writes nothing."""
     rules = links_ruleset()
-    (RULES_DIR / "links-clean.json").write_text(json.dumps(rules, separators=(",", ":")) + "\n")
-    print(f"  wrote extension/rules/links-clean.json ({len(rules)} rules, "
-          f"{len(LINK_TRACKING_PARAMS)} tracking parameters)")
+    print(f"  links-clean.json: {len(rules)} rules, {len(LINK_TRACKING_PARAMS)} tracking parameters")
+    return {"links-clean.json": json.dumps(rules, separators=(",", ":")) + "\n"}
+
+
+def write_all(outputs):
+    for name, text in outputs.items():
+        (RULES_DIR / name).write_text(text)
+        print(f"  wrote extension/rules/{name} ({len(text.encode()) // 1024} KB)")
 
 
 if __name__ == "__main__":
     only = sys.argv[1] if len(sys.argv) > 1 else "all"
+    # Build EVERYTHING in memory first and write only once every part succeeded, so a
+    # source that is down or a failed sanity floor can never leave a mixed set of files.
+    # (Exit 75 therefore always means: no file was written, the last good rules stand.)
+    outputs = {}
     if only in ("all", "cookies"):
-        main()
+        outputs.update(main())
     if only in ("all", "popups"):
-        build_popups()
+        outputs.update(build_popups())
     if only in ("all", "links"):
-        build_links()
+        outputs.update(build_links())
+    write_all(outputs)
