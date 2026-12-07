@@ -73,7 +73,7 @@ jobs:
           git push -u origin "$BR"
           # POST /repos/{repo}/pulls — what `gh pr create` calls. urlopen raises on any non-2xx, failing the step.
           BR="$BR" TITLE="chore(quell): weekly cookie-rules refresh $(date +%Y-%m-%d)" python3 - <<'PY'
-          import json, os, urllib.error, urllib.request
+          import json, os, sys, urllib.error, urllib.request
           body = ("Automated EasyList regeneration (Cookie List + the pop-ups annoyance lists) "
                   "(pipeline/build_rules.py). Review the diff stats, run tests/run.sh "
                   "locally, and bump the extension version before any store release. Not auto-merged "
@@ -89,14 +89,21 @@ jobs:
               with urllib.request.urlopen(req, timeout=60) as r:
                   print("opened", json.load(r)["html_url"])
           except urllib.error.HTTPError as e:
-              if e.code != 403:
+              detail = e.read().decode("utf-8", "replace")
+              if e.code != 403 or "not permitted to create or approve pull requests" not in detail:
+                  print(f"::error title=PR creation failed::HTTP {e.code}: {detail[:500]}")
                   raise
-              # The refresh branch is already pushed, so nothing is lost. 403 here means the
-              # repository setting "Allow GitHub Actions to create and approve pull requests"
-              # is off (the workflow-permissions API reports can_approve_pull_request_reviews=false).
+              # The refresh branch is already pushed, so the rules are not lost, but the job stays RED
+              # until the repository setting is on (Settings > Actions > General > Workflow permissions >
+              # "Allow GitHub Actions to create and approve pull requests").
               repo = os.environ["GITHUB_REPOSITORY"]
-              print(f"::warning title=Refresh PR not opened::GitHub refused PR creation (403). "
-                    f"Branch {os.environ['BR']} is pushed; open the PR by hand: "
-                    f"https://github.com/{repo}/pull/new/{os.environ['BR']} "
-                    f"(or turn on Settings > Actions > Allow GitHub Actions to create pull requests).")
+              url = f"https://github.com/{repo}/pull/new/{os.environ['BR']}"
+              msg = (f"GitHub refused PR creation: Actions is not permitted to create or approve pull "
+                     f"requests. Branch {os.environ['BR']} is pushed; open the PR by hand: {url} "
+                     f"(or turn on Settings > Actions > General > Allow GitHub Actions to create and "
+                     f"approve pull requests).")
+              print(f"::error title=Refresh PR not opened::{msg}")
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+                  f.write(f"### Refresh PR not opened\n\n{msg}\n")
+              sys.exit(1)
           PY
