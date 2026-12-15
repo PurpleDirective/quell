@@ -1,4 +1,4 @@
-# Quell — store listings (v0.7.5)
+# Quell — store listings (v0.7.6)
 
 Build with `pipeline/package.sh`:
 
