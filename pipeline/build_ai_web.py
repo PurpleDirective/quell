@@ -72,7 +72,7 @@ def cosmetic(src):
     for c in src["cosmetic"]:
         hide = c["hide"]
         sel = [hide[len("ancestor:"):]] if hide.startswith("ancestor:") else list(c["selectors"])
-        rule = {"id": c["id"], "g": c["group"], "h": c["hosts"], "sel": sel, "what": c["what"]}
+        rule = {"id": c["id"], "g": c["group"], "h": c["hosts"], "sel": sel, "what": c.get("label") or c["what"]}  # what the popup shows: the short label
         if c.get("text"):  # a heading found by its exact words (no stable selector exists)
             rule["t"] = c["text"]
         out.append(rule)

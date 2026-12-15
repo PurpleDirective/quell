@@ -7,8 +7,8 @@
 
   const ITEMS = {
     youtube: [
-      { id: 'a1', kind: 'ai-web', label: '"Ask YouTube" button in the search box', detail: 'Hidden on this page' },
-      { id: 'a2', kind: 'ai-web', label: '"Ask" button next to like and share', detail: 'Hidden on this page' },
+      { id: 'a1', kind: 'ai-web', label: 'Ask YouTube button', detail: 'Hidden on this page' },
+      { id: 'a2', kind: 'ai-web', label: 'Ask button', detail: 'Hidden on this page' },
       { id: 'c1', kind: 'cookie', label: 'Cookie banner', detail: 'Rejected optional cookies' },
     ],
     many: [

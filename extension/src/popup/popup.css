@@ -38,7 +38,9 @@
 [hidden] { display: none !important; }
 html { background: var(--bg); }
 body {
-  margin: 0; width: 360px; height: 560px; overflow: hidden;
+  /* Sized to what it holds, up to the 560 px the browser allows, so a short
+     state (paused, nothing to hide) has no empty band under it. */
+  margin: 0; width: 360px; max-height: 560px; overflow: hidden;
   background-color: var(--bg); background-image: var(--surface);
   color: var(--text); font: 400 13px/1.4 var(--sans);
 }
@@ -49,7 +51,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 * { transition-property: background-color, border-color, color, opacity, transform; transition-duration: .16s; transition-timing-function: ease; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 
-.popup { height: 100%; display: flex; flex-direction: column; overflow: hidden; }
+.popup { max-height: 560px; display: flex; flex-direction: column; overflow: hidden; }
 body.page { height: auto; min-height: 560px; overflow: visible; margin: 24px auto; border: 1px solid var(--card-b); border-radius: 16px; }
 body.page .popup { min-height: 560px; overflow: visible; }
 
@@ -106,10 +108,10 @@ main { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 0 
 .ic-btn:hover, .ic-btn[aria-expanded=true] { color: var(--text); }
 
 /* ---- hidden on this page ---- */
-.items { padding: 4px 16px 2px; }
+.items { padding: 2px 16px 0; }
 .items ul { list-style: none; margin: 0; padding: 0; }
 .item + .item { border-top: 1px solid var(--line); }
-.line { display: flex; align-items: center; gap: 12px; min-height: 36px; padding: 4px 0; }
+.line { display: flex; align-items: center; gap: 12px; min-height: 36px; padding: 2px 0; }
 .ii { width: 16px; height: 16px; display: grid; place-items: center; flex: none; color: var(--accent); }
 .il { flex: 1; display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
 /* One line per item, the full name on hover, so long names (YouTube's) never
@@ -134,6 +136,8 @@ main { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 0 
 .mi { display: block; width: 100%; text-align: left; background: none; border: 0; border-radius: 6px; padding: 8px 12px; font-size: 13px; }
 .mi:hover { background: var(--hover); }
 .pause { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
+.pause #pauseBtn { flex: 1; }
+.pause select.mode { flex: 1; font-size: 13px; font-weight: 600; padding: 0 10px; max-width: none; }
 .pause .for { color: var(--muted); font-size: 12px; }
 .site .opts { margin: 8px 0 0; }
 
@@ -150,10 +154,12 @@ main { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 0 
 .rsin:checked ~ .gly path { fill: var(--accent); }
 .rt { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; }
 .rt b { font-weight: 600; font-size: 13px; }
-.rt small { color: var(--muted); font-size: 12px; }
+.rt small { color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .fstate { font-size: 12px; min-width: 24px; text-align: right; color: var(--muted); }
 .rsin:checked ~ .fstate::after { content: 'On'; }
 .rsin:not(:checked) ~ .fstate::after { content: 'Off'; }
+/* Quell off: every row reads Off. Each keeps its saved choice and comes back with the moon. */
+.is-off .rsin ~ .fstate::after { content: 'Off'; }
 .rsin:disabled { cursor: default; }
 .rs:has(.rsin:disabled), .xp:disabled { opacity: .55; cursor: default; }
 .xp { background: none; border: 0; color: var(--muted); width: 32px; height: 32px; display: grid; place-items: center; border-radius: 8px; flex: none; }

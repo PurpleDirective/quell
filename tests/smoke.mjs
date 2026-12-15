@@ -3726,7 +3726,7 @@ console.log('Popup (Moonlit) — height, hidden list, Peek and Undo, first run, 
     await p.click('#pauseBtn');
     await p.waitForTimeout(500);
     ok(JSON.stringify((await sw.evaluate(() => QuellSettings.get({ aiAllowlist: [] }))).aiAllowlist) === '["www.google.com"]', 'Pause here (Always) puts the site in the same allowlist "Keep AI on this site" uses');
-    ok(/Paused on google\.com/.test(await p.evaluate(() => document.getElementById('pageStatus').textContent)) && await p.evaluate(() => document.getElementById('app').dataset.state) === 'paused', 'the popup reads paused');
+    ok(/Paused here/.test(await p.evaluate(() => document.getElementById('pageStatus').textContent)) && /google\.com · until you resume/.test(await p.evaluate(() => document.getElementById('subLine').textContent)) && await p.evaluate(() => document.getElementById('app').dataset.state) === 'paused', 'the popup reads paused');
     await g.waitForFunction(() => getComputedStyle(document.getElementById('ai-block')).display !== 'none', null, { timeout: 10000 }).catch(() => {});
     ok(await shownG('ai-block') && await organicAll(), 'the page is as Google serves it while paused');
     ok(await p.evaluate(() => window.__tracked.some((m) => m.name === 'pause')), 'pause is tracked');

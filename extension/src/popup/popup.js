@@ -299,9 +299,9 @@ function renderHero(s) {
     copy.textContent = both ? 'Quell is already quieting search, cookie banners and pop-ups. Help improve it with anonymous counts, or leave that off.'
       : 'It hides AI answers in search. Want it to quiet cookie banners and pop-ups too?';
   } else if (paused) {
-    h.textContent = `Paused on ${host.replace(/^www\./, '')}`;
+    h.textContent = 'Paused here';
     const until = s.sitePauses?.[host]?.until;
-    sub.textContent = until > 0 ? `Until ${timeWord(until)}` : 'Until you resume';
+    sub.textContent = `${host.replace(/^www\./, '')} · ${until > 0 ? `until ${timeWord(until)}` : 'until you resume'}`;
   } else if (!s.enabled) {
     h.textContent = 'Quell is off.';
     sub.textContent = 'Nothing is hidden anywhere. Click the moon to turn it on.';
@@ -396,7 +396,8 @@ async function onUndo(it, on) {
 function rowStatus(kind, s, paused) {
   const on = kind === 'search' ? s.aiEnabled : kind === 'cookie' ? s.cookieEnabled : s.popupsEnabled;
   if (!s.enabled) return 'Quell is off';
-  if (!on) return 'Off';
+  // Off: say what turning it on does (the Off is already on the right).
+  if (!on) return { search: 'Hides AI answers in search', cookie: 'Hides cookie notices', popup: 'Hides sign-up and chat pop-ups' }[kind];
   if (paused) return 'Paused here';
   const mine = tab.items.filter((i) => i.kind === kind && !i.kept);
   const nowhere = { search: 'On for search pages', cookie: 'On for other pages', popup: 'On for other pages' }[kind];
@@ -412,7 +413,7 @@ function rowStatus(kind, s, paused) {
 // blocks are counted per tab (declarativeNetRequest.getMatchedRules, see netBlockedFor).
 function aiWebStatus(s, paused) {
   if (!s.enabled) return 'Quell is off';
-  if (!s.aiWebOn) return 'Off';
+  if (!s.aiWebOn) return 'Hides AI buttons on websites';
   if (paused) return 'Paused here';
   const hid = tab.items.filter((i) => i.kind === 'ai-web' && !i.kept).length;
   const blocked = tab.netBlocked || 0;
@@ -426,7 +427,7 @@ function aiWebStatus(s, paused) {
 function renderLinkRows(s, paused) {
   const prompts = tab.items.filter((i) => i.kind === 'popup' && i.label === 'Sign-up prompt' && !i.kept).length;
   $('pSignupD').textContent = prompts ? `Closed ${prompts} sign-up ${prompts === 1 ? 'prompt' : 'prompts'}` : '';
-  let line = 'Asks your browser for all-sites access';
+  let line = 'Removes trackers from links';
   if (!s.enabled) line = 'Quell is off';
   else if (s.linksEnabled) {
     if (!host || tab.links === null) line = 'On for other pages';
@@ -585,9 +586,7 @@ async function render() {
   if (wnShow) $('wnAna').hidden = s.analytics !== 'unset';
   const wnPlan = whatsNewPlan(s);
   if (wnShow) {
-    // The card covers every change since the user's last answer: name the version they now run.
-    const ver = hasChrome && chrome.runtime?.getManifest ? chrome.runtime.getManifest().version : '';
-    if (ver) $('wnT').textContent = `What’s new in Quell ${ver}`;
+    // Title stays "What’s new": the card lists 0.7.4's features whatever the running version is.
     const ul = $('wnList');
     ul.textContent = '';
     $('wnSum').textContent = wnPlan.sum;
