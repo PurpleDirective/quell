@@ -321,26 +321,32 @@ function renderHero(s) {
   }
   if (wn) { h.textContent = 'Quell is on.'; sub.hidden = true; }
   // A page Quell cannot run on gets the release notes instead of the rows (Tyrian 12-15).
-  const noRun = state === 'no-run' && !PAGE_VIEW && browserPage;
+  // Notes written for another version are never shown: the rows stay instead.
+  const noRun = state === 'no-run' && !PAGE_VIEW && browserPage && notesCurrent();
   if (noRun) renderNoRunNews();
   $('noRunNews').hidden = !noRun;
   $('featCard').hidden = first || wn || noRun;
   $('mainCard').hidden = first || wn || noRun;
 }
 // What changed in this version, shown on pages Quell cannot run on.
-// Update with every version (pipeline/bump.sh prints the reminder).
-const RELEASE_NOTES = [
-  'Hides the AI Mode tab on Bing News.',
-  'Hides Walmart’s Sparky AI button.',
-  'Hides IMDb’s sign-in prompt.',
-  'A tidier popup: one line per item, sized to fit.',
-];
+// Update with every version (pipeline/bump.sh prints the reminder); a test
+// fails when `version` and the manifest disagree.
+const RELEASE_NOTES = {
+  version: '0.7.6',
+  lines: [
+    'Search: hides the AI Mode tab on Bing News.',
+    'Pop-ups: hides IMDb’s sign-in prompt and Walmart’s language pop-ups.',
+    'AI on websites: hides Walmart’s Sparky AI button.',
+    'A tidier popup: one line per item, sized to fit.',
+  ],
+};
+const manifestVersion = () => (hasChrome && chrome.runtime.getManifest?.().version) || '';
+const notesCurrent = () => manifestVersion() === RELEASE_NOTES.version;
 function renderNoRunNews() {
-  const v = (hasChrome && chrome.runtime.getManifest?.().version) || '';
-  $('nrT').textContent = v ? `What’s new in ${v}` : 'What’s new';
+  $('nrT').textContent = `What’s new in ${RELEASE_NOTES.version}`;
   const ul = $('nrList');
   if (ul.childElementCount) return;
-  for (const line of RELEASE_NOTES) { const li = document.createElement('li'); li.textContent = line; ul.appendChild(li); }
+  for (const line of RELEASE_NOTES.lines) { const li = document.createElement('li'); li.textContent = line; ul.appendChild(li); }
 }
 
 function renderItems(s) {

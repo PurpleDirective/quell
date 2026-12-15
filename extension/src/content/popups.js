@@ -79,14 +79,18 @@
   // matched by its icon (i.ld-Close), not its label: the label is in the page's
   // language ("Cerrar …" on Spanish Walmart, read live 2026-12-15).
   const PROMO_SITE = [
-    { host: /(^|\.)walmart\.com$/, sel: ['div[class*="HighlightLayoutManager_layoutManager"]:has(button i.ld-Close, button[aria-label^="Close " i], button[aria-label^="Cerrar " i]):not(:has(a, input, select, textarea))'] },
+    { host: /(^|\.)walmart\.com$/, sel: ['div[class*="HighlightLayoutManager_layoutManager"]:has(button i.ld-Close, button[aria-label^="Close " i], button[aria-label^="Cerrar " i]):not(:has(a, input, select, textarea, [role=menu], [role=menubar], [role=listbox], [role=dialog], [role^=menuitem], [role=option], [role=radio]))'] },
   ];
   const PROMO_SEED = PROMO_SITE.filter((p) => p.host.test(location.hostname)).flatMap((p) => p.sel);
   // These callouts sit inside the site's header by design, so the in-header
   // guard (inFlowInNav, for WebMD's Subscribe button) would always keep them;
   // a named callout skips that one guard. Content, sign-in and cart guards stay.
+  // A callout holds text and ONE button (its close); a layer with more buttons
+  // or any menu/list/dialog role is a real control the user opened, and stays.
   const PROMO_JOIN = PROMO_SEED.join(', ');
-  const isPromo = (el) => !!PROMO_JOIN && el.matches(PROMO_JOIN);
+  const MENU_ROLES = '[role=menu], [role=menubar], [role=listbox], [role=dialog], [role^=menuitem], [role=option], [role=radio]';
+  const promoMatch = (el) => !!PROMO_JOIN && el.matches(PROMO_JOIN);
+  const isPromo = (el) => promoMatch(el) && el.querySelectorAll('button, [role=button]').length === 1 && !el.querySelector(MENU_ROLES);
 
   const KEEP = ':not([data-quell-keep])';
   const SITE_MARK = 'data-quell-pop';   // set only on verified site-rule matches
@@ -354,7 +358,8 @@
     // is content or a sign-in / cart surface.
     for (const el of queryAll(selectors)) {
       if (el.hasAttribute('data-quell-keep')) continue;
-      if (isContent(el) || isSensitive(el) || (!isPromo(el) && inFlowInNav(el)) || (G && G.protects(el))) { el.setAttribute('data-quell-keep', '1'); continue; }
+      const promo = isPromo(el);
+      if ((promoMatch(el) && !promo) || isContent(el) || isSensitive(el) || (!promo && inFlowInNav(el)) || (G && G.protects(el))) { el.setAttribute('data-quell-keep', '1'); continue; }
       n += count(el);
     }
     // Site rules: hide only what is verifiably a nag.

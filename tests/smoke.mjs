@@ -2845,7 +2845,7 @@ console.log('Popup — confirm before AI comes back, site card, breakage report:
     window.__calls = [];
     window.__state = { local: { firstRunDone: true, whatsNewSeen: '0.7.4', ...${JSON.stringify(local)} }, session: { 'tab:7': 4 } };
     window.chrome = {
-      runtime: { id: 'fake', getManifest: () => ({ version: '0.6.0', content_scripts: [] }),
+      runtime: { id: 'fake', getManifest: () => ({ version: window.__ver || '0.6.0', content_scripts: [] }),
         getURL: (p) => ${JSON.stringify(firefox ? 'moz-extension://fake/' : 'chrome-extension://fake/')} + p },
       storage: {
         local: { get: async (d) => ({ ...d, ...window.__state.local }),
@@ -2863,8 +2863,9 @@ console.log('Popup — confirm before AI comes back, site card, breakage report:
     };`;
   const reports = [];
   let endpointStatus = 204;
-  const openPopup = async (local, tabUrl = 'https://www.google.com/search?q=widgets', { ua, where = null, width, firefox = false, cfgSrc } = {}) => {
+  const openPopup = async (local, tabUrl = 'https://www.google.com/search?q=widgets', { ua, where = null, width, firefox = false, cfgSrc, ver } = {}) => {
     const pg = await ctx.newPage();
+    if (ver) await pg.addInitScript({ content: `window.__ver = ${JSON.stringify(ver)};` });
     if (ua) await pg.addInitScript({ content: `Object.defineProperty(navigator, 'userAgent', { get: () => ${JSON.stringify(ua)} });` });
     await pg.route('http://popup.test/**', (r) => {
       const u = new URL(r.request().url());
@@ -2982,12 +2983,20 @@ console.log('Popup — confirm before AI comes back, site card, breakage report:
       '...but with no address at all it may be a web page: the settings rows stay');
     await none.close();
     // A browser page (new tab, settings): the rows give way to the release notes.
-    const nt = await openPopup({}, 'chrome://newtab/');
-    ok(await nt.evaluate(() => document.getElementById('mainCard').hidden && !document.getElementById('noRunNews').hidden
-      && /^What’s new in \d+\.\d+\.\d+$/.test(document.getElementById('nrT').textContent)
-      && document.querySelectorAll('#nrList li').length > 0),
+    const realVer = JSON.parse(readFileSync(path.join(EXT, 'manifest.json'), 'utf8')).version;
+    const notesVer = (js.match(/RELEASE_NOTES = \{\s*version: '([^']+)'/) || [])[1];
+    ok(notesVer === realVer, `RELEASE_NOTES.version (${notesVer}) matches the manifest (${realVer}): update the notes with every version`);
+    const nt = await openPopup({}, 'chrome://newtab/', { ver: realVer });
+    ok(await nt.evaluate((v) => document.getElementById('mainCard').hidden && !document.getElementById('noRunNews').hidden
+      && document.getElementById('nrT').textContent === `What’s new in ${v}`
+      && document.querySelectorAll('#nrList li').length > 0, realVer),
       'a browser page: the settings rows give way to "What’s new in <version>" with its list');
     await nt.close();
+    // Notes written for another version are never shown there: the rows stay.
+    const old = await openPopup({}, 'chrome://newtab/', { ver: '9.9.9' });
+    ok(await old.evaluate(() => !document.getElementById('mainCard').hidden && document.getElementById('noRunNews').hidden),
+      'notes for a different version than the one running: the settings rows stay');
+    await old.close();
     // An answer that is not a hostname is not believed.
     for (const junk of ['', 'not a host', 42, 'user@evil.example', 'a.example/path?x=1', 'a.example:99']) {
       const j = await openPopup({}, null, { where: junk });
@@ -3891,6 +3900,8 @@ console.log('Pop-ups: Walmart header callouts (any page language):');
   ok(!(await shown('callout-es')), 'Walmart: the Spanish callout ("Cerrar …" close button) is hidden');
   ok(!(await shown('callout-en')), 'Walmart: the English callout ("Close …" close button) is hidden');
   ok(await shown('menu-layer'), 'Walmart: a layer with links (a real menu) stays');
+  ok(await shown('menu-roles'), 'Walmart: a buttons-only menu with menu roles stays');
+  ok(await shown('menu-buttons'), 'Walmart: a layer with more than its one close button stays');
   ok(await shown('lang-btn') && await shown('main'), 'Walmart: the language button and the page stay');
   await pg.close();
 }
