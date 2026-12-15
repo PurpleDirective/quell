@@ -277,7 +277,8 @@
     {
       "matches": [
         "*://www.bing.com/search*",
-        "*://cn.bing.com/search*"
+        "*://cn.bing.com/search*",
+        "*://www.bing.com/news/search*"
       ],
       "js": [
         "src/shared/settings.js",

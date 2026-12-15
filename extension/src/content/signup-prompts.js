@@ -47,6 +47,16 @@
     { host: /(^|\.)washingtonpost\.com$/, sel: ['div[id^="softwall-"]'] },
   ];
   const siteSel = SITE.filter((s) => s.host.test(location.hostname)).flatMap((s) => s.sel);
+  // Per-site header callouts, read on the live page. These sit inside the
+  // page's own header, so they go through nudges() (which may look there), not
+  // the SITE list (which never does). IMDb (2026-12-14): the "Sign in / New
+  // customer? Create account" callout and its Amazon account-link variant
+  // ("signed in as <name> from Amazon", whose button is not "Sign in") share
+  // the one container, so the container is the rule, not the button text.
+  const NUDGE_SITE = [
+    { host: /(^|\.)imdb\.com$/, sel: ['.navbar__coachmark'] },
+  ];
+  const nudgeSel = NUDGE_SITE.filter((s) => s.host.test(location.hostname)).flatMap((s) => s.sel);
 
   const MARK = 'data-quell-prompt';       // set on a prompt (or its dim layer) Quell hid
   const KEEP = 'data-quell-prompt-keep';  // set on a layer that is the user's own
@@ -315,6 +325,20 @@
   // and the header's own Sign in link is never touched.
   function nudges() {
     let n = 0, looked = 0;
+    // Known per-site callouts: matched by their container; every other guard
+    // (shown, has a close control, not the user's own, no login asked for)
+    // still applies, and the header's own Sign in link is never inside them.
+    for (const layer of nudgeSel.length ? document.querySelectorAll(nudgeSel.join(',')) : []) {
+      if (layer.hasAttribute(MARK) || layer.closest('[' + MARK + ']') || kept.has(layer) || layer.hasAttribute(KEEP)) continue;
+      if (!shown(layer) && ![...layer.querySelectorAll('*')].some((d) => shown(d))) continue;
+      if (!layer.querySelector('[aria-label*="close" i], [aria-label*="dismiss" i]')) continue;
+      if (layer.querySelector(NAV_INNER) || layer.querySelector('main, article, h1, [role="main"]')) continue;
+      if (G && G.protects(layer)) continue;
+      if (!firstSeen.has(layer)) firstSeen.set(layer, Date.now());
+      if (askedRecently() || openedByUser(layer, firstSeen.get(layer))) { kept.add(layer); layer.setAttribute(KEEP, '1'); continue; }
+      hide(layer);
+      n++;
+    }
     for (const el of document.body.querySelectorAll('div, aside, section')) {
       if (++looked > SCAN_CAP) break;
       if (el.hasAttribute(MARK) || el.closest('[' + MARK + ']') || kept.has(el) || el.hasAttribute(KEEP)) continue;

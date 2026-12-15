@@ -702,6 +702,18 @@
    },
    "hide": "element",
    "what": "\"Today's News\" heading"
+  },
+  {
+   "id": "walmart-sparky-launcher",
+   "group": "buttons",
+   "hosts": [
+    "www.walmart.com"
+   ],
+   "selectors": [
+    "button[data-testid='sparky-fab-bubble']"
+   ],
+   "hide": "ancestor:.sparky-fab-wrapper",
+   "what": "Sparky AI shopping assistant button (floating, bottom right)"
   }
  ],
  "network": [

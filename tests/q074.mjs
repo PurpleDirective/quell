@@ -616,6 +616,24 @@ console.log('Safety net, blank bands, app bars, sign-in callouts, Bing timing, c
     await pg.close();
   }
 
+  // 4b. IMDb live markup (2026-12-14): the callout is .navbar__coachmark inside nav#imdbHeader.
+  // Both variants go: "Sign in / New customer?" and the Amazon account-link one
+  // whose button is "Continue"; the header's own Sign in stays.
+  {
+    const card = (id, inner) => `<div class="navbar__coachmark" id="${id}" style="position:absolute;right:10px;top:60px;width:300px;height:160px;background:#fff"><div class="ipc-list-card--base"><div class="ipc-coachmark--arrow"><div class="ipc-coachmark__body">${inner}<button aria-label="Close" class="ipc-icon-button">×</button></div></div></div></div>`;
+    for (const [id, inner, label] of [
+      ['cm-signin', '<a class="ipc-btn" href="/signin">Sign in</a><p>New customer? <a href="/create">Create account</a></p>', 'sign-in variant'],
+      ['cm-link', '<p>By continuing, you agree to be signed in as Pat from Amazon.</p><a class="ipc-btn" href="/ap/continue">Continue</a>', 'Amazon account-link variant'],
+    ]) {
+      const html = `<!doctype html><html><body><nav id="imdbHeader" style="position:relative;height:56px;background:#111"><div class="nav__userMenu"><a id="hdr-signin" href="/registration/signin" style="color:#fff">Sign in</a>${card(id, inner)}</div></nav>
+        <main id="main"><h1>IMDb</h1><p>${LONG}</p></main></body></html>`;
+      const pg = await open('www.imdb.com', html, PROMPTS, { popupsEnabled: true });
+      ok(!(await vis(pg, id)), `imdb live: the ${label} callout is hidden`);
+      ok(await vis(pg, 'hdr-signin') && await vis(pg, 'imdbHeader') && await vis(pg, 'main'), `imdb live (${label}): the header's own Sign in and the page stay`);
+      await pg.close();
+    }
+  }
+
   // 5. Bing: tabs and panels inserted late are hidden and their gap collapses; stale first settings catch up.
   {
     const html = `<!doctype html><html><body><header id="b_header"><ul class="b_scopebar"><li><a id="t-all" href="/search?q=x">All</a></li></ul></header>

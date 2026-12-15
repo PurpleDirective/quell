@@ -575,6 +575,39 @@ console.log('Bing (Copilot search entry points + chips):');
   await page.close();
 }
 
+// --- Bing News (0.7.6): the AI Mode tab goes; stories stay -----------------
+// Live 2026-12-14: /news/search has no #b_results. The "AI Mode" tab is
+// li#b-scopeListItem-copilotsearch in the header scope bar; stories are
+// .news-card items inside #algocore, the boundary there. A story about
+// Copilot that links to copilot.microsoft.com is a result, never a target.
+console.log('Bing News:');
+{
+  const NEWS = `<!doctype html><html><body>
+<header id="b_header"><nav class="b_scopebar"><ul>
+  <li id="li-all"><a href="/search?q=copilot">All</a></li>
+  <li id="b-scopeListItem-copilotsearch"><a id="news-aimode" href="/copilotsearch?q=copilot&amp;FORM=CSSCOP">AI Mode</a></li>
+  <li id="li-news"><a href="/news/search?q=copilot">News</a></li>
+</ul></nav></header>
+<div class="news_core_mainline"><div id="contentid"><main class="main"><div id="algocore">
+  <div class="news-card" id="story-copilot" aria-label="Copilot gets a new look">
+    <a id="story-copilot-a" href="https://copilot.microsoft.com/">Copilot gets a new look</a></div>
+  <div class="news-card" id="story-link"><a href="/copilotsearch?q=story">Why Bing's AI Mode matters</a></div>
+  <div class="news-card" id="story-plain"><a href="https://example.com/n">Weather this week</a></div>
+</div></main></div></div></body></html>`;
+  const page = await ctx.newPage();
+  await page.route('https://www.bing.com/news/search**', (r) => r.fulfill({ contentType: 'text/html', body: NEWS }));
+  await page.goto('https://www.bing.com/news/search?q=copilot');
+  const vis = (id) => page.evaluate((i) => document.getElementById(i).getClientRects().length > 0, id);
+  await page.waitForFunction(() => document.getElementById('news-aimode').getClientRects().length === 0, null, { timeout: 4000 })
+    .catch(() => {});
+  ok(!(await vis('news-aimode')), 'Bing News: AI Mode tab hidden');
+  ok(await vis('li-all') && await vis('li-news'), 'Bing News: the other tabs stay');
+  ok(await vis('story-copilot') && await vis('story-copilot-a'), 'Bing News: a story linking to copilot.microsoft.com NOT hidden');
+  ok(await vis('story-link'), 'Bing News: a story linking to /copilotsearch NOT hidden (#algocore guard)');
+  ok(await vis('story-plain'), 'Bing News: unrelated story untouched');
+  await page.close();
+}
+
 // --- Cookie layer logic (script injected directly; registration needs a user
 //     permission gesture Playwright can't perform) ---
 console.log('Cookie layer:');
@@ -1235,7 +1268,11 @@ console.log('Manifest — required host set is frozen:');
   // and disables the extension for the whole installed base on update.
   const strays = [...required].filter((h) => !/^\*:\/\/(www\.google\.[a-z.]+|cn\.bing\.com|www\.bing\.com)\//.test(h));
   ok(strays.length === 0, `no required host outside Google/Bing search (${strays.slice(0, 3).join(', ') || 'none'})`);
-  ok(required.size === 192, `required host count unchanged from 0.4.2 (${required.size})`);
+  // Chrome's install-time warning is per host, not per path: 0.7.6 added
+  // *://www.bing.com/news/search* (Bing News), which is the same host as
+  // *://www.bing.com/search* and so asks for nothing new. Count hosts.
+  const hosts = new Set([...required].map((h) => h.replace(/^\*:\/\/([^/]+)\/.*$/, '$1')));
+  ok(hosts.size === 192, `required host count unchanged from 0.4.2 (${hosts.size})`);
 
   const opt = new Set(m.optional_host_permissions || []);
   for (const o of ['*://duckduckgo.com/*', '*://search.brave.com/*', '*://search.yahoo.com/*']) {

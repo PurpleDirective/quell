@@ -27,7 +27,9 @@
   // on the strength of where Bing puts its chrome. #b_results is the organic
   // boundary; nothing Quell hides may live inside it, and the cheapest way to
   // guarantee that is to never write a Bing selector without the guard.
-  const GUARD = ':not(#b_results *)';
+  // Bing News (/news/search, 0.7.6) has no #b_results: its stories are
+  // .news-card items inside #algocore, so that is the boundary there.
+  const GUARD = ':not(#b_results *):not(#algocore *)';
   const BASE_SEL = [
     '#b_sydConvCont',
     '.b_sydConvVisible',
@@ -65,7 +67,7 @@
   // nothing shifts.
   function markTabs() {
     for (const a of document.querySelectorAll('#b_header a, #b_header [role="tab"], .b_scopebar a, nav a, [role="tablist"] > *')) {
-      if (a.closest('#b_results') || a.hasAttribute('data-quell-bing-tab')) continue;
+      if (a.closest('#b_results, #algocore') || a.hasAttribute('data-quell-bing-tab')) continue;
       if (!/^\s*AI\s*Mode\s*$/i.test(a.textContent || '')) continue;
       const li = a.parentElement && a.parentElement.tagName === 'LI' && a.parentElement.children.length === 1 ? a.parentElement : null;
       (li || a).setAttribute('data-quell-bing-tab', '1');
@@ -87,7 +89,7 @@
     const E = window.QuellSettings.emptied;
     E.recheckCollapsed('bing', (n) => n.dataset.quellSeen === '1');
     for (const el of document.querySelectorAll(sel)) {
-      const w = E.emptyAncestor(el, { safe: '#b_results, #b_content, #b_header form, #sb_form' });
+      const w = E.emptyAncestor(el, { safe: '#b_results, #algocore, #b_content, #b_header form, #sb_form' });
       if (w) E.collapse(w, 'Copilot', 'bing');
     }
     window.Quell.report(hidden);
