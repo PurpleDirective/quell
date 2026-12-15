@@ -244,6 +244,9 @@ chrome.permissions.onRemoved.addListener(async () => {
     if (s.cookieEnabled) patch.cookieEnabled = false;
     if (s.popupsEnabled) patch.popupsEnabled = false;
     if (s.linksEnabled) patch.linksEnabled = false;
+    // AI on websites hides buttons with the same access: its switch goes off too,
+    // and the settings listener takes its page scripts down (0.7.6).
+    if (s.aiWebAccess) patch.aiWebAccess = false;
     if (Object.keys(patch).length) await chrome.storage.local.set(patch).catch(() => {});
     const on = s.enabled;
     await applyCookieBlocking(on && s.cookieEnabled && !('cookieEnabled' in patch));
@@ -701,7 +704,10 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     const tabId = sender.tab.id;
     const A = qa();
     // Which feature hid them: 'ai' (search engines; the default), 'cookies' or 'popups'.
-    if (A) A.hides(typeof msg.feature === 'string' ? msg.feature : 'ai', count);
+    // 'aiweb' (AI on websites) counts on the badge and the total, but the usage
+    // counts have no bucket for it yet, so it is not filed under search (0.7.6).
+    const feature = typeof msg.feature === 'string' ? msg.feature : 'ai';
+    if (A && feature !== 'aiweb') A.hides(feature, count);
     queue = queue.then(async () => {
       const key = 'tab:' + tabId;
       const cur = (await chrome.storage.session.get({ [key]: 0 }))[key] + count;

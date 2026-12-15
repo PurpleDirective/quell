@@ -440,6 +440,19 @@ for (const [label, storage] of [
     'and disables the cookie network rules');
 }
 {
+  // AI on websites holds the same access: revoking it switches that off too,
+  // so its popup row does not keep reading "on" (0.7.6).
+  const h = boot({ granted: ['<all_urls>'], storage: { aiWebOn: true, aiWebAccess: true }, sync: {}, tabs: [] });
+  await h.chrome.runtime.onStartup.fire();
+  await settle();
+  h.reset();
+  h.state.grant([]);
+  await h.chrome.permissions.onRemoved.fire({ origins: ['<all_urls>'] });
+  await settle();
+  ok(h.of('storage.local.set').some((o) => o.aiWebAccess === false),
+    'revoking <all_urls> switches AI-on-websites access off as well');
+}
+{
   // A removal event that leaves <all_urls> in place touches neither switch.
   const h = boot({ granted: ['<all_urls>'], storage: { cookieEnabled: true }, sync: {}, tabs: [] });
   await h.chrome.runtime.onStartup.fire();

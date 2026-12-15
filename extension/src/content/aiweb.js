@@ -99,7 +99,7 @@
     }
     if (n > 0) G.acted();
     G.check();
-    if (n > 0 && !G.state.tripped) { try { chrome.runtime.sendMessage({ type: 'blocked', count: n }); } catch (_) { /* sw asleep */ } }
+    if (n > 0 && !G.state.tripped) { try { chrome.runtime.sendMessage({ type: 'blocked', count: n, feature: 'aiweb' }); } catch (_) { /* sw asleep */ } }
   }
   const schedule = () => {
     if (scheduled) return;
