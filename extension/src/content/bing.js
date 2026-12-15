@@ -77,7 +77,7 @@
   function markTabs() {
     for (const a of document.querySelectorAll('#b_header a, #b_header [role="tab"], .b_scopebar a, nav a, [role="tablist"] > *')) {
       if (a.closest('#b_results, #algocore') || a.hasAttribute('data-quell-bing-tab')) continue;
-      if (!/^\s*AI\s*Mode\s*$/i.test(a.textContent || '')) continue;
+      if (!window.Quell.L.aiMode.includes(window.Quell.L.norm(a.textContent))) continue;
       const li = a.parentElement && a.parentElement.tagName === 'LI' && a.parentElement.children.length === 1 ? a.parentElement : null;
       (li || a).setAttribute('data-quell-bing-tab', '1');
     }
