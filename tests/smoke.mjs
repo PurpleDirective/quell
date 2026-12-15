@@ -2978,7 +2978,16 @@ console.log('Popup — confirm before AI comes back, site card, breakage report:
     ok(/doesn’t run on this page/.test(await none.evaluate(() => document.getElementById('pageStatus').textContent)),
       'no tab address and no answer: "Quell doesn’t run on this page."');
     ok(await none.evaluate(() => document.getElementById('siteCard').hidden), '...and no This-site card');
+    ok(await none.evaluate(() => !document.getElementById('mainCard').hidden && document.getElementById('noRunNews').hidden),
+      '...but with no address at all it may be a web page: the settings rows stay');
     await none.close();
+    // A browser page (new tab, settings): the rows give way to the release notes.
+    const nt = await openPopup({}, 'chrome://newtab/');
+    ok(await nt.evaluate(() => document.getElementById('mainCard').hidden && !document.getElementById('noRunNews').hidden
+      && /^What’s new in \d+\.\d+\.\d+$/.test(document.getElementById('nrT').textContent)
+      && document.querySelectorAll('#nrList li').length > 0),
+      'a browser page: the settings rows give way to "What’s new in <version>" with its list');
+    await nt.close();
     // An answer that is not a hostname is not believed.
     for (const junk of ['', 'not a host', 42, 'user@evil.example', 'a.example/path?x=1', 'a.example:99']) {
       const j = await openPopup({}, null, { where: junk });

@@ -57,6 +57,10 @@ const store = {
 let current = { ...S.DEFAULTS };
 let host = null;     // active tab's hostname, when Quell can see it
 let tabId = null;
+// The tab is a browser page no extension may touch (new tab, settings, about:,
+// another extension). Only a known non-web address counts: a web page whose
+// address Quell cannot read still gets the rows.
+let browserPage = false;
 
 // ---------------------------------------------------------------- helpers --
 // A plain-language line about access Quell just gave back (or could not keep).
@@ -316,8 +320,27 @@ function renderHero(s) {
     sub.textContent = `Quell is on · ${since}`;
   }
   if (wn) { h.textContent = 'Quell is on.'; sub.hidden = true; }
-  $('featCard').hidden = first || wn;
-  $('mainCard').hidden = first || wn;
+  // A page Quell cannot run on gets the release notes instead of the rows (Tyrian 12-15).
+  const noRun = state === 'no-run' && !PAGE_VIEW && browserPage;
+  if (noRun) renderNoRunNews();
+  $('noRunNews').hidden = !noRun;
+  $('featCard').hidden = first || wn || noRun;
+  $('mainCard').hidden = first || wn || noRun;
+}
+// What changed in this version, shown on pages Quell cannot run on.
+// Update with every version (pipeline/bump.sh prints the reminder).
+const RELEASE_NOTES = [
+  'Hides the AI Mode tab on Bing News.',
+  'Hides Walmart’s Sparky AI button.',
+  'Hides IMDb’s sign-in prompt.',
+  'A tidier popup: one line per item, sized to fit.',
+];
+function renderNoRunNews() {
+  const v = (hasChrome && chrome.runtime.getManifest?.().version) || '';
+  $('nrT').textContent = v ? `What’s new in ${v}` : 'What’s new';
+  const ul = $('nrList');
+  if (ul.childElementCount) return;
+  for (const line of RELEASE_NOTES) { const li = document.createElement('li'); li.textContent = line; ul.appendChild(li); }
 }
 
 function renderItems(s) {
@@ -992,6 +1015,10 @@ $('reportSend').addEventListener('click', async () => {
     const tab = await currentTab();
     tabId = tab?.id ?? null;
     host = hostOf(tab?.url) || await hostFromPage(tabId);
+    // Quell's own pages (the popup opened in a tab) still show the rows.
+    const own = hasChrome && chrome.runtime.getURL ? chrome.runtime.getURL('') : null;
+    browserPage = !host && typeof tab?.url === 'string' && /^[a-z][a-z0-9+.-]*:/i.test(tab.url)
+      && !/^https?:/i.test(tab.url) && !(own && tab.url.startsWith(own));
   }
   // A grant the last popup asked for, and closed before it could save.
   await globalThis.QuellGrant?.settle().catch(() => {});

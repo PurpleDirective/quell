@@ -46,4 +46,4 @@ s = open(p).read()
 old = json.loads(s)["version"]
 open(p, "w").write(s.replace(f'"version": "{old}"', f'"version": "{sys.argv[1]}"', 1))
 PY
-echo "$cur -> $new ($kind). Next: tests/run.sh, pipeline/package.sh, submit, then tag v$new + GitHub Release."
+echo "$cur -> $new ($kind). Next: update RELEASE_NOTES in extension/src/popup/popup.js, tests/run.sh, pipeline/package.sh, submit, then tag v$new + GitHub Release."
