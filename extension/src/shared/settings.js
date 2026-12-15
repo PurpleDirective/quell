@@ -203,24 +203,34 @@
   // teardown to onGone().
   //
   // chrome.runtime.id is what goes away, and nothing announces it, so it is
-  // looked at on a slow timer and whenever the tab comes back into view. A new
+  // looked at whenever the tab comes back into view or gets focus (the way a
+  // person disables an extension: in another tab, then returns), and on a
+  // timer that runs ONLY while the tab is visible. A hidden tab holds no timer
+  // at all (0.7.7: it used to poll every 2 s in every tab, forever). A new
   // copy of Quell arriving in the same page (the background puts one into open
   // tabs it has access to) says so with a DOM event before it does anything
   // else, so the old copy has put the page back before the new one starts.
   // Only a copy that really is cut off acts on that event: a page sending it
   // to a working Quell achieves nothing.
-  const GONE_CHECK_MS = 2000;
+  const GONE_CHECK_MS = 3000;
   const TAKEOVER_EVENT = 'quell-takeover';
   // google.js and engines.js; bing.js and cookies.js; popups.js.
   const COUNTED_MARKS = ['data-quell-counted', 'data-quell-seen', 'data-quell-popup-seen'];
   const alive = () => { try { return !!chrome.runtime.id; } catch (_) { return false; } };
   const goneCbs = [];
   let goneTimer = null;
+  const stopGoneTimer = () => { if (goneTimer !== null) { clearInterval(goneTimer); goneTimer = null; } };
+  // Poll only while the page is on screen; a hidden page waits for the event.
+  const syncGoneTimer = () => {
+    if (document.hidden) { stopGoneTimer(); return; }
+    if (goneTimer === null) goneTimer = setInterval(checkGone, GONE_CHECK_MS);
+  };
   function checkGone() {
-    if (alive()) return;
-    clearInterval(goneTimer);
+    if (alive()) { syncGoneTimer(); return; }
+    stopGoneTimer();
     document.removeEventListener('visibilitychange', checkGone);
     document.removeEventListener(TAKEOVER_EVENT, checkGone);
+    try { window.removeEventListener('focus', checkGone); window.removeEventListener('pageshow', checkGone); } catch (_) { /* no window */ }
     for (const cb of goneCbs.splice(0)) { try { cb(); } catch (_) { /* the rest still run */ } }
     // The page is back as the site serves it, and this copy's per-tab count
     // went with its extension (session storage is emptied by an update). Take
@@ -240,10 +250,11 @@
   function onGone(cb) {
     if (typeof document === 'undefined' || !alive()) return;
     goneCbs.push(cb);
-    if (goneTimer !== null) return;
-    goneTimer = setInterval(checkGone, GONE_CHECK_MS);
+    if (goneCbs.length > 1) return;
     document.addEventListener('visibilitychange', checkGone);
     document.addEventListener(TAKEOVER_EVENT, checkGone);
+    try { window.addEventListener('focus', checkGone); window.addEventListener('pageshow', checkGone); } catch (_) { /* no window */ }
+    syncGoneTimer();
   }
   if (typeof document !== 'undefined' && alive()) {
     try { document.dispatchEvent(new Event(TAKEOVER_EVENT)); } catch (_) { /* no document to tell */ }
@@ -271,6 +282,7 @@
         patch[k] = (patch[k] || cur[k] || []).filter((h) => h !== host);
       }
     }
+    sweepPauses.remaining = Object.keys(left).length;
     if (!changed) return false;
     patch.sitePauses = left;
     await set(patch);

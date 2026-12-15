@@ -593,6 +593,7 @@ chrome.runtime.onStartup.addListener(init);
 // user's synced choices count from either area (local is where 0.5.x kept
 // them, and where they stay if a browser has no sync area).
 chrome.storage.onChanged.addListener(async (changes, area) => {
+  if (changes && changes.sitePauses) pausesMaybe = true, pauseEpoch++; // a new timed pause: the next navigation sweeps again
   if (area !== 'local' && area !== 'sync') return;
   // Usage-count consent changed (local only). Anything but 'on' ends it NOW:
   // queued counts and the install id are deleted. Turning it on starts fresh.
@@ -780,9 +781,22 @@ async function syncBadges(on) {
 // A timed "Pause here" takes its own allowlist entries back out once it has
 // run out (settings.js sweepPauses). Checked when the worker starts, when the
 // browser starts and on each navigation: cheap, and no alarms permission.
-const sweepPauses = () => { try { QuellSettings.sweepPauses().catch(() => {}); } catch (_) { /* old stub */ } };
-sweepPauses();
-chrome.runtime.onStartup?.addListener(sweepPauses);
+// A sweep reads local and sync storage, so navigations skip it while no timed
+// pause exists: `pausesMaybe` starts true (startup always looks), goes false
+// when a sweep finds none left, and goes true again when "sitePauses" changes.
+let pausesMaybe = true;
+let pauseEpoch = 0; // bumped by every sitePauses change, so a sweep that began before one cannot clear the flag
+const sweepPauses = (force) => {
+  if (force !== true && !pausesMaybe) return;
+  const epoch = pauseEpoch;
+  try {
+    QuellSettings.sweepPauses().then(() => {
+      if (epoch === pauseEpoch) pausesMaybe = QuellSettings.sweepPauses.remaining !== 0;
+    }).catch(() => {});
+  } catch (_) { /* old stub */ }
+};
+sweepPauses(true);
+chrome.runtime.onStartup?.addListener(() => sweepPauses(true));
 
 chrome.tabs.onUpdated.addListener((tabId, info) => {
   if (info.status === 'loading') {

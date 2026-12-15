@@ -529,11 +529,17 @@
   const sweep = () => {
     let n = 0;
     let present = false;
-    if (G) { if (G.state.tripped) return; G.measure(); }
+    if (G && G.state.tripped) return;
+    // The safety measure walks the page (getComputedStyle per node), so it is
+    // taken only once there is a new banner to act on, and before anything is
+    // marked or hidden by this pass (0.7.7: it used to run on every sweep).
+    let measured = false;
+    const measure = () => { if (!measured) { measured = true; if (G) G.measure(); } };
     for (const sel of SEED) {
       for (const el of document.querySelectorAll(sel)) {
         present = true;
         if (el.dataset.quellSeen !== '1') {
+          measure();
           el.dataset.quellSeen = '1';
           n++;
         }
@@ -547,7 +553,7 @@
       for (const el of found) {
         present = true;
         wallSeen = true;
-        if (el.getAttribute(WALL_MARK) !== '1') { el.setAttribute(WALL_MARK, '1'); n++; }
+        if (el.getAttribute(WALL_MARK) !== '1') { measure(); el.setAttribute(WALL_MARK, '1'); n++; }
       }
     }
     // A banner counted on an earlier pass still gates the unlock: switching

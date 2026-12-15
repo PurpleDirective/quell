@@ -354,11 +354,41 @@ console.log('AI on websites: YouTube, Amazon and X (fixtures reduced from live-r
   }
   // the rules exist and are scoped to their hosts
   const hostsOf = (re) => [...new Set(COSMETIC.filter((r) => re.test(r.id)).flatMap((r) => r.h))];
-  ok(JSON.stringify(hostsOf(/^youtube-/)) === '["www.youtube.com"]' && JSON.stringify(hostsOf(/^amazon-/)) === '["www.amazon.com"]'
-    && JSON.stringify(hostsOf(/^x-/).sort()) === '["twitter.com","x.com"]', 'the new rules are scoped to youtube.com, amazon.com and x.com / twitter.com');
+  ok(JSON.stringify(hostsOf(/^youtube-/)) === '["www.youtube.com"]' && hostsOf(/^amazon-/).every((h) => /^(www\.)?amazon\./.test(h))
+    && JSON.stringify(hostsOf(/^x-/).sort()) === '["twitter.com","x.com"]', 'the new rules are scoped to youtube.com, the Amazon sites and x.com / twitter.com');
   ok(!COSMETIC.some((r) => /how-this-was-made|auto-dub/i.test(r.id + r.what + r.sel.join())), 'the "How this was made / Auto-dubbed" disclosure is not hidden (it is information)');
   ok(COSMETIC.filter((r) => r.id.startsWith('youtube-')).length === 6 && COSMETIC.filter((r) => r.id.startsWith('amazon-')).length === 9 && COSMETIC.filter((r) => r.id.startsWith('x-')).length === 8,
     'YouTube 6 rules, Amazon 9, X 8');
+}
+
+// ------------------------------------------------ E2. regional hosts (0.7.7) ----------
+console.log('Regional sites: the AI-on-websites rules cover every country domain; no permission changed:');
+{
+  const covers = (host, id) => COSMETIC.filter((r) => r.id === id).some((r) => r.h.some((h) => h === '*' || host === h || host.endsWith('.' + h)));
+  const affiliate = readFileSync(path.join(EXT, 'src/shared/affiliate.js'), 'utf8');
+  const tlds = affiliate.match(/AMAZON_HOST = \/\(\^\|\\\.\)amazon\\\.\(([^)]*)\)/)[1].split('|').map((t) => t.replace(/\\/g, ''));
+  ok(tlds.length >= 21, `read ${tlds.length} Amazon domains from affiliate.js`);
+  const amazonIds = [...new Set(COSMETIC.filter((r) => r.id.startsWith('amazon-')).map((r) => r.id))];
+  ok(tlds.every((t) => amazonIds.every((id) => covers('www.amazon.' + t, id) && covers('amazon.' + t, id))),
+    'every Amazon domain in affiliate.js (with and without www) is covered by every Amazon rule');
+  ok(['ie', 'co.za'].every((t) => covers('www.amazon.' + t, 'amazon-rufus-launcher')), 'amazon.ie and amazon.co.za are covered too');
+  ok(!covers('www.amazon.evil.com', 'amazon-rufus-launcher') && !covers('amazon.com.evil.test', 'amazon-rufus-launcher') && !covers('notamazon.de', 'amazon-rufus-launcher'),
+    'lookalike hosts are not covered');
+  ok(['www.kayak.com', 'www.kayak.co.uk', 'kayak.de', 'www.kayak.com.au', 'www.kayak.co.in', 'www.kayak.fr', 'www.kayak.com.br'].every((h) => covers(h, 'kayak-com-6')), 'Kayak: the country sites are covered');
+  ok(['www.airbnb.com', 'www.airbnb.co.uk', 'www.airbnb.de', 'www.airbnb.fr', 'www.airbnb.com.au', 'www.airbnb.ca', 'www.airbnb.co.in', 'www.airbnb.jp', 'www.airbnb.com.br'].every((h) => covers(h, 'airbnb-ai-search')), 'Airbnb: the country sites are covered');
+  ok(!COSMETIC.some((r) => r.id.startsWith('youtube-') && r.h.some((h) => h.startsWith('m.'))), 'm.youtube.com is not added: its markup is ytm-* components, not the ytd-/yt-* the rules target (unverified here)');
+  // Hosts only: the selectors of every rule are untouched by the regional work (same rule ids, same count).
+  ok(COSMETIC.length === 55, `rule count unchanged (${COSMETIC.length})`);
+  // Nothing new became required.
+  const M = JSON.parse(readFileSync(path.join(EXT, 'manifest.json'), 'utf8'));
+  ok(JSON.stringify(M.permissions) === '["storage","declarativeNetRequest","activeTab","scripting"]' && JSON.stringify(M.optional_permissions) === '["webNavigation"]',
+    'required and optional permissions are unchanged');
+  ok(!M.host_permissions || M.host_permissions.length === 0, 'no required host permission');
+  ok(M.optional_host_permissions.includes('<all_urls>') && M.optional_host_permissions.length === 6, 'optional hosts unchanged: <all_urls> and the 5 engine hosts');
+  ok(M.content_scripts.every((c) => c.matches.every((m) => /\/\/(www\.google\.|www\.bing\.com|cn\.bing\.com)/.test(m))), 'static content scripts still match only Google and Bing');
+  // The network rule sets are not touched by host lists (static rules, well under the limits).
+  const ruleCount = ['chat', 'support', 'replay'].reduce((n, g) => n + JSON.parse(readFileSync(path.join(EXT, `rules/ai-web-${g}.json`), 'utf8')).length, 0);
+  ok(ruleCount < 5000, `AI-on-websites network rules (${ruleCount}) are far under the static-rule limit`);
 }
 
 // ------------------------------------------------ F. live-retest fixes (0.7.4) ----------

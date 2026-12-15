@@ -3396,6 +3396,57 @@ console.log('Quell off — a copy cut off from the extension stands down:');
   ok(!(await banner(p3)), 'a page sending the hand-over signal to a working copy changes nothing');
   await p3.close();
 
+  // 0.7.7: the "is my extension gone" check is not a permanent timer. A hidden
+  // tab holds none; it is looked at when the tab comes back into view, and a
+  // visible tab polls only while it is visible.
+  {
+    const hid = await ctx.newPage();
+    await hid.addInitScript({ content: `window.__ivs=0;const si=window.setInterval;window.setInterval=function(f,ms,...a){window.__ivs++;return si(f,ms,...a);};
+      window.__hid=true;Object.defineProperty(document,'hidden',{configurable:true,get:()=>window.__hid});` });
+    await hid.route('http://cmp-fixture.test/**', (r) => r.fulfill({ contentType: 'text/html', body: CMP_FIXTURE }));
+    await hid.goto('http://cmp-fixture.test/');
+    await hid.addScriptTag({ content: copy('__extA') });
+    await hid.waitForTimeout(400);
+    ok(await hid.evaluate(() => window.__ivs) === 0, 'a hidden tab runs no interval for the extension-gone check');
+    await hid.evaluate(() => { delete window.__extA.runtime.id; });
+    await hid.waitForTimeout(3500);
+    ok(!(await banner(hid)), '...and a hidden tab whose extension is gone is not polled (it waits for the tab to return)');
+    await hid.evaluate(() => { window.__hid = false; document.dispatchEvent(new Event('visibilitychange')); });
+    await until(hid, true);
+    ok(await banner(hid), '...it stands down at once when the tab comes back into view');
+    await hid.close();
+  }
+
+  // 0.7.7: cookies.js looks for a banner before it measures the page. On a page
+  // with none, however much it mutates, the guard's page walk (getComputedStyle
+  // per node) does not run; with a banner it still does, once, before hiding.
+  {
+    const body = Array.from({ length: 400 }, (_, i) => `<p>Paragraph ${i} of page text.</p>`).join('');
+    const run = async (banner) => {
+      const pg = await ctx.newPage();
+      await pg.addInitScript({ content: `window.__gcs=0;const o=window.getComputedStyle.bind(window);window.getComputedStyle=function(...a){window.__gcs++;return o(...a);};` });
+      await pg.route('http://measure.test/**', (r) => r.fulfill({ contentType: 'text/html',
+        body: `<!doctype html><html><body><main>${body}</main>${banner ? '<div id="onetrust-banner-sdk">cookies</div>' : ''}</body></html>` }));
+      await pg.goto('http://measure.test/');
+      await pg.addScriptTag({ content: copy('__extA') });
+      await pg.waitForTimeout(300);
+      const base = await pg.evaluate(() => window.__gcs);
+      await pg.evaluate(async () => {
+        for (let i = 0; i < 20; i++) { const p = document.createElement('p'); p.textContent = 'live ' + i; document.querySelector('main').appendChild(p); await new Promise((r) => setTimeout(r, 30)); }
+      });
+      await pg.waitForTimeout(200);
+      const after = await pg.evaluate(() => window.__gcs);
+      const hidden = banner ? !(await pg.evaluate(() => document.getElementById('onetrust-banner-sdk').getClientRects().length > 0)) : true;
+      await pg.close();
+      return { base, grown: after - base, hidden };
+    };
+    const none = await run(false);
+    ok(none.grown < 50, `no banner on the page: 20 mutations cost ${none.grown} getComputedStyle calls (no page walk per sweep)`);
+    const withB = await run(true);
+    ok(withB.hidden && withB.base > 0, `a banner present: it is hidden and the guard still measured before hiding (${withB.base} calls)`);
+    ok(withB.grown < 50, `...and later mutations do not re-measure (${withB.grown} calls)`);
+  }
+
   // The other two scripts Quell puts into pages on a grant stand down the same way.
   const shownIn = (pg, x) => pg.evaluate((i) => document.getElementById(i).getClientRects().length > 0, x);
   const untilIn = (pg, x, want) => pg.waitForFunction(([i, w]) => (document.getElementById(i).getClientRects().length > 0) === w,
