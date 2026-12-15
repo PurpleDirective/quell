@@ -1009,8 +1009,8 @@ console.log('Review fixes: safety net, user gestures, columns, login pages, What
     ok(await p.evaluate(() => !document.getElementById('whatsNew').hidden && document.getElementById('firstRun').hidden && document.getElementById('mainCard').hidden),
       'updated user: the What’s new card shows, in place of the first-run card');
     ok(await p.evaluate(() => /^What.s new$/.test(document.getElementById('wnT').textContent) && document.querySelectorAll('.wn-list li').length === 4 && /Cookie banners and pop-ups/.test(document.getElementById('wnList').textContent)
-      && /Turn these on/.test(document.querySelector('#whatsNew [data-fr=turn]').textContent) && /Not now/.test(document.querySelector('#whatsNew [data-fr=skip]').textContent)),
-      'the card has a title, four short lines (incl. Cookie banners and pop-ups, which are off), "Turn these on" and "Not now"');
+      && /^\s*Turn on\s*$/.test(document.querySelector('#whatsNew [data-fr=turn]').textContent) && /Not now/.test(document.querySelector('#whatsNew [data-fr=skip]').textContent)),
+      'the card has a title, four short lines (incl. Cookie banners and pop-ups, which are off), "Turn on" and "Not now"');
     ok(await p.evaluate(() => !document.getElementById('wnAna').hidden && !!document.querySelector('#whatsNew [data-fr=analytics]')), 'with usage counts unset, the card carries the usage-counts line');
     let f = await fits(p);
     ok(f.over <= 0 && f.body <= 560, `the card fits the 360 x 560 popup with no scroll (overflow ${f.over}, ${f.body}px)`);

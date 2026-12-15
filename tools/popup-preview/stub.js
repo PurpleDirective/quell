@@ -29,6 +29,7 @@
     'first-run': ['https://www.google.com/search?q=egg', { firstRunDone: false, cookieEnabled: false, popupsEnabled: false, aiWebOn: false, aiWebAccess: false, linksEnabled: false }, [], 0],
     'whats-new': ['https://www.youtube.com/', { whatsNewSeen: '0.7.2', cookieEnabled: false, popupsEnabled: false }, [], 0],
     'no-run': ['chrome://newtab/', {}, [], 0],
+    'rows-off': ['https://www.youtube.com/', { aiEnabled: false, cookieEnabled: false, popupsEnabled: false, aiWebOn: false, linksEnabled: false }, [], 0],
     'no-access': ['https://www.youtube.com/', { cookieEnabled: false, popupsEnabled: false, aiWebAccess: false, linksEnabled: false }, [], 0, { noAccess: true }],
   };
   const [url, over, items0, net, flags = {}] = SC[sc] || SC.normal;
