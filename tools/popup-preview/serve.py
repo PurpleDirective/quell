@@ -42,9 +42,11 @@ class H(http.server.SimpleHTTPRequestHandler):
             manifest = json.loads((EXT / "manifest.json").read_text())
             js = f"window.__MANIFEST = {json.dumps(manifest)};\n" + (HERE / "stub.js").read_text()
             return self.send_body(js.encode(), "text/javascript; charset=utf-8")
+        if path == "/preview/i18n-fake.js":
+            return self.send_body((HERE / "i18n-fake.js").read_bytes(), "text/javascript; charset=utf-8")
         if path == "/src/popup/popup.html":
             html = (EXT / "src/popup/popup.html").read_text()
-            html = html.replace("<head>", '<head>\n  <script src="/preview/stub.js"></script>', 1)
+            html = html.replace("<head>", '<head>\n  <script src="/preview/i18n-fake.js"></script>\n  <script src="/preview/stub.js"></script>', 1)
             return self.send_body(html.encode(), "text/html; charset=utf-8")
         return super().do_GET()
 

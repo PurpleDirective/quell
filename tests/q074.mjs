@@ -8,6 +8,7 @@ import { chromium } from 'playwright';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { installI18n } from './i18n-shim.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const EXT = process.env.QUELL_EXT || path.resolve(HERE, '..', 'extension');
@@ -25,6 +26,7 @@ async function getContext() {
   });
   let w = c.serviceWorkers()[0];
   if (!w) w = await c.waitForEvent('serviceworker', { timeout: 20000 });
+  await installI18n(c);
   return { ctx: c, sw: w };
 }
 const { ctx, sw } = await getContext();

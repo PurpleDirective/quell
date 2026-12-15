@@ -5,13 +5,15 @@
 // Quell without it. A tab is a place where Firefox's permission prompt works.
 
 (async () => {
+  const I = globalThis.QuellI18n;
+  I.apply();
   const CFG = globalThis.QUELL_CONFIG || {};
   if (CFG.PRIVACY_URL) document.getElementById('privacy').href = CFG.PRIVACY_URL;
   if (CFG.SPONSOR_URL) document.getElementById('sponsor').href = CFG.SPONSOR_URL;
   if (CFG.DONATE_URL) document.getElementById('donate').href = CFG.DONATE_URL;
   // Opera keeps extension settings on this device only; its sync skips them.
   if (globalThis.QuellBrowser && globalThis.QuellBrowser.opera) {
-    document.getElementById('syncNote').textContent = 'Your settings are saved in this browser.';
+    document.getElementById('syncNote').textContent = I.t('welcome_sync_opera');
   }
   document.getElementById('nvb').addEventListener('click', (e) => {
     const body = document.getElementById('neverBody');
@@ -28,7 +30,7 @@
     const s = await S.get();
     for (const [id, on] of [['chipCookies', s.cookieEnabled], ['chipPopups', s.popupsEnabled], ['chipLinks', s.linksEnabled]]) {
       const el = document.getElementById(id);
-      el.textContent = on ? 'On' : 'Off';
+      el.textContent = I.t(on ? 'on' : 'off');
       el.classList.toggle('on', !!on);
     }
     return s;
@@ -39,7 +41,7 @@
       onDone: async () => {
         await chips();
         card.querySelectorAll('[data-fr-ask], [data-fr-done]').forEach((el) => { el.hidden = true; });
-        card.querySelector('[data-fr="note"]').textContent = 'Saved. You can change any of this from the toolbar icon.';
+        card.querySelector('[data-fr="note"]').textContent = I.t('welcome_saved');
       },
     }).catch(() => {});
   } else if (s0) {

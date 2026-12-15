@@ -90,10 +90,10 @@ main { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 0 
 .notice { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 16px; font-size: 12px; }
 
 /* ---- buttons: one primary, one ghost ---- */
-.btn { border: 1px solid var(--btn-bd); background: transparent; color: var(--text); border-radius: 8px; padding: 0 16px; height: 32px; font-weight: 600; font-size: 13px; }
+.btn { border: 1px solid var(--btn-bd); background: transparent; color: var(--text); border-radius: 8px; padding: 4px 16px; min-height: 32px; font-weight: 600; font-size: 13px; line-height: 1.25; }
 .btn:hover { background: var(--hover); }
 .btn:active { transform: translateY(1px); }
-.btn.small { height: 28px; padding: 0 12px; font-size: 12px; }
+.btn.small { min-height: 28px; padding: 0 12px; font-size: 12px; }
 .btn:disabled { opacity: .6; cursor: default; }
 .btn.pri { background: linear-gradient(180deg, var(--pri-a), var(--pri-b)); color: var(--pri-text); border-color: transparent; }
 .btn.pri:hover { filter: brightness(1.06); }
@@ -137,7 +137,7 @@ main { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 0 
 .mi:hover { background: var(--hover); }
 .pause { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
 .pause #pauseBtn { flex: 1; }
-.pause select.mode { flex: 1; font-size: 13px; font-weight: 600; padding: 0 10px; max-width: none; }
+.pause select.mode { flex: 1; min-width: 0; font-size: 13px; font-weight: 600; padding: 0 10px; max-width: none; }
 .pause .for { color: var(--muted); font-size: 12px; }
 .site .opts { margin: 8px 0 0; }
 
@@ -155,13 +155,12 @@ main { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 0 
 .rt { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; }
 .rt b { font-weight: 600; font-size: 13px; }
 .rt small { color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.fstate { font-size: 12px; min-width: 24px; text-align: right; color: var(--muted); }
-.rsin:checked ~ .fstate::after { content: 'On'; }
-.rsin:not(:checked) ~ .fstate::after { content: 'Off'; }
-/* Quell off: every row reads Off. Each keeps its saved choice and comes back with the moon. */
-.is-off .rsin ~ .fstate::after { content: 'Off'; }
+.fstate { font-size: 12px; min-width: 24px; max-width: 64px; flex: none; text-align: right; color: var(--muted); overflow-wrap: anywhere; }
+/* The On/Off word is text in the row (popup.js renderFeatureSwitches). While Quell is off
+   every row reads Off and its switch is disabled; each keeps its saved choice and comes back with the moon. */
 .rsin:disabled { cursor: default; }
 .rs:has(.rsin:disabled), .xp:disabled { opacity: .55; cursor: default; }
+.is-off .rs:has(.rsin:disabled) { opacity: 1; }
 .xp { background: none; border: 0; color: var(--muted); width: 32px; height: 32px; display: grid; place-items: center; border-radius: 8px; flex: none; }
 .xp:hover { background: var(--hover); color: var(--text); }
 .xp[aria-expanded=true] .chev { transform: rotate(180deg); }
@@ -182,7 +181,7 @@ select.mode option { background: var(--bg); color: var(--text); }
 .seg { display: flex; border: 1px solid var(--card-b); border-radius: 8px; background: var(--well); padding: 2px; gap: 2px; min-width: 0; }
 .seg-o { flex: 1; position: relative; display: block; min-width: 0; }
 .seg-o input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer; }
-.seg-o span { display: block; text-align: center; padding: 5px 4px; min-height: 28px; border-radius: 6px; font-size: 12px; color: var(--muted); pointer-events: none; white-space: nowrap; }
+.seg-o span { display: flex; align-items: center; justify-content: center; text-align: center; padding: 4px 4px; min-height: 28px; height: 100%; border-radius: 6px; font-size: 12px; color: var(--muted); pointer-events: none; overflow-wrap: anywhere; hyphens: auto; line-height: 1.25; }
 .seg-o:hover span { background: var(--hover); }
 .seg-o input:checked + span { background: var(--hover); color: var(--text); font-weight: 600; }
 .seg-o input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 1px; }
@@ -227,8 +226,8 @@ select.mode option { background: var(--bg); color: var(--text); }
 
 /* ---- footer ---- */
 .ft { display: flex; justify-content: space-between; align-items: center; height: 36px; padding: 0 8px 0 8px; font-size: 11px; color: var(--muted); flex: none; border-top: 1px solid var(--line); }
-.ft nav { display: flex; gap: 16px; padding-right: 8px; }
-.ft a { color: var(--muted); text-decoration: none; padding: 8px 0; opacity: .85; }
+.ft nav { display: flex; gap: 16px; padding-right: 8px; min-width: 0; }
+.ft a { color: var(--muted); text-decoration: none; padding: 8px 0; opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .ft a:hover { color: var(--text); opacity: 1; }
 .gearb { background: none; border: 0; color: var(--muted); width: 32px; height: 32px; display: grid; place-items: center; border-radius: 8px; }
 .gearb:hover, .gearb[aria-expanded=true] { background: var(--hover); color: var(--text); }

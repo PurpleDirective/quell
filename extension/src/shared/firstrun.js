@@ -19,6 +19,7 @@
   const hasChrome = typeof chrome !== 'undefined' && !!chrome.runtime;
   const IS_FIREFOX = hasChrome && typeof chrome.runtime.getURL === 'function'
     && chrome.runtime.getURL('').startsWith('moz-extension:');
+  const t = (key, subs) => (g.QuellI18n ? g.QuellI18n.t(key, subs) : key);
   const DATA = ['technicalAndInteraction'];
   const ALL_SITES = ['<all_urls>'];
   // The version whose "What's new" card exists. A fresh install has seen it by
@@ -88,10 +89,10 @@
     done.hidden = !both;
     card.querySelectorAll('[data-fr-ask-only]').forEach((el) => { el.hidden = both; });
     // Copy written for the two-button ask is swapped for its one-button version.
-    if (both) card.querySelectorAll('[data-fr-upgrade]').forEach((el) => { el.textContent = el.dataset.frUpgrade; });
+    if (both) card.querySelectorAll('[data-fr-upgrade-i18n]').forEach((el) => { el.textContent = t(el.dataset.frUpgradeI18n); });
     // The card's spoken name must not come from text the upgrade card hides.
     const label = document.getElementById(card.getAttribute('aria-labelledby') || '');
-    if (both && label && label.hidden) { card.removeAttribute('aria-labelledby'); card.setAttribute('aria-label', 'Usage counts'); }
+    if (both && label && label.hidden) { card.removeAttribute('aria-labelledby'); card.setAttribute('aria-label', t('usage_counts_short')); }
     box.checked = await analyticsOn(s);
 
     sentBtn.addEventListener('click', () => {
@@ -141,7 +142,7 @@
       const granted = hasChrome && chrome.permissions && g.QuellGrant
         ? await g.QuellGrant.ask({ origins: ALL_SITES }, answer, { track: 'firstrun_turn_on' }) : false;
       if (!granted) {
-        note.textContent = 'Not turned on: your browser didn’t allow it. You can try again or skip.';
+        note.textContent = t('fr_not_allowed');
         return;
       }
       // Counted by the background when it closes the grant (grant.js), once,

@@ -21,7 +21,7 @@
       <section class="hero" id="hero">
         <!-- The moon is the master switch. -->
         <label class="moon" for="enabled">
-          <input type="checkbox" role="switch" id="enabled" aria-label="Quell on or off" />
+          <input type="checkbox" role="switch" id="enabled" data-i18n-attr="aria-label:master_switch" />
           <span class="halo"></span><span class="halo2"></span>
           <svg class="moonsvg" width="55" height="60" viewBox="26 20 80 88" aria-hidden="true">
             <circle class="earth" cx="74" cy="64" r="36" fill="rgba(184,212,232,.035)" stroke="rgba(184,212,232,.12)" stroke-width=".7"/>
@@ -40,47 +40,47 @@
       <!-- Firefox can install Quell without its Google/Bing access granted; say
            so plainly instead of silently doing nothing. Hidden where granted. -->
       <div class="card notice" id="accessNotice" hidden>
-        <span>Quell needs your OK to work on Google and Bing.</span>
-        <button type="button" class="btn pri small" id="grantBase">Allow</button>
+        <span data-i18n="access_notice"></span>
+        <button type="button" class="btn pri small" id="grantBase" data-i18n="allow"></button>
       </div>
 
       <!-- First run: shown once, here and on the welcome page. -->
       <section class="card frc" id="firstRun" hidden aria-labelledby="frT">
-        <p class="fr-def" id="frT" data-fr-ask-only><strong>Cookie banners</strong> hides “we use cookies” notices and can say “reject all” for you. <strong>Pop-ups</strong> hides newsletter boxes, chat bubbles and “open in app” banners. The same access lets Quell hide AI buttons and clean tracking from links on other sites.</p>
+        <p class="fr-def" id="frT" data-fr-ask-only data-i18n-rich="fr_intro"></p>
         <div class="ana">
-          <label class="ck"><input type="checkbox" data-fr="analytics" /><span>Share anonymous usage counts to help improve Quell</span></label>
-          <button type="button" class="tbtn" data-fr="sentBtn" aria-expanded="false" aria-controls="frSent">What’s sent</button>
-          <p class="sentp" id="frSent" hidden>A random install ID, Quell version and browser, which switches are on, how many items each feature hid, popup opens and button clicks, and error messages. Never the pages you visit, your searches or your browsing history.</p>
+          <label class="ck"><input type="checkbox" data-fr="analytics" /><span data-i18n="share_counts"></span></label>
+          <button type="button" class="tbtn" data-fr="sentBtn" data-i18n="whats_sent" aria-expanded="false" aria-controls="frSent"></button>
+          <p class="sentp" id="frSent" hidden data-i18n="sent_body"></p>
         </div>
         <div class="two" data-fr-ask>
-          <button type="button" class="btn pri" data-fr="turn">Turn on</button>
-          <button type="button" class="btn ghostb" data-fr="skip">Not now</button>
+          <button type="button" class="btn pri" data-fr="turn" data-i18n="turn_on"></button>
+          <button type="button" class="btn ghostb" data-fr="skip" data-i18n="not_now"></button>
         </div>
         <div class="two" data-fr-done hidden>
-          <button type="button" class="btn pri" data-fr="done">Save</button>
+          <button type="button" class="btn pri" data-fr="done" data-i18n="save"></button>
         </div>
-        <p class="fine" data-fr="note" data-fr-upgrade="Save keeps your choice above. You can change it any time in Quell’s settings." role="status" aria-live="polite">Either button saves your choice above. Turning them on asks your browser once for access to all sites; Quell never records the pages you visit.</p>
+        <p class="fine" data-fr="note" data-i18n="fr_note" data-fr-upgrade-i18n="fr_note_upgrade" role="status" aria-live="polite"></p>
       </section>
 
       <!-- Shown once to a user who updated to 0.7.4: Links and AI on websites start off. -->
       <section class="card frc" id="whatsNew" hidden aria-labelledby="wnT">
-        <button type="button" class="ghost ic-btn wn-x" id="wnClose" aria-label="Close">
+        <button type="button" class="ghost ic-btn wn-x" id="wnClose" data-i18n-attr="aria-label:close">
           <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
         </button>
-        <h2 class="wn-t" id="wnT">What’s new</h2>
+        <h2 class="wn-t" id="wnT" data-i18n="whats_new"></h2>
         <ul class="wn-list" id="wnList"></ul>
         <p class="wn-sum" id="wnSum"></p>
         <div class="ana" id="wnAna">
-          <label class="ck"><input type="checkbox" data-fr="analytics" /><span>Share anonymous usage counts to help improve Quell</span></label>
-          <button type="button" class="tbtn" data-fr="sentBtn" aria-expanded="false" aria-controls="wnSent">What’s sent</button>
-          <p class="sentp" id="wnSent" hidden>A random install ID, Quell version and browser, which switches are on, how many items each feature hid, popup opens and button clicks, and error messages. Never the pages you visit, your searches or your browsing history.</p>
+          <label class="ck"><input type="checkbox" data-fr="analytics" /><span data-i18n="share_counts"></span></label>
+          <button type="button" class="tbtn" data-fr="sentBtn" data-i18n="whats_sent" aria-expanded="false" aria-controls="wnSent"></button>
+          <p class="sentp" id="wnSent" hidden data-i18n="sent_body"></p>
         </div>
         <div class="two" data-fr-ask>
-          <button type="button" class="btn pri" data-fr="turn">Turn on</button>
-          <button type="button" class="btn ghostb" data-fr="skip">Not now</button>
+          <button type="button" class="btn pri" data-fr="turn" data-i18n="turn_on"></button>
+          <button type="button" class="btn ghostb" data-fr="skip" data-i18n="not_now"></button>
         </div>
-        <div class="two" data-fr-done hidden><button type="button" class="btn pri" data-fr="done">Save</button></div>
-        <p class="fine" data-fr="note" role="status" aria-live="polite">What is listed is off until you turn it on. This asks your browser once for access to all sites.</p>
+        <div class="two" data-fr-done hidden><button type="button" class="btn pri" data-fr="done" data-i18n="save"></button></div>
+        <p class="fine" data-fr="note" data-i18n="wn_note" role="status" aria-live="polite"></p>
       </section>
 
       <!-- Browser pages no extension may touch (new tab, browser settings, about:):
@@ -88,12 +88,12 @@
       <section class="card frc" id="noRunNews" hidden aria-labelledby="nrT">
         <h2 class="wn-t" id="nrT"></h2>
         <ul class="wn-list" id="nrList"></ul>
-        <p class="fine">Your settings show on any website.</p>
+        <p class="fine" data-i18n="nr_fine"></p>
       </section>
 
       <div class="card" id="mainCard">
       <!-- What Quell hid on the page the user is looking at. -->
-      <section class="items" id="itemsCard" hidden aria-label="Hidden on this page">
+      <section class="items" id="itemsCard" hidden data-i18n-attr="aria-label:hidden_here_aria">
         <ul id="itemList"></ul>
         <button type="button" class="tbtn more" id="itemsMore" hidden aria-expanded="false"></button>
       </section>
@@ -103,99 +103,99 @@
         <div class="srow">
           <span class="host" id="siteHost"></span>
           <span class="menuwrap">
-            <button type="button" class="ghost ic-btn" id="siteMenuBtn" aria-label="More for this site" aria-haspopup="true" aria-expanded="false" aria-controls="siteMenu">
+            <button type="button" class="ghost ic-btn" id="siteMenuBtn" data-i18n-attr="aria-label:site_more" aria-haspopup="true" aria-expanded="false" aria-controls="siteMenu">
               <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="3" cy="8" r="1.3" fill="currentColor"/><circle cx="8" cy="8" r="1.3" fill="currentColor"/><circle cx="13" cy="8" r="1.3" fill="currentColor"/></svg>
             </button>
             <div class="menu" id="siteMenu" hidden>
-              <button type="button" class="mi" id="siteMore" aria-expanded="false" aria-controls="siteDetail">Choose per feature</button>
-              <button type="button" class="mi" id="reportBtn">This site looks broken</button>
+              <button type="button" class="mi" id="siteMore" aria-expanded="false" aria-controls="siteDetail" data-i18n="site_choose"></button>
+              <button type="button" class="mi" id="reportBtn" data-i18n="site_broken"></button>
             </div>
           </span>
         </div>
         <div class="pause" id="pauseRow">
-          <button type="button" class="btn" id="pauseBtn">Pause here</button>
-          <label class="for" for="pauseDur">for</label>
-          <select class="mode" id="pauseDur"><option value="hour">1 hour</option><option value="today">Today</option><option value="always">Always</option></select>
+          <button type="button" class="btn" id="pauseBtn" data-i18n="pause_here"></button>
+          <label class="for" for="pauseDur" data-i18n="pause_for"></label>
+          <select class="mode" id="pauseDur"><option value="hour" data-i18n="pause_hour"></option><option value="today" data-i18n="pause_today"></option><option value="always" data-i18n="pause_always"></option></select>
         </div>
         <div class="pause" id="resumeRow" hidden>
-          <button type="button" class="btn pri block" id="resumeBtn">Resume on this site</button>
+          <button type="button" class="btn pri block" id="resumeBtn" data-i18n="resume_site"></button>
         </div>
         <div class="opts" id="siteDetail" hidden>
           <div class="orow" id="siteAiRow" hidden>
-            <label class="olabel" for="siteAi">Keep AI on this site</label>
+            <label class="olabel" for="siteAi" data-i18n="keep_ai_site"></label>
             <label class="sw"><input type="checkbox" role="switch" id="siteAi" /><span class="knob"></span></label>
           </div>
           <div class="orow" id="siteRow" hidden>
-            <label class="olabel" for="siteAllow">Allow cookie banners here</label>
+            <label class="olabel" for="siteAllow" data-i18n="allow_cookies_here"></label>
             <label class="sw"><input type="checkbox" role="switch" id="siteAllow" /><span class="knob"></span></label>
           </div>
           <div class="orow" id="sitePopRow" hidden>
-            <label class="olabel" for="sitePop">Allow pop-ups here</label>
+            <label class="olabel" for="sitePop" data-i18n="allow_popups_here"></label>
             <label class="sw"><input type="checkbox" role="switch" id="sitePop" /><span class="knob"></span></label>
           </div>
         </div>
       </section>
 
       <!-- The three features. -->
-      <section class="feat" id="featCard" aria-label="What Quell does">
+      <section class="feat" id="featCard" data-i18n-attr="aria-label:feat_aria">
         <!-- SEARCH -->
         <div class="frow">
           <label class="rs" for="aiEnabled">
             <input type="checkbox" role="switch" class="rsin" id="aiEnabled" aria-describedby="gSearchD" />
             <svg class="gly" width="18" height="18" viewBox="26 20 80 88" aria-hidden="true"><path d="M89.3 31.41A36 36 0 1 0 89.3 96.59A34 34 0 0 1 89.3 31.41Z" stroke-width="6" stroke-linejoin="round"/></svg>
-            <span class="rt"><b id="gSearch">Search</b><small id="gSearchD">AI answers you didn’t ask for</small></span>
+            <span class="rt"><b id="gSearch" data-i18n="row_search"></b><small id="gSearchD"></small></span>
             <span class="fstate" aria-hidden="true"></span>
           </label>
-          <button type="button" class="xp" id="searchExpand" aria-expanded="false" aria-controls="searchBody" aria-label="Search options"><svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" class="xp" id="searchExpand" aria-expanded="false" aria-controls="searchBody" data-i18n-attr="aria-label:search_options"><svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
         <div class="opts" id="searchBody" hidden>
           <fieldset class="oseg-wrap">
             <legend class="osub">Google</legend>
-            <div class="seg" role="radiogroup" aria-label="How Quell handles Google">
-              <label class="seg-o"><input type="radio" name="gmode" value="hide" /><span>Hide AI</span></label>
-              <label class="seg-o"><input type="radio" name="gmode" value="cleanweb" /><span>Classic results</span></label>
-              <label class="seg-o"><input type="radio" name="gmode" value="off" /><span>Leave it</span></label>
+            <div class="seg" role="radiogroup" data-i18n-attr="aria-label:google_handling">
+              <label class="seg-o"><input type="radio" name="gmode" value="hide" /><span data-i18n="mode_hide"></span></label>
+              <label class="seg-o"><input type="radio" name="gmode" value="cleanweb" /><span data-i18n="mode_classic"></span></label>
+              <label class="seg-o"><input type="radio" name="gmode" value="off" /><span data-i18n="mode_leave"></span></label>
             </div>
             <p class="hint" id="gmodeHint"></p>
           </fieldset>
           <div id="surfaces">
             <div class="orow">
-              <label class="olabel" for="sOverview">AI Overview above results</label>
+              <label class="olabel" for="sOverview" data-i18n="s_overview"></label>
               <label class="sw"><input type="checkbox" role="switch" id="sOverview" /><span class="knob"></span></label>
             </div>
             <div class="orow">
-              <label class="olabel" for="sAiMode">AI Mode</label>
+              <label class="olabel" for="sAiMode" data-i18n="s_aimode"></label>
               <label class="sw"><input type="checkbox" role="switch" id="sAiMode" /><span class="knob"></span></label>
             </div>
             <div class="orow">
-              <label class="olabel" for="sPaa">Answers you open in “People also ask”<small id="sPaaD">Kept. You asked for these</small></label>
+              <label class="olabel" for="sPaa"><span data-i18n="s_paa"></span><small id="sPaaD"></small></label>
               <label class="sw"><input type="checkbox" role="switch" id="sPaa" aria-describedby="sPaaD" /><span class="knob"></span></label>
             </div>
             <div class="orow">
-              <label class="olabel" for="sGemini">Gemini buttons &amp; promos</label>
+              <label class="olabel" for="sGemini" data-i18n="s_gemini"></label>
               <label class="sw"><input type="checkbox" role="switch" id="sGemini" /><span class="knob"></span></label>
             </div>
           </div>
           <div class="orow">
-            <label class="olabel" for="bing">Bing Copilot<small>Panel, buttons &amp; suggestions</small></label>
+            <label class="olabel" for="bing"><span data-i18n="bing_copilot"></span><small data-i18n="bing_copilot_d"></small></label>
             <label class="sw"><input type="checkbox" role="switch" id="bing" /><span class="knob"></span></label>
           </div>
           <div class="orow">
-            <label class="olabel" for="engines">DuckDuckGo, Brave &amp; Yahoo<small id="enginesD">Asks your browser for access to these three sites</small></label>
+            <label class="olabel" for="engines"><span data-i18n="other_engines"></span><small id="enginesD" data-i18n="other_engines_d"></small></label>
             <label class="sw"><input type="checkbox" role="switch" id="engines" aria-describedby="enginesD" /><span class="knob"></span></label>
           </div>
           <div id="engineModes">
             <div class="orow">
               <label class="olabel" for="ddgMode">DuckDuckGo</label>
-              <select class="mode" id="ddgMode"><option value="clean">Off at the source</option><option value="hide">Hide it</option><option value="off">Leave it</option></select>
+              <select class="mode" id="ddgMode"><option value="clean" data-i18n="mode_source"></option><option value="hide" data-i18n="mode_hide_it"></option><option value="off" data-i18n="mode_leave"></option></select>
             </div>
             <div class="orow">
               <label class="olabel" for="braveMode">Brave</label>
-              <select class="mode" id="braveMode"><option value="clean">Off at the source</option><option value="hide">Hide it</option><option value="off">Leave it</option></select>
+              <select class="mode" id="braveMode"><option value="clean" data-i18n="mode_source"></option><option value="hide" data-i18n="mode_hide_it"></option><option value="off" data-i18n="mode_leave"></option></select>
             </div>
             <div class="orow">
               <label class="olabel" for="yahooMode">Yahoo</label>
-              <select class="mode" id="yahooMode"><option value="hide">Hide it</option><option value="off">Leave it</option></select>
+              <select class="mode" id="yahooMode"><option value="hide" data-i18n="mode_hide_it"></option><option value="off" data-i18n="mode_leave"></option></select>
             </div>
           </div>
         </div>
@@ -205,14 +205,14 @@
           <label class="rs" for="cookies">
             <input type="checkbox" role="switch" class="rsin" id="cookies" aria-describedby="cookiesD" />
             <svg class="gly" width="18" height="18" viewBox="26 20 80 88" aria-hidden="true"><path d="M89.3 31.41A36 36 0 1 0 89.3 96.59A34 34 0 0 1 89.3 31.41Z" stroke-width="6" stroke-linejoin="round"/></svg>
-            <span class="rt"><b id="gCookies">Cookie banners</b><small id="cookiesD">Asks your browser for all-sites access</small></span>
+            <span class="rt"><b id="gCookies" data-i18n="row_cookies"></b><small id="cookiesD"></small></span>
             <span class="fstate" aria-hidden="true"></span>
           </label>
-          <button type="button" class="xp" id="cookieExpand" aria-expanded="false" aria-controls="cookieBody" aria-label="Cookie banner options"><svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" class="xp" id="cookieExpand" aria-expanded="false" aria-controls="cookieBody" data-i18n-attr="aria-label:cookie_options"><svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
         <div class="opts" id="cookieBody" hidden>
           <div class="orow" id="rejectRow">
-            <label class="olabel" for="cookieReject">Say “reject all” for me<small id="rejectD">Instead of just hiding the banner. Lets the site’s consent tool load so it can answer.</small></label>
+            <label class="olabel" for="cookieReject"><span data-i18n="reject_label"></span><small id="rejectD" data-i18n="reject_d"></small></label>
             <label class="sw"><input type="checkbox" role="switch" id="cookieReject" aria-describedby="rejectD" /><span class="knob"></span></label>
           </div>
         </div>
@@ -222,26 +222,26 @@
           <label class="rs" for="popups">
             <input type="checkbox" role="switch" class="rsin" id="popups" aria-describedby="popupsD" />
             <svg class="gly" width="18" height="18" viewBox="26 20 80 88" aria-hidden="true"><path d="M89.3 31.41A36 36 0 1 0 89.3 96.59A34 34 0 0 1 89.3 31.41Z" stroke-width="6" stroke-linejoin="round"/></svg>
-            <span class="rt"><b id="gPopups">Pop-ups</b><small id="popupsD">Sign-up boxes, chat bubbles, “open in app”</small></span>
+            <span class="rt"><b id="gPopups" data-i18n="row_popups"></b><small id="popupsD"></small></span>
             <span class="fstate" aria-hidden="true"></span>
           </label>
-          <button type="button" class="xp" id="popupExpand" aria-expanded="false" aria-controls="popupBody" aria-label="Pop-up options"><svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" class="xp" id="popupExpand" aria-expanded="false" aria-controls="popupBody" data-i18n-attr="aria-label:popup_options"><svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
         <div class="opts" id="popupBody" hidden>
           <div class="orow">
-            <label class="olabel" for="pNews">Newsletter sign-ups</label>
+            <label class="olabel" for="pNews" data-i18n="p_news"></label>
             <label class="sw"><input type="checkbox" role="switch" id="pNews" /><span class="knob"></span></label>
           </div>
           <div class="orow">
-            <label class="olabel" for="pChat">Chat widgets</label>
+            <label class="olabel" for="pChat" data-i18n="p_chat"></label>
             <label class="sw"><input type="checkbox" role="switch" id="pChat" /><span class="knob"></span></label>
           </div>
           <div class="orow">
-            <label class="olabel" for="pApp">“Open in app” banners</label>
+            <label class="olabel" for="pApp" data-i18n="p_app"></label>
             <label class="sw"><input type="checkbox" role="switch" id="pApp" /><span class="knob"></span></label>
           </div>
           <div class="orow">
-            <label class="olabel" for="pSignup">Sign-up and log-in prompts<small id="pSignupD"></small></label>
+            <label class="olabel" for="pSignup"><span data-i18n="p_signup"></span><small id="pSignupD"></small></label>
             <label class="sw"><input type="checkbox" role="switch" id="pSignup" aria-describedby="pSignupD" /><span class="knob"></span></label>
           </div>
         </div>
@@ -251,14 +251,14 @@
           <label class="rs" for="links">
             <input type="checkbox" role="switch" class="rsin" id="links" aria-describedby="linksD" />
             <svg class="gly" width="18" height="18" viewBox="26 20 80 88" aria-hidden="true"><path d="M89.3 31.41A36 36 0 1 0 89.3 96.59A34 34 0 0 1 89.3 31.41Z" stroke-width="6" stroke-linejoin="round"/></svg>
-            <span class="rt"><b id="gLinks">Remove tracking from links</b><small id="linksD">Asks your browser for all-sites access</small></span>
+            <span class="rt"><b id="gLinks" data-i18n="row_links"></b><small id="linksD"></small></span>
             <span class="fstate" aria-hidden="true"></span>
           </label>
-          <button type="button" class="xp" id="linkExpand" aria-expanded="false" aria-controls="linkBody" aria-label="Link options"><svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" class="xp" id="linkExpand" aria-expanded="false" aria-controls="linkBody" data-i18n-attr="aria-label:link_options"><svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
         <div class="opts" id="linkBody" hidden>
           <div class="orow">
-            <label class="olabel" for="linkWarn">Warn me if a site swaps an affiliate code<small id="linkWarnD">Only warns. Quell never changes an affiliate code</small></label>
+            <label class="olabel" for="linkWarn"><span data-i18n="link_warn"></span><small id="linkWarnD" data-i18n="link_warn_d"></small></label>
             <label class="sw"><input type="checkbox" role="switch" id="linkWarn" aria-describedby="linkWarnD" /><span class="knob"></span></label>
           </div>
         </div>
@@ -268,30 +268,30 @@
           <label class="rs" for="aiWeb">
             <input type="checkbox" role="switch" class="rsin" id="aiWeb" aria-describedby="aiWebD" />
             <svg class="gly" width="18" height="18" viewBox="26 20 80 88" aria-hidden="true"><path d="M89.3 31.41A36 36 0 1 0 89.3 96.59A34 34 0 0 1 89.3 31.41Z" stroke-width="6" stroke-linejoin="round"/></svg>
-            <span class="rt"><b id="gAiWeb">AI on websites</b><small id="aiWebD">AI buttons and chat assistants on other sites</small></span>
+            <span class="rt"><b id="gAiWeb" data-i18n="row_aiweb"></b><small id="aiWebD"></small></span>
             <span class="fstate" aria-hidden="true"></span>
           </label>
-          <button type="button" class="xp" id="aiWebExpand" aria-expanded="false" aria-controls="aiWebBody" aria-label="AI on websites options"><svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" class="xp" id="aiWebExpand" aria-expanded="false" aria-controls="aiWebBody" data-i18n-attr="aria-label:aiweb_options"><svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
         <div class="opts" id="aiWebBody" hidden>
           <div class="orow" id="aiWebAccessRow">
-            <span class="olabel">Hiding buttons and panels needs access to all sites<small>Your browser asks once. Quell gives it back when nothing uses it.</small></span>
-            <button type="button" class="btn small" id="aiWebGrant">Allow</button>
+            <span class="olabel"><span data-i18n="aiweb_access"></span><small data-i18n="aiweb_access_d"></small></span>
+            <button type="button" class="btn small" id="aiWebGrant" data-i18n="allow"></button>
           </div>
           <div class="orow">
-            <label class="olabel" for="aiWebButtons">AI buttons and panels<small>“Ask AI” buttons on sites such as docs and shops</small></label>
+            <label class="olabel" for="aiWebButtons"><span data-i18n="aiweb_buttons"></span><small data-i18n="aiweb_buttons_d"></small></label>
             <label class="sw"><input type="checkbox" role="switch" id="aiWebButtons" /><span class="knob"></span></label>
           </div>
           <div class="orow">
-            <label class="olabel" for="aiWebChat">AI chat assistants<small>Chat widgets whose product is the AI agent</small></label>
+            <label class="olabel" for="aiWebChat"><span data-i18n="aiweb_chat"></span><small data-i18n="aiweb_chat_d"></small></label>
             <label class="sw"><input type="checkbox" role="switch" id="aiWebChat" /><span class="knob"></span></label>
           </div>
           <div class="orow">
-            <label class="olabel" for="aiWebSupport">Support chats that use AI<small>Can remove a site’s support chat</small></label>
+            <label class="olabel" for="aiWebSupport"><span data-i18n="aiweb_support"></span><small data-i18n="aiweb_support_d"></small></label>
             <label class="sw"><input type="checkbox" role="switch" id="aiWebSupport" /><span class="knob"></span></label>
           </div>
           <div class="orow">
-            <label class="olabel" for="aiWebReplay">AI session recording<small>Stops recording tools that replay your visit</small></label>
+            <label class="olabel" for="aiWebReplay"><span data-i18n="aiweb_replay"></span><small data-i18n="aiweb_replay_d"></small></label>
             <label class="sw"><input type="checkbox" role="switch" id="aiWebReplay" /><span class="knob"></span></label>
           </div>
         </div>
@@ -304,28 +304,28 @@
     </main>
 
     <!-- Quiet settings: opened from the gear. -->
-    <section class="settings" id="settings" hidden aria-label="Settings">
+    <section class="settings" id="settings" hidden data-i18n-attr="aria-label:settings_aria">
       <div class="card settingscard">
         <div class="orow first">
-          <label class="olabel" for="analyticsSwitch">Anonymous usage counts<small id="analyticsD">Counts only, to help improve Quell. Never the pages you visit.</small></label>
+          <label class="olabel" for="analyticsSwitch"><span data-i18n="usage_counts"></span><small id="analyticsD" data-i18n="usage_counts_d"></small></label>
           <label class="sw"><input type="checkbox" role="switch" id="analyticsSwitch" aria-describedby="analyticsD" /><span class="knob"></span></label>
         </div>
-        <button type="button" class="tbtn" id="sentBtn2" aria-expanded="false" aria-controls="sent2">What’s sent</button>
-        <p class="sentp wide" id="sent2" hidden>A random install ID, Quell version and browser, which switches are on, how many items each feature hid, popup opens and button clicks, and error messages. Never the pages you visit, your searches or your browsing history.</p>
+        <button type="button" class="tbtn" id="sentBtn2" aria-expanded="false" aria-controls="sent2" data-i18n="whats_sent"></button>
+        <p class="sentp wide" id="sent2" hidden data-i18n="sent_body"></p>
       </div>
-      <nav class="links" aria-label="More">
-        <a id="feedback" href="#" target="_blank" rel="noopener">Feedback</a>
-        <a id="privacy" href="#" target="_blank" rel="noopener">Privacy</a>
-        <a class="pd" href="https://purpledirective.com" target="_blank" rel="noopener">by Purple Directive</a>
+      <nav class="links" data-i18n-attr="aria-label:more_aria">
+        <a id="feedback" href="#" target="_blank" rel="noopener" data-i18n="feedback"></a>
+        <a id="privacy" href="#" target="_blank" rel="noopener" data-i18n="privacy"></a>
+        <a class="pd" href="https://purpledirective.com" target="_blank" rel="noopener" data-i18n="by_pd"></a>
       </nav>
     </section>
 
     <footer class="ft">
-      <button type="button" class="gearb" id="gearBtn" aria-label="Settings" aria-expanded="false" aria-controls="settings"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
-      <nav aria-label="Quell links">
-        <a id="rate" href="#" target="_blank" rel="noopener">Rate</a>
-        <a id="sponsor" href="#" target="_blank" rel="noopener">Sponsor</a>
-        <a id="donate" href="#" target="_blank" rel="noopener">Donate</a>
+      <button type="button" class="gearb" id="gearBtn" data-i18n-attr="aria-label:settings_aria" aria-expanded="false" aria-controls="settings"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      <nav data-i18n-attr="aria-label:quell_links_aria">
+        <a id="rate" href="#" target="_blank" rel="noopener" data-i18n="rate"></a>
+        <a id="sponsor" href="#" target="_blank" rel="noopener" data-i18n="sponsor"></a>
+        <a id="donate" href="#" target="_blank" rel="noopener" data-i18n="donate"></a>
       </nav>
     </footer>
   </div>
@@ -335,25 +335,26 @@
     <h2 id="confirmT"></h2>
     <p id="confirmB"></p>
     <div class="dlg-actions">
-      <button type="button" class="btn ghostb" id="confirmNo">Keep hidden</button>
-      <button type="button" class="btn pri" id="confirmYes">Show it</button>
+      <button type="button" class="btn ghostb" id="confirmNo" data-i18n="keep_hidden"></button>
+      <button type="button" class="btn pri" id="confirmYes" data-i18n="show_it"></button>
     </div>
   </dialog>
 
   <!-- Breakage report: shows EXACTLY what is sent before anything is sent. -->
   <dialog id="reportDlg" aria-labelledby="reportT">
-    <h2 id="reportT">Tell us this site looks broken?</h2>
-    <p>Quell will send exactly this to Purple Directive, and nothing else:</p>
+    <h2 id="reportT" data-i18n="report_title"></h2>
+    <p data-i18n="report_intro"></p>
     <pre class="payload" id="reportPayload"></pre>
-    <p class="fine">No page address, no page content, no identifiers. Like any web request it reaches our server from your IP address; the server does not log or keep it.</p>
-    <p class="fine">Need it fixed right now? Use Pause here, or the switches under <em>Choose per feature</em>.</p>
+    <p class="fine" data-i18n="report_fine1"></p>
+    <p class="fine" data-i18n-rich="report_fine2"></p>
     <p class="report-status" id="reportStatus" role="status" aria-live="polite"></p>
     <div class="dlg-actions">
-      <button type="button" class="btn ghostb" id="reportCancel">Cancel</button>
-      <button type="button" class="btn pri" id="reportSend">Send report</button>
+      <button type="button" class="btn ghostb" id="reportCancel" data-i18n="cancel"></button>
+      <button type="button" class="btn pri" id="reportSend" data-i18n="report_send"></button>
     </div>
   </dialog>
 
+  <script src="../shared/i18n.js"></script>
   <script src="../shared/settings.js"></script>
   <script src="../shared/config.js"></script>
   <script src="../shared/browser.js"></script>

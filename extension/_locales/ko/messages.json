@@ -1,0 +1,1061 @@
+{
+  "extName": {
+    "message": "AI 개요·쿠키 팝업 숨기기 — Quell"
+  },
+  "extDescription": {
+    "message": "Google AI 개요, AI 모드, Bing Copilot을 숨기고 실제 검색 결과는 그대로 둡니다. 쿠키 배너와 팝업도 차단합니다. 무료."
+  },
+  "actionTitle": {
+    "message": "Quell"
+  },
+  "on": {
+    "message": "켬"
+  },
+  "off": {
+    "message": "끔"
+  },
+  "close": {
+    "message": "닫기"
+  },
+  "cancel": {
+    "message": "취소"
+  },
+  "save": {
+    "message": "저장"
+  },
+  "allow": {
+    "message": "허용"
+  },
+  "turn_on": {
+    "message": "켜기"
+  },
+  "not_now": {
+    "message": "나중에"
+  },
+  "show_it": {
+    "message": "표시"
+  },
+  "keep_hidden": {
+    "message": "계속 숨기기"
+  },
+  "list_sep": {
+    "message": ", "
+  },
+  "master_switch": {
+    "message": "Quell 켜기 또는 끄기"
+  },
+  "since": {
+    "message": "설치 후 $P1$개 숨김",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "fr_head_both": {
+    "message": "한 가지만 더요."
+  },
+  "fr_head_ready": {
+    "message": "Quell이 준비됐어요."
+  },
+  "fr_copy_both": {
+    "message": "Quell이 이미 검색, 쿠키 배너, 팝업을 조용하게 만들고 있어요. 익명 사용 횟수로 개선을 도와주시거나, 꺼 두셔도 돼요."
+  },
+  "fr_copy_ready": {
+    "message": "검색의 AI 답변을 숨겨요. 쿠키 배너와 팝업도 조용하게 만들까요?"
+  },
+  "paused_here": {
+    "message": "여기서 일시중지됨"
+  },
+  "until_time": {
+    "message": "$P1$까지",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "until_resume": {
+    "message": "다시 시작할 때까지"
+  },
+  "off_head": {
+    "message": "Quell이 꺼져 있어요."
+  },
+  "off_sub": {
+    "message": "어디에서도 숨기지 않아요. 달을 눌러 켜세요."
+  },
+  "on_head": {
+    "message": "Quell이 켜져 있어요."
+  },
+  "on_sub": {
+    "message": "Quell 켜짐 · $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "norun_head": {
+    "message": "이 페이지에서는 Quell이 작동하지 않아요."
+  },
+  "norun_sub": {
+    "message": "여기서 숨길 것이 없어요. $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "hid_things_one": {
+    "message": "이 페이지에서 $P1$개를 숨겼어요.",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "hid_things_other": {
+    "message": "이 페이지에서 $P1$개를 숨겼어요.",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "nothing_head": {
+    "message": "이 페이지에서 숨길 것이 없어요."
+  },
+  "access_notice": {
+    "message": "Google과 Bing에서 작동하려면 허용이 필요해요."
+  },
+  "fr_intro": {
+    "message": "**쿠키 배너**는 “쿠키를 사용합니다” 안내를 숨기고 대신 “모두 거부”를 눌러 줘요. **팝업**은 뉴스레터 창, 채팅 말풍선, “앱에서 열기” 배너를 숨겨요. 같은 접근 권한으로 다른 사이트의 AI 버튼을 숨기고 링크의 추적도 지울 수 있어요."
+  },
+  "share_counts": {
+    "message": "Quell 개선을 위해 익명 사용 횟수 공유"
+  },
+  "whats_sent": {
+    "message": "전송되는 내용"
+  },
+  "sent_body": {
+    "message": "무작위 설치 ID, Quell 버전과 브라우저, 켜진 스위치, 기능별로 숨긴 항목 수, 팝업을 연 횟수와 버튼 클릭 수, 오류 메시지. 방문한 페이지, 검색어, 방문 기록은 절대 보내지 않아요."
+  },
+  "fr_note": {
+    "message": "어느 버튼이든 위의 선택을 저장해요. 켜면 브라우저가 모든 사이트 접근 권한을 한 번 물어봐요. Quell은 방문한 페이지를 기록하지 않아요."
+  },
+  "fr_note_upgrade": {
+    "message": "저장하면 위의 선택이 유지돼요. Quell 설정에서 언제든 바꿀 수 있어요."
+  },
+  "fr_not_allowed": {
+    "message": "켜지지 않았어요. 브라우저가 허용하지 않았어요. 다시 시도하거나 건너뛰세요."
+  },
+  "usage_counts_short": {
+    "message": "사용 횟수"
+  },
+  "whats_new": {
+    "message": "새로운 기능"
+  },
+  "wn_note": {
+    "message": "목록의 항목은 켜기 전까지 꺼져 있어요. 모든 사이트 접근 권한을 브라우저가 한 번 물어봐요."
+  },
+  "wn_look": {
+    "message": "새로운 디자인."
+  },
+  "wn_cp": {
+    "message": "쿠키 배너와 팝업(가입 및 로그인 안내 포함)."
+  },
+  "wn_signup": {
+    "message": "가입 및 로그인 안내를 숨길 수 있어요."
+  },
+  "wn_aiweb": {
+    "message": "다른 웹사이트의 AI 버튼과 AI 채팅 도우미."
+  },
+  "wn_links": {
+    "message": "링크에서 추적 제거."
+  },
+  "wn_name_cookies": {
+    "message": "쿠키 배너"
+  },
+  "wn_name_popups": {
+    "message": "팝업"
+  },
+  "wn_name_aiweb": {
+    "message": "웹사이트의 AI"
+  },
+  "wn_name_links": {
+    "message": "링크 정리"
+  },
+  "wn_sum": {
+    "message": "켜지는 항목: $P1$.",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "nr_title": {
+    "message": "$P1$ 새로운 기능",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "nr_fine": {
+    "message": "설정은 모든 웹사이트에 적용돼요."
+  },
+  "rn_1": {
+    "message": "검색: Bing 뉴스의 AI 모드 탭을 숨겨요."
+  },
+  "rn_2": {
+    "message": "팝업: IMDb의 로그인 안내와 Walmart의 언어 팝업을 숨겨요."
+  },
+  "rn_3": {
+    "message": "웹사이트의 AI: Walmart의 Sparky AI 버튼을 숨겨요."
+  },
+  "rn_4": {
+    "message": "더 깔끔해진 팝업: 항목당 한 줄, 알맞은 크기."
+  },
+  "hidden_here_aria": {
+    "message": "이 페이지에서 숨긴 항목"
+  },
+  "peek": {
+    "message": "미리보기"
+  },
+  "undo": {
+    "message": "되돌리기"
+  },
+  "hide_again": {
+    "message": "다시 숨기기"
+  },
+  "peek_aria": {
+    "message": "$P1$ 미리보기",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "undo_aria": {
+    "message": "숨김 되돌리기: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "hide_again_aria": {
+    "message": "다시 숨기기: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "restored_here": {
+    "message": "이 페이지에서 복원됨"
+  },
+  "show_fewer": {
+    "message": "간단히 보기"
+  },
+  "show_more": {
+    "message": "$P1$개 더 보기",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "peek_default": {
+    "message": "몇 초 동안 페이지에 표시돼요."
+  },
+  "det_hidden_page": {
+    "message": "이 페이지에서 숨김"
+  },
+  "det_hidden": {
+    "message": "숨김"
+  },
+  "det_rejected": {
+    "message": "대신 거부함"
+  },
+  "det_engine_hidden": {
+    "message": "$P1$ · 숨김",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "site_more": {
+    "message": "이 사이트 더보기"
+  },
+  "site_choose": {
+    "message": "기능별로 선택"
+  },
+  "site_broken": {
+    "message": "이 사이트가 이상해 보여요"
+  },
+  "pause_here": {
+    "message": "여기서 일시중지"
+  },
+  "pause_for": {
+    "message": "기간"
+  },
+  "pause_hour": {
+    "message": "1시간"
+  },
+  "pause_today": {
+    "message": "오늘"
+  },
+  "pause_always": {
+    "message": "항상"
+  },
+  "resume_site": {
+    "message": "이 사이트에서 다시 시작"
+  },
+  "keep_ai_site": {
+    "message": "이 사이트에서는 AI 유지"
+  },
+  "allow_cookies_here": {
+    "message": "여기서는 쿠키 배너 허용"
+  },
+  "allow_popups_here": {
+    "message": "여기서는 팝업 허용"
+  },
+  "feat_aria": {
+    "message": "Quell의 기능"
+  },
+  "row_search": {
+    "message": "검색"
+  },
+  "row_cookies": {
+    "message": "쿠키 배너"
+  },
+  "row_popups": {
+    "message": "팝업"
+  },
+  "row_links": {
+    "message": "링크의 추적 제거"
+  },
+  "row_aiweb": {
+    "message": "웹사이트의 AI"
+  },
+  "status_off": {
+    "message": "Quell이 꺼져 있어요"
+  },
+  "row_off_search": {
+    "message": "검색의 AI 답변을 숨겨요"
+  },
+  "row_off_cookie": {
+    "message": "쿠키 안내를 숨겨요"
+  },
+  "row_off_popup": {
+    "message": "가입 및 채팅 팝업을 숨겨요"
+  },
+  "on_search_pages": {
+    "message": "검색 페이지에서 켜짐"
+  },
+  "on_other_pages": {
+    "message": "다른 페이지에서 켜짐"
+  },
+  "watching": {
+    "message": "지켜보는 중. 여기서 숨길 것이 없어요"
+  },
+  "banners_hid_one": {
+    "message": "배너 $P1$개 숨김",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "banners_hid_other": {
+    "message": "배너 $P1$개 숨김",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "banners_rejected_one": {
+    "message": "배너 $P1$개 거부",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "banners_rejected_other": {
+    "message": "배너 $P1$개 거부",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "hid_here": {
+    "message": "여기서 $P1$개 숨김",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "aiweb_off": {
+    "message": "웹사이트의 AI 버튼을 숨겨요"
+  },
+  "scripts_blocked_one": {
+    "message": "AI 스크립트 $P1$개 차단",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "scripts_blocked_other": {
+    "message": "AI 스크립트 $P1$개 차단",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "aiweb_need_access": {
+    "message": "버튼은 모든 사이트 접근 권한이 필요해요"
+  },
+  "links_off": {
+    "message": "링크의 추적기를 지워요"
+  },
+  "links_cleaned_one": {
+    "message": "여기서 링크 $P1$개 정리",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "links_cleaned_other": {
+    "message": "여기서 링크 $P1$개 정리",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "links_watching": {
+    "message": "지켜보는 중. 여기서 정리할 것이 없어요"
+  },
+  "prompts_closed_one": {
+    "message": "가입 안내 $P1$개 닫음",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "prompts_closed_other": {
+    "message": "가입 안내 $P1$개 닫음",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "search_options": {
+    "message": "검색 옵션"
+  },
+  "cookie_options": {
+    "message": "쿠키 배너 옵션"
+  },
+  "popup_options": {
+    "message": "팝업 옵션"
+  },
+  "link_options": {
+    "message": "링크 옵션"
+  },
+  "aiweb_options": {
+    "message": "웹사이트의 AI 옵션"
+  },
+  "google_handling": {
+    "message": "Quell이 Google을 처리하는 방식"
+  },
+  "mode_hide": {
+    "message": "AI 숨기기"
+  },
+  "mode_classic": {
+    "message": "클래식 결과"
+  },
+  "mode_leave": {
+    "message": "그대로 두기"
+  },
+  "hint_cleanweb": {
+    "message": "AI가 전혀 없는 Google의 기본 링크 목록이에요. 가장 안정적인 방법이에요."
+  },
+  "hint_leave": {
+    "message": "Quell은 Google을 제공되는 그대로 둬요."
+  },
+  "s_overview": {
+    "message": "검색 결과 위의 AI 개요"
+  },
+  "s_aimode": {
+    "message": "AI 모드"
+  },
+  "s_paa": {
+    "message": "“다른 사람들이 함께 찾는 질문”에서 연 답변"
+  },
+  "paa_kept": {
+    "message": "그대로 둬요. 직접 연 거예요"
+  },
+  "paa_hidden": {
+    "message": "이것도 숨김"
+  },
+  "s_gemini": {
+    "message": "Gemini 버튼과 프로모션"
+  },
+  "bing_copilot": {
+    "message": "Bing Copilot"
+  },
+  "bing_copilot_d": {
+    "message": "패널, 버튼, 추천"
+  },
+  "other_engines": {
+    "message": "DuckDuckGo, Brave, Yahoo"
+  },
+  "other_engines_d": {
+    "message": "이 세 사이트의 접근 권한을 브라우저에 물어봐요"
+  },
+  "mode_source": {
+    "message": "원천에서 끄기"
+  },
+  "mode_hide_it": {
+    "message": "숨기기"
+  },
+  "reject_label": {
+    "message": "대신 “모두 거부” 누르기"
+  },
+  "reject_d": {
+    "message": "배너를 숨기기만 하지 않고, 사이트의 동의 도구가 로드되어 응답하게 해요."
+  },
+  "p_news": {
+    "message": "뉴스레터 구독 창"
+  },
+  "p_chat": {
+    "message": "채팅 위젯"
+  },
+  "p_app": {
+    "message": "“앱에서 열기” 배너"
+  },
+  "p_signup": {
+    "message": "가입 및 로그인 안내"
+  },
+  "link_warn": {
+    "message": "사이트가 제휴 코드를 바꾸면 알림"
+  },
+  "link_warn_d": {
+    "message": "알리기만 해요. Quell은 제휴 코드를 절대 바꾸지 않아요"
+  },
+  "aiweb_access": {
+    "message": "버튼과 패널을 숨기려면 모든 사이트 접근 권한이 필요해요"
+  },
+  "aiweb_access_d": {
+    "message": "브라우저가 한 번 물어봐요. 쓰지 않게 되면 Quell이 돌려드려요."
+  },
+  "aiweb_buttons": {
+    "message": "AI 버튼과 패널"
+  },
+  "aiweb_buttons_d": {
+    "message": "문서나 쇼핑몰 등의 “Ask AI” 버튼"
+  },
+  "aiweb_chat": {
+    "message": "AI 채팅 도우미"
+  },
+  "aiweb_chat_d": {
+    "message": "AI 에이전트 자체가 제품인 채팅 위젯"
+  },
+  "aiweb_support": {
+    "message": "AI를 쓰는 고객지원 채팅"
+  },
+  "aiweb_support_d": {
+    "message": "사이트의 고객지원 채팅이 사라질 수 있어요"
+  },
+  "aiweb_replay": {
+    "message": "AI 세션 녹화"
+  },
+  "aiweb_replay_d": {
+    "message": "방문을 다시 재생하는 도구를 막아요"
+  },
+  "settings_aria": {
+    "message": "설정"
+  },
+  "more_aria": {
+    "message": "더보기"
+  },
+  "quell_links_aria": {
+    "message": "Quell 링크"
+  },
+  "usage_counts": {
+    "message": "익명 사용 횟수"
+  },
+  "usage_counts_d": {
+    "message": "Quell 개선을 위한 횟수만 보내요. 방문한 페이지는 절대 보내지 않아요."
+  },
+  "feedback": {
+    "message": "의견 보내기"
+  },
+  "privacy": {
+    "message": "개인정보"
+  },
+  "by_pd": {
+    "message": "Purple Directive 제작"
+  },
+  "rate": {
+    "message": "평가"
+  },
+  "sponsor": {
+    "message": "후원"
+  },
+  "donate": {
+    "message": "기부"
+  },
+  "err_list_full": {
+    "message": "사이트 목록이 가득 찼어요. 먼저 필요 없는 사이트를 삭제하세요."
+  },
+  "err_save": {
+    "message": "변경 사항을 저장하지 못했어요. 잠시 후 다시 시도하세요."
+  },
+  "info_gave_back_search": {
+    "message": "Quell이 모든 사이트 접근 권한을 돌려드렸어요. 이제 검색 페이지에서만 작동해요."
+  },
+  "info_gave_back_engines": {
+    "message": "Quell이 모든 사이트 접근 권한을 돌려드렸어요. Google, Bing, DuckDuckGo, Brave, Yahoo 접근 권한은 유지해요."
+  },
+  "info_gave_back_engines_off": {
+    "message": "Quell이 모든 사이트 접근 권한을 돌려드렸어요. DuckDuckGo, Brave, Yahoo가 사용 중이었어요. 이 세 곳만 허용하려면 다시 켜세요."
+  },
+  "cf_off_t": {
+    "message": "Quell을 끌까요?"
+  },
+  "cf_off_b": {
+    "message": "다시 켜기 전까지 AI 답변, 쿠키 배너, 팝업이 모든 사이트에 다시 표시돼요."
+  },
+  "cf_off_yes": {
+    "message": "끄기"
+  },
+  "cf_off_no": {
+    "message": "계속 켜 두기"
+  },
+  "cf_ai_t": {
+    "message": "검색의 AI를 다시 표시할까요?"
+  },
+  "cf_ai_b": {
+    "message": "Google, Bing 및 켜 둔 다른 검색엔진이 평소처럼 AI 답변을 표시해요."
+  },
+  "cf_google_t": {
+    "message": "Google의 AI를 그대로 둘까요?"
+  },
+  "cf_google_b": {
+    "message": "Google에서 AI 개요와 AI 모드가 다시 표시돼요."
+  },
+  "cf_overview_t": {
+    "message": "AI 개요를 다시 표시할까요?"
+  },
+  "cf_aimode_t": {
+    "message": "AI 모드를 다시 표시할까요?"
+  },
+  "cf_paa_t": {
+    "message": "“다른 사람들이 함께 찾는 질문”의 답변을 다시 표시할까요?"
+  },
+  "cf_gemini_t": {
+    "message": "Gemini 버튼과 프로모션을 다시 표시할까요?"
+  },
+  "cf_surface_one_b": {
+    "message": "Google이 평소처럼 표시해요. 언제든 다시 숨길 수 있어요."
+  },
+  "cf_surface_many_b": {
+    "message": "Google이 평소처럼 표시해요. 언제든 다시 숨길 수 있어요."
+  },
+  "cf_bing_t": {
+    "message": "Bing Copilot을 다시 표시할까요?"
+  },
+  "cf_bing_b": {
+    "message": "Bing의 Copilot 패널, 버튼, 추천이 다시 나타나요."
+  },
+  "cf_engine_t": {
+    "message": "이 검색엔진의 AI를 그대로 둘까요?"
+  },
+  "cf_engine_b": {
+    "message": "AI 답변이 다시 표시돼요."
+  },
+  "cf_siteai_t": {
+    "message": "$P1$에서 AI를 유지할까요?",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "cf_siteai_b": {
+    "message": "Quell은 이 사이트의 AI 답변을 건드리지 않아요. Quell의 나머지 기능은 계속 작동해요."
+  },
+  "cf_siteai_yes": {
+    "message": "여기서는 AI 유지"
+  },
+  "report_title": {
+    "message": "이 사이트가 이상해 보인다고 알릴까요?"
+  },
+  "report_intro": {
+    "message": "Quell은 아래 내용만 Purple Directive에 보내요."
+  },
+  "report_fine1": {
+    "message": "페이지 주소, 페이지 내용, 식별자는 포함되지 않아요. 다른 웹 요청처럼 사용자의 IP 주소로 서버에 도달하지만, 서버는 이를 기록하거나 보관하지 않아요."
+  },
+  "report_fine2": {
+    "message": "지금 바로 해결해야 한다면 ‘여기서 일시중지’나 ~~기능별로 선택~~ 아래의 스위치를 사용하세요."
+  },
+  "report_send": {
+    "message": "신고 보내기"
+  },
+  "rep_err_400": {
+    "message": "Quell이 이 주소는 신고할 수 없어요. 공개 웹사이트로 보이지 않아요."
+  },
+  "rep_err_429": {
+    "message": "지금 이곳에서 신고가 너무 많아요. 1분 후에 다시 시도하세요."
+  },
+  "rep_err_403": {
+    "message": "이 Quell은 신고를 보낼 수 없어요(스토어 버전만 가능해요)."
+  },
+  "rep_err_unknown": {
+    "message": "지금은 보내지 못했어요. 나중에 다시 시도하세요."
+  },
+  "rep_declined": {
+    "message": "보내지 않았어요. Firefox 권한이 거부됐어요."
+  },
+  "rep_sending": {
+    "message": "보내는 중…"
+  },
+  "rep_sent": {
+    "message": "보냈어요. 감사합니다. 신고는 매주 규칙 업데이트에 반영돼요."
+  },
+  "aff_notice": {
+    "message": "이 페이지가 방금 제휴 코드를 바꿨어요. Quell은 아무것도 바꾸지 않았어요."
+  },
+  "aff_learn_more": {
+    "message": "자세히 알아보기"
+  },
+  "aff_dismiss": {
+    "message": "닫기"
+  },
+  "welcome_title": {
+    "message": "Quell에 오신 것을 환영해요"
+  },
+  "welcome_lead": {
+    "message": "요청하지 않은 AI 답변을 숨기고, 나머지는 그대로 둬요."
+  },
+  "welcome_access": {
+    "message": "브라우저가 아직 Quell의 Google 및 Bing 작동을 허용하지 않았어요."
+  },
+  "welcome_allow": {
+    "message": "Google 및 Bing에서 허용"
+  },
+  "welcome_links_h": {
+    "message": "링크"
+  },
+  "welcome_search_p": {
+    "message": "Google 검색 결과 위의 AI 개요, AI 모드, Gemini, Bing Copilot을 숨겨요. “다른 사람들이 함께 찾는 질문”에서 직접 연 답변은 그대로 남아요. DuckDuckGo, Brave, Yahoo는 스위치 하나면 돼요."
+  },
+  "welcome_cookies_p": {
+    "message": "“쿠키를 사용합니다” 안내를 숨기고, 사이트가 Quell이 아는 동의 도구를 쓰면 대신 “모두 거부”를 눌러요."
+  },
+  "welcome_popups_p": {
+    "message": "뉴스레터 구독 창, 채팅 말풍선, “앱에서 열기” 배너, 그리고 본문이 이미 있는 페이지를 가리는 “계속 읽으려면 가입 또는 로그인” 창."
+  },
+  "welcome_links_p": {
+    "message": "링크에서 추적 코드(utm_, fbclid, gclid 등)를 지우고, Google 또는 Bing 결과를 바로 해당 사이트로 연결해요. 제휴 코드는 절대 건드리지 않아요. 쇼핑 페이지가 제휴 코드를 바꾸면 알려 주는 선택형 경고도 있어요."
+  },
+  "welcome_fr_h": {
+    "message": "쿠키 배너, 팝업, 링크 정리를 켤까요?"
+  },
+  "welcome_fr_h_upgrade": {
+    "message": "한 가지만 더요"
+  },
+  "welcome_fr_p": {
+    "message": "모든 사이트 접근 권한이 필요해요. 같은 접근 권한으로 다른 사이트의 AI 버튼을 숨기고 링크의 추적도 지울 수 있어요. 브라우저가 한 번 물어봐요. Quell은 방문한 페이지를 기록하지 않고, 쓰지 않게 되면 권한을 돌려드려요."
+  },
+  "welcome_note": {
+    "message": "어느 버튼이든 위의 선택을 저장해요."
+  },
+  "welcome_note_upgrade": {
+    "message": "저장하면 위의 선택이 유지돼요. 도구 모음 아이콘에서 언제든 바꿀 수 있어요."
+  },
+  "welcome_saved": {
+    "message": "저장했어요. 이 모든 것은 도구 모음 아이콘에서 바꿀 수 있어요."
+  },
+  "welcome_pin_h": {
+    "message": "Quell을 도구 모음에 고정하세요"
+  },
+  "welcome_pin_p": {
+    "message": "퍼즐 조각 메뉴를 열고 초승달을 고정하세요. 모든 스위치가 바로 작동해요. 사이트가 이상해 보이면 같은 곳에서 그 사이트만 Quell을 일시중지하세요."
+  },
+  "welcome_never": {
+    "message": "Quell이 절대 하지 않는 일"
+  },
+  "welcome_never_1": {
+    "message": "실제 검색 결과를 숨기는 일. 모든 릴리스에서 이를 테스트해요."
+  },
+  "welcome_never_2": {
+    "message": "방문한 페이지를 기록하는 일. Quell은 내 기기에서 작동해요. 익명 사용 횟수는 허용한 경우에만 전송되고, 페이지·검색·기록은 절대 포함되지 않아요."
+  },
+  "welcome_never_3": {
+    "message": "데이터를 판매하거나 공유하는 일, Quell을 고치고 개선하는 것 외의 용도로 쓰는 일."
+  },
+  "welcome_never_4": {
+    "message": "쓰지 않는 접근 권한을 붙들고 있는 일. 어떤 스위치도 모든 사이트 접근 권한이 필요 없게 되면(쿠키 배너, 팝업, 링크 정리, 웹사이트의 AI 버튼, DuckDuckGo·Brave·Yahoo) Quell이 돌려드려요."
+  },
+  "welcome_sync": {
+    "message": "설정은 북마크처럼 내 브라우저 계정을 통해 동기화돼요."
+  },
+  "welcome_sync_opera": {
+    "message": "설정은 이 브라우저에 저장돼요."
+  },
+  "welcome_never_fine": {
+    "message": "허용한 사용 횟수를 제외하면, Quell이 보내는 것은 직접 보내기로 한 “이 사이트가 이상해 보여요” 신고뿐이에요. 사이트 도메인과 Quell 버전만 포함되며, 보내기 전에 보여 드려요."
+  },
+  "welcome_privacy": {
+    "message": "개인정보 처리방침"
+  },
+  "welcome_sponsor": {
+    "message": "GitHub에서 후원"
+  },
+  "welcome_donate": {
+    "message": "카드로 기부"
+  },
+  "welcome_free": {
+    "message": "무료 오픈소스 · Purple Directive"
+  },
+  "lbl_ai_feature": {
+    "message": "AI 기능"
+  },
+  "lbl_copilot": {
+    "message": "Copilot"
+  },
+  "lbl_cookie_banner": {
+    "message": "쿠키 배너"
+  },
+  "lbl_chat_widget": {
+    "message": "채팅 위젯"
+  },
+  "lbl_pop_up": {
+    "message": "팝업"
+  },
+  "lbl_sign_up_prompt": {
+    "message": "가입 안내"
+  },
+  "lbl_ai_answer": {
+    "message": "AI 답변"
+  },
+  "lbl_search_bar_sparkle": {
+    "message": "검색창 반짝이"
+  },
+  "lbl_ai_chip": {
+    "message": "AI 칩"
+  },
+  "lbl_ask_tab": {
+    "message": "질문 탭"
+  },
+  "lbl_ai_overview": {
+    "message": "AI 개요"
+  },
+  "lbl_ai_mode": {
+    "message": "AI 모드"
+  },
+  "lbl_ai_mode_tab": {
+    "message": "AI 모드 탭"
+  },
+  "lbl_ai_mode_follow_up_box": {
+    "message": "AI 모드 추가 질문 상자"
+  },
+  "lbl_people_also_ask_answer": {
+    "message": "“다른 사람들이 함께 찾는 질문” 답변"
+  },
+  "lbl_gemini_promo": {
+    "message": "Gemini 프로모션"
+  },
+  "lbl_ai_assist_menu_item": {
+    "message": "메뉴의 AI 어시스트"
+  },
+  "lbl_ai_assistant_link": {
+    "message": "AI 어시스턴트 링크"
+  },
+  "lbl_ai_ask_bar": {
+    "message": "AI 질문 바"
+  },
+  "lbl_ai_assistant_chat": {
+    "message": "AI 어시스턴트 채팅"
+  },
+  "lbl_ai_chat_bar": {
+    "message": "AI 채팅 바"
+  },
+  "lbl_ai_chatbot_box": {
+    "message": "AI 챗봇 상자"
+  },
+  "lbl_ai_gift_assistant": {
+    "message": "AI 선물 도우미"
+  },
+  "lbl_ai_price_history": {
+    "message": "AI 가격 기록"
+  },
+  "lbl_ai_question_box": {
+    "message": "AI 질문 상자"
+  },
+  "lbl_ai_question_pills": {
+    "message": "AI 추천 질문"
+  },
+  "lbl_ai_search_bar": {
+    "message": "AI 검색창"
+  },
+  "lbl_ai_summary_button": {
+    "message": "AI 요약 버튼"
+  },
+  "lbl_ai_video_summary": {
+    "message": "AI 영상 요약"
+  },
+  "lbl_agentforce_ai_chat": {
+    "message": "Agentforce AI 채팅"
+  },
+  "lbl_ask_ai_button": {
+    "message": "“Ask AI” 버튼"
+  },
+  "lbl_ask_ai_buttons": {
+    "message": "“Ask AI” 버튼들"
+  },
+  "lbl_ask_alexa_questions": {
+    "message": "Alexa에게 질문"
+  },
+  "lbl_ask_gordon_button": {
+    "message": "“Ask Gordon” 버튼"
+  },
+  "lbl_ask_learn_button": {
+    "message": "“Ask Learn” 버튼"
+  },
+  "lbl_ask_mongodb_ai_button": {
+    "message": "“Ask MongoDB AI” 버튼"
+  },
+  "lbl_ask_youtube_button": {
+    "message": "“Ask YouTube” 버튼"
+  },
+  "lbl_ask_youtube_filter": {
+    "message": "“Ask YouTube” 필터"
+  },
+  "lbl_ask_assistant_button": {
+    "message": "어시스턴트 버튼"
+  },
+  "lbl_ask_button": {
+    "message": "“Ask” 버튼"
+  },
+  "lbl_ask_button_on_the_player": {
+    "message": "플레이어의 “Ask” 버튼"
+  },
+  "lbl_ask_questions_section": {
+    "message": "질문하기 섹션"
+  },
+  "lbl_chatbase_ai_chat": {
+    "message": "Chatbase AI 채팅"
+  },
+  "lbl_customers_say_ai": {
+    "message": "고객 의견(AI)"
+  },
+  "lbl_forethought_ai_chat": {
+    "message": "Forethought AI 채팅"
+  },
+  "lbl_gorgias_chat": {
+    "message": "Gorgias 채팅"
+  },
+  "lbl_grok_button": {
+    "message": "Grok 버튼"
+  },
+  "lbl_grok_drawer": {
+    "message": "Grok 패널"
+  },
+  "lbl_grok_image_button": {
+    "message": "Grok 이미지 버튼"
+  },
+  "lbl_grok_link": {
+    "message": "Grok 링크"
+  },
+  "lbl_grok_menu_item": {
+    "message": "메뉴의 Grok"
+  },
+  "lbl_grok_promotion": {
+    "message": "Grok 프로모션"
+  },
+  "lbl_hubspot_chatbot": {
+    "message": "HubSpot 챗봇"
+  },
+  "lbl_intercom_ai_chat": {
+    "message": "Intercom AI 채팅"
+  },
+  "lbl_landbot_ai_chat": {
+    "message": "Landbot AI 채팅"
+  },
+  "lbl_livechat_ai_chat": {
+    "message": "LiveChat AI 채팅"
+  },
+  "lbl_meta_ai_link": {
+    "message": "Meta AI 링크"
+  },
+  "lbl_qualified_ai_chat": {
+    "message": "Qualified AI 채팅"
+  },
+  "lbl_rufus_button": {
+    "message": "Rufus 버튼"
+  },
+  "lbl_rufus_panel": {
+    "message": "Rufus 패널"
+  },
+  "lbl_search_this_page_link": {
+    "message": "“이 페이지에서 검색” 링크"
+  },
+  "lbl_sparky_ai_button": {
+    "message": "Sparky AI 버튼"
+  },
+  "lbl_today_s_news_ai": {
+    "message": "오늘의 뉴스(AI)"
+  },
+  "lbl_today_s_news_heading": {
+    "message": "“오늘의 뉴스” 제목"
+  },
+  "lbl_top_highlights_ai": {
+    "message": "주요 하이라이트(AI)"
+  },
+  "lbl_yellow_ai_chat": {
+    "message": "Yellow.ai 채팅"
+  },
+  "lbl_zendesk_ai_chat": {
+    "message": "Zendesk AI 채팅"
+  }
+}
