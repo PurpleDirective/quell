@@ -166,6 +166,12 @@ async function enginesOn(s) {
 // ----------------------------------------------------------------- render --
 async function refreshTab() {
   tab = await loadTab();
+  // The page reports what it hid a moment after a change; the lifetime total
+  // moves with it, so read it again rather than show the value from before.
+  try {
+    const { totalBlocked } = await chrome.storage.local.get({ totalBlocked: current.totalBlocked || 0 });
+    current.totalBlocked = totalBlocked;
+  } catch (_) { /* page view or no storage: keep what we have */ }
   renderHero(current); renderItems(current); renderRows(current);
 }
 const T = (name) => { try { globalThis.QuellFirstRun?.track(name); } catch (_) { /* ignore */ } };
@@ -270,7 +276,13 @@ function renderHero(s) {
   const app = $('app');
   const paused = !!host && s.enabled && isPaused(s);
   const first = firstRunOn(s);
-  const n = Math.max(tab.items.length, tab.session) + (tab.netBlocked || 0);
+  // The headline counts what the list below shows (still hidden) plus the AI
+  // scripts the AI row reports blocked. The toolbar count is only a fallback for
+  // a page that cannot answer: it resets on full loads only, so on a site that
+  // changes pages without reloading (YouTube) or after an off/on, it keeps
+  // counting the same things again and would disagree with the list (0.7.6).
+  const listed = tab.items.filter((i) => !i.kept).length;
+  const n = (tab.reachable ? listed : Math.max(listed, tab.session)) + (tab.netBlocked || 0);
   const total = Number(s.totalBlocked || 0);
   const wn = !first && whatsNewOn(s);
   const state = first ? 'first-run' : wn ? 'whats-new' : paused ? 'paused' : !s.enabled ? 'off' : !host ? 'no-run' : 'normal';
@@ -327,6 +339,7 @@ function renderItems(s) {
       + '<p class="ex" hidden></p>';
     li.querySelector('svg').innerHTML = iconFor(it);
     li.querySelector('b').textContent = it.label;
+    li.querySelector('b').title = it.label;
     li.querySelector('small').textContent = it.kept ? 'Restored on this page'
       : it.rejected ? it.detail : it.detail;
     const peek = li.querySelector('[data-peek]'), undo = li.querySelector('[data-undo]');

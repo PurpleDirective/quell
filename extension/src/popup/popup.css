@@ -106,12 +106,15 @@ main { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 0 
 .ic-btn:hover, .ic-btn[aria-expanded=true] { color: var(--text); }
 
 /* ---- hidden on this page ---- */
-.items { padding: 0 16px; }
+.items { padding: 4px 16px 2px; }
 .items ul { list-style: none; margin: 0; padding: 0; }
 .item + .item { border-top: 1px solid var(--line); }
-.line { display: flex; align-items: center; gap: 12px; min-height: 36px; }
+.line { display: flex; align-items: center; gap: 12px; min-height: 36px; padding: 4px 0; }
 .ii { width: 16px; height: 16px; display: grid; place-items: center; flex: none; color: var(--accent); }
 .il { flex: 1; display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+/* One line per item, the full name on hover, so long names (YouTube's) never
+   push the switches below out of view. */
+.il b, .il small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .il b { font-size: 13px; font-weight: 600; }
 .il small { font-size: 12px; color: var(--muted); }
 /* A peek shows its excerpt here, on one line, so the popup never grows. */
@@ -119,7 +122,7 @@ main { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 0 
 .item.undone .il b { color: var(--muted); }
 .acts { display: flex; gap: 0; margin-right: -8px; }
 .ex { margin: 0 0 12px 28px; padding: 0 0 0 12px; border-left: 2px solid var(--line); color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
-.items .more { margin: 0 0 8px 16px; }
+.items .more { margin: 0 0 6px 20px; }
 
 /* ---- this site ---- */
 .site { padding: 4px 16px 8px; }

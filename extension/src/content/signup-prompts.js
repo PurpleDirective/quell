@@ -15,8 +15,10 @@
 //   - A login the user asked for is left alone: a click on a sign-in / sign-up
 //     control, or an address that is a login or account page, switches this off
 //     for what appears next. The page's own header Sign in button is never
-//     touched: nothing inside header / nav / banner is ever a candidate, and
-//     only layers that are fixed over the page can be.
+//     touched. Nothing inside header / nav / banner is a candidate for the
+//     general scan; the only exceptions are nudges(): a small self-showing
+//     sign-in callout anchored there (generic shape, or a NUDGE_SITE entry),
+//     which never includes the header's own Sign in link.
 //   - Cosmetic only, like the rest of the layer. Nothing is sent anywhere.
 //
 // HOW IT FINDS ONE
@@ -332,6 +334,8 @@
       if (layer.hasAttribute(MARK) || layer.closest('[' + MARK + ']') || kept.has(layer) || layer.hasAttribute(KEEP)) continue;
       if (!shown(layer) && ![...layer.querySelectorAll('*')].some((d) => shown(d))) continue;
       if (!layer.querySelector('[aria-label*="close" i], [aria-label*="dismiss" i]')) continue;
+      // Only a sign-in nudge: a feature tip in the same container stays.
+      if (!/sign in|create (an )?account|signed in as|new customer/i.test(layer.textContent || '')) continue;
       if (layer.querySelector(NAV_INNER) || layer.querySelector('main, article, h1, [role="main"]')) continue;
       if (G && G.protects(layer)) continue;
       if (!firstSeen.has(layer)) firstSeen.set(layer, Date.now());

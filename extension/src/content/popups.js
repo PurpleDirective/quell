@@ -69,6 +69,18 @@
     'iframe#attentive_creative',
   ];
 
+  // Promo callouts a site pops up by itself, per site, read on the live page.
+  // Only the callout's own layer; the control it points at stays.
+  // Walmart (2026-12-14): the header's self-showing callouts ("Spanish / Español
+  // now available!", "Switch countries") are HighlightLayoutManager layers that
+  // hold only the text and a "Close <title>" button; the header control they
+  // point at (the language button) is their parent's, never a target. A layer
+  // with a link or an input is a real menu or form and stays.
+  const PROMO_SITE = [
+    { host: /(^|\.)walmart\.com$/, sel: ['div[class*="HighlightLayoutManager_layoutManager"]:has(button[aria-label^="Close " i]):not(:has(a, input, select, textarea))'] },
+  ];
+  const PROMO_SEED = PROMO_SITE.filter((p) => p.host.test(location.hostname)).flatMap((p) => p.sel);
+
   const KEEP = ':not([data-quell-keep])';
   const SITE_MARK = 'data-quell-pop';   // set only on verified site-rule matches
   // What counts as "the page". An element that is, or contains, one of these
@@ -392,6 +404,7 @@
     const next = [
       ...(s.hideNewsletters ? NEWSLETTER_SEED : []),
       ...(s.hideChat ? CHAT_SEED : []),
+      ...PROMO_SEED,
       ...(rules.generic || []),
     ];
     // Replace, don't stack: a live category toggle must be able to shrink it,

@@ -710,9 +710,9 @@
     "www.walmart.com"
    ],
    "selectors": [
-    "button[data-testid='sparky-fab-bubble']"
+    ".sparky-fab-wrapper:has(button[data-testid='sparky-fab-bubble'])"
    ],
-   "hide": "ancestor:.sparky-fab-wrapper",
+   "hide": "element",
    "what": "Sparky AI shopping assistant button (floating, bottom right)"
   }
  ],

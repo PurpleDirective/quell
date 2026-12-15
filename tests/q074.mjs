@@ -633,6 +633,17 @@ console.log('Safety net, blank bands, app bars, sign-in callouts, Bing timing, c
       await pg.close();
     }
   }
+  // 4c. The same container holding a feature tip stays; the rule is IMDb-only.
+  {
+    const tip = `<!doctype html><html><body><nav id="imdbHeader" style="position:relative;height:56px;background:#111"><div class="nav__userMenu"><a id="hdr-signin" href="/registration/signin">Sign in</a><div class="navbar__coachmark" id="cm-tip" style="position:absolute;right:10px;top:60px;width:300px;height:120px;background:#fff"><p>New: rate episodes from your watchlist.</p><button aria-label="Close">×</button></div></div></nav><main id="main"><h1>IMDb</h1><p>${LONG}</p></main></body></html>`;
+    const pg = await open('www.imdb.com', tip, PROMPTS, { popupsEnabled: true });
+    ok(await vis(pg, 'cm-tip'), 'imdb live: a feature tip in the same coachmark container stays (sign-in words only)');
+    await pg.close();
+    const other = tip.replace('New: rate episodes from your watchlist.', 'Sign in for more. New customer? Create account').replace('id="cm-tip"', 'id="cm-other"').replace('style="position:absolute;right:10px;top:60px;width:300px;height:120px', 'style="position:absolute;right:10px;top:60px;width:300px;height:120px');
+    const pg2 = await open('example.test', other, PROMPTS, { popupsEnabled: true });
+    ok(await vis(pg2, 'cm-other'), 'the .navbar__coachmark rule does not run off imdb.com');
+    await pg2.close();
+  }
 
   // 5. Bing: tabs and panels inserted late are hidden and their gap collapses; stale first settings catch up.
   {

@@ -593,7 +593,8 @@ console.log('Bing News:');
     <a id="story-copilot-a" href="https://copilot.microsoft.com/">Copilot gets a new look</a></div>
   <div class="news-card" id="story-link"><a href="/copilotsearch?q=story">Why Bing's AI Mode matters</a></div>
   <div class="news-card" id="story-plain"><a href="https://example.com/n">Weather this week</a></div>
-</div></main></div></div></body></html>`;
+</div></main></div></div>
+<aside id="news-rail"><div class="news-card" id="rail-story" aria-label="Copilot update"><a id="rail-copilot-a" href="https://copilot.microsoft.com/">Copilot update</a></div></aside></body></html>`;
   const page = await ctx.newPage();
   await page.route('https://www.bing.com/news/search**', (r) => r.fulfill({ contentType: 'text/html', body: NEWS }));
   await page.goto('https://www.bing.com/news/search?q=copilot');
@@ -605,6 +606,7 @@ console.log('Bing News:');
   ok(await vis('story-copilot') && await vis('story-copilot-a'), 'Bing News: a story linking to copilot.microsoft.com NOT hidden');
   ok(await vis('story-link'), 'Bing News: a story linking to /copilotsearch NOT hidden (#algocore guard)');
   ok(await vis('story-plain'), 'Bing News: unrelated story untouched');
+  ok(await vis('rail-story') && await vis('rail-copilot-a'), 'Bing News: a Copilot story OUTSIDE #algocore stays (only the header tab goes on News)');
   await page.close();
 }
 
@@ -1273,6 +1275,8 @@ console.log('Manifest — required host set is frozen:');
   // *://www.bing.com/search* and so asks for nothing new. Count hosts.
   const hosts = new Set([...required].map((h) => h.replace(/^\*:\/\/([^/]+)\/.*$/, '$1')));
   ok(hosts.size === 192, `required host count unchanged from 0.4.2 (${hosts.size})`);
+  // Pinned too, so a new path on an existing host is a deliberate test edit.
+  ok(required.size === 193, `required match patterns as of 0.7.6 (${required.size})`);
 
   const opt = new Set(m.optional_host_permissions || []);
   for (const o of ['*://duckduckgo.com/*', '*://search.brave.com/*', '*://search.yahoo.com/*']) {
@@ -3518,6 +3522,14 @@ console.log('Popup (Moonlit) — height, hidden list, Peek and Undo, first run, 
     const p = await openReal({ scheme });
     ok(/Hid 2 things on this page\./.test(await p.evaluate(() => document.getElementById('pageStatus').textContent)),
       `${scheme}: the headline counts what was hidden on this page`);
+    if (scheme === 'dark') {
+      // 0.7.6: the toolbar count piles up on pages that never fully reload (YouTube)
+      // and after off/on; the headline must still agree with the list.
+      await p.evaluate(async () => { const all = await chrome.storage.session.get(null); const up = {}; for (const k of Object.keys(all)) if (k.startsWith('tab:')) up[k] = 9; await chrome.storage.session.set(up); });
+      await p.reload(); await p.waitForTimeout(900);
+      ok(/Hid 2 things on this page\./.test(await p.evaluate(() => document.getElementById('pageStatus').textContent)) && await p.evaluate(() => document.querySelectorAll('.item').length) === 2,
+        'a piled-up toolbar count does not make the headline disagree with the list');
+    }
     const f = await fits(p);
     ok(f.bodyW === 360 && f.bodyH <= 560 && f.w <= 360 && f.mainOver <= 0,
       `${scheme}: the default popup is 360 x ${f.bodyH} (max 560), nothing scrolls (page ${f.w}x${f.h}, main overflow ${f.mainOver})`);

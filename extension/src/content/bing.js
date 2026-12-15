@@ -50,6 +50,15 @@
     // A tab read by its words (Bing News: an "AI MODE" tab); see markTabs().
     '[data-quell-bing-tab="1"]',
   ].map((s) => s + GUARD);
+  // On Bing News only the header tab goes. Stories may sit outside #algocore
+  // (strips, the rail, content added on scroll), and a story about Copilot
+  // links to copilot.microsoft.com, so the broad selectors never run there.
+  const NEWS_SEL = [
+    '#b_header .b_scopebar a[href*="/copilotsearch" i]',
+    '#b_header [data-quell-bing-tab="1"]',
+  ].map((s) => s + GUARD);
+  const IS_NEWS = /^\/news\//i.test(location.pathname);
+  if (IS_NEWS) BASE_SEL.splice(0, BASE_SEL.length, ...NEWS_SEL);
 
   function blockSelectors() {
     return BASE_SEL;

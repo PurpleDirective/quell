@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Quell popup preview</title>
+<style>
+  body { margin: 0; padding: 16px; background: #0b1016; color: #cfe0ee; font: 13px/1.4 -apple-system, system-ui, sans-serif; }
+  h1 { font-size: 15px; margin: 0 0 4px; } p { margin: 0 0 14px; color: #8ca7bd; }
+  .bar { display: flex; gap: 8px; align-items: center; margin-bottom: 14px; flex-wrap: wrap; }
+  button { background: #1b2733; color: #cfe0ee; border: 1px solid #2c3d4e; border-radius: 6px; padding: 5px 10px; cursor: pointer; }
+  button.on { background: #3f7099; border-color: #7ba6c9; }
+  .grid { display: flex; flex-wrap: wrap; gap: 18px; }
+  figure { margin: 0; } figcaption { margin-bottom: 6px; font-weight: 600; }
+  iframe { width: 360px; height: 600px; border: 1px solid #2c3d4e; border-radius: 10px; background: #000; }
+</style></head>
+<body>
+  <h1>Quell popup, 0.7.6 branch</h1>
+  <p>The real popup code, with Chrome's extension APIs faked. Every button works; clicks change only this preview. Reload a frame to reset it.</p>
+  <div class="bar" id="bar"></div>
+  <div class="grid" id="grid"></div>
+<script>
+  const SC = [['normal', 'YouTube, 3 hidden'], ['many', 'Google, 5 hidden + 2 scripts'], ['nothing', 'Nothing to hide'], ['off', 'Quell off'],
+    ['paused', 'Paused here'], ['first-run', 'First run'], ['whats-new', "What's new"], ['no-run', "Page Quell can't run on"], ['no-access', 'No all-sites access']];
+  const grid = document.getElementById('grid'), bar = document.getElementById('bar');
+  const show = (only) => {
+    grid.textContent = '';
+    for (const [k, label] of SC) {
+      if (only && only !== k) continue;
+      const f = document.createElement('figure');
+      f.innerHTML = `<figcaption>${label}</figcaption><iframe src="/src/popup/popup.html?sc=${k}" title="${label}"></iframe>`;
+      grid.append(f);
+    }
+    for (const b of bar.children) b.classList.toggle('on', b.dataset.k === (only || 'all'));
+  };
+  for (const [k, label] of [['all', 'All states'], ...SC]) {
+    const b = document.createElement('button'); b.textContent = label; b.dataset.k = k; b.onclick = () => show(k === 'all' ? null : k); bar.append(b);
+  }
+  show(null);
+</script>
+</body></html>
