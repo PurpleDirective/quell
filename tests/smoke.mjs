@@ -8,6 +8,7 @@ import { chromium } from 'playwright';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { installI18n } from './i18n-shim.mjs';
 const EDGE_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36 Edg/124.0.0.0";
 const OPERA_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36 OPR/110.0.0.0";
 
@@ -323,7 +324,7 @@ async function getContext() {
     if (!c) continue;
     let w = c.serviceWorkers()[0];
     if (!w) w = await c.waitForEvent('serviceworker', { timeout: 15000 }).catch(() => null);
-    if (w) return { ctx: c, sw: w };
+    if (w) { await installI18n(c); return { ctx: c, sw: w }; }
     await c.close();
   }
   throw new Error('could not load the extension in Chromium');
@@ -1825,6 +1826,7 @@ console.log('Popup — engines switch (intent path / off path):');
       const u = new URL(r.request().url());
       if (u.pathname.endsWith('popup.js')) return r.fulfill({ contentType: 'text/javascript', body: js });
       if (u.pathname.endsWith('/shared/settings.js')) return r.fulfill({ contentType: 'text/javascript', body: SETTINGS_SRC });
+      if (u.pathname.endsWith('/shared/i18n.js')) return r.fulfill({ contentType: 'text/javascript', body: readFileSync(path.join(EXT, 'src/shared/i18n.js'), 'utf8') });
       if (u.pathname.endsWith('/shared/report-host.js')) return r.fulfill({ contentType: 'text/javascript', body: readFileSync(path.join(EXT, 'src/shared/report-host.js'), 'utf8') });
       if (u.pathname.endsWith('/shared/config.js')) return r.fulfill({ contentType: 'text/javascript', body: readFileSync(path.join(EXT, 'src/shared/config.js'), 'utf8') });
       if (u.pathname.endsWith('/shared/browser.js')) return r.fulfill({ contentType: 'text/javascript', body: readFileSync(path.join(EXT, 'src/shared/browser.js'), 'utf8') });
@@ -1976,6 +1978,7 @@ console.log('Popup — all-sites access is given back when Cookie banners and Po
       const u = new URL(r.request().url());
       if (u.pathname.endsWith('popup.js')) return r.fulfill({ contentType: 'text/javascript', body: js });
       if (u.pathname.endsWith('/shared/settings.js')) return r.fulfill({ contentType: 'text/javascript', body: SETTINGS_SRC });
+      if (u.pathname.endsWith('/shared/i18n.js')) return r.fulfill({ contentType: 'text/javascript', body: readFileSync(path.join(EXT, 'src/shared/i18n.js'), 'utf8') });
       if (u.pathname.endsWith('/shared/report-host.js')) return r.fulfill({ contentType: 'text/javascript', body: readFileSync(path.join(EXT, 'src/shared/report-host.js'), 'utf8') });
       if (u.pathname.endsWith('/shared/config.js')) return r.fulfill({ contentType: 'text/javascript', body: readFileSync(path.join(EXT, 'src/shared/config.js'), 'utf8') });
       if (u.pathname.endsWith('/shared/browser.js')) return r.fulfill({ contentType: 'text/javascript', body: readFileSync(path.join(EXT, 'src/shared/browser.js'), 'utf8') });
@@ -2872,6 +2875,7 @@ console.log('Popup — confirm before AI comes back, site card, breakage report:
       if (u.pathname.endsWith('popup.js')) return r.fulfill({ contentType: 'text/javascript', body: js });
       if (u.pathname.endsWith('popup.css')) return r.fulfill({ contentType: 'text/css', body: css });
       if (u.pathname.endsWith('/shared/settings.js')) return r.fulfill({ contentType: 'text/javascript', body: SETTINGS_SRC });
+      if (u.pathname.endsWith('/shared/i18n.js')) return r.fulfill({ contentType: 'text/javascript', body: readFileSync(path.join(EXT, 'src/shared/i18n.js'), 'utf8') });
       if (u.pathname.endsWith('/shared/report-host.js')) return r.fulfill({ contentType: 'text/javascript', body: readFileSync(path.join(EXT, 'src/shared/report-host.js'), 'utf8') });
       if (u.pathname.endsWith('/shared/config.js')) return r.fulfill({ contentType: 'text/javascript', body: cfgSrc || cfg });
       if (u.pathname.endsWith('/shared/browser.js')) return r.fulfill({ contentType: 'text/javascript', body: readFileSync(path.join(EXT, 'src/shared/browser.js'), 'utf8') });
@@ -4050,6 +4054,7 @@ console.log('Links (real browser, local server):');
     headless: true, channel: 'chromium',
     args: [`--disable-extensions-except=${copy}`, `--load-extension=${copy}`, '--host-resolver-rules=MAP *.amazon.com 127.0.0.1, MAP www.google.com 127.0.0.1, MAP shop.test 127.0.0.1', '--ignore-certificate-errors'],
   });
+  await installI18n(lc);
   const lsw = lc.serviceWorkers()[0] || await lc.waitForEvent('serviceworker', { timeout: 15000 });
   const set = (p) => lsw.evaluate((x) => QuellSettings.set(x), p);
 
@@ -4172,7 +4177,7 @@ console.log('Popup: sign-up prompts switch and the Links group:');
       const f = (n, t) => r.fulfill({ contentType: t, body: readFileSync(path.join(EXT, n), 'utf8') });
       if (u.pathname.endsWith('popup.js')) return r.fulfill({ contentType: 'text/javascript', body: js });
       if (u.pathname.endsWith('popup.css')) return r.fulfill({ contentType: 'text/css', body: css });
-      for (const n of ['settings', 'report-host', 'config', 'browser', 'grant']) if (u.pathname.endsWith(`/shared/${n}.js`)) return f(`src/shared/${n}.js`, 'text/javascript');
+      for (const n of ['settings', 'i18n', 'report-host', 'config', 'browser', 'grant']) if (u.pathname.endsWith(`/shared/${n}.js`)) return f(`src/shared/${n}.js`, 'text/javascript');
       return r.fulfill({ contentType: 'text/html', body: html });
     });
     await pg.addInitScript({ content: fake(o) });

@@ -1,0 +1,1061 @@
+{
+  "extName": {
+    "message": "Ukryj Przeglądy AI i cookies — Quell"
+  },
+  "extDescription": {
+    "message": "Ukrywa Przeglądy od AI Google, Tryb AI i Bing Copilot, a prawdziwe wyniki zostawia. Blokuje też banery cookies i pop-upy. Za darmo."
+  },
+  "actionTitle": {
+    "message": "Quell"
+  },
+  "on": {
+    "message": "Wł."
+  },
+  "off": {
+    "message": "Wył."
+  },
+  "close": {
+    "message": "Zamknij"
+  },
+  "cancel": {
+    "message": "Anuluj"
+  },
+  "save": {
+    "message": "Zapisz"
+  },
+  "allow": {
+    "message": "Zezwól"
+  },
+  "turn_on": {
+    "message": "Włącz"
+  },
+  "not_now": {
+    "message": "Nie teraz"
+  },
+  "show_it": {
+    "message": "Pokaż"
+  },
+  "keep_hidden": {
+    "message": "Zostaw ukryte"
+  },
+  "list_sep": {
+    "message": ", "
+  },
+  "master_switch": {
+    "message": "Quell włączony lub wyłączony"
+  },
+  "since": {
+    "message": "Ukryto od instalacji: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "fr_head_both": {
+    "message": "Jeszcze jedno."
+  },
+  "fr_head_ready": {
+    "message": "Quell jest gotowy."
+  },
+  "fr_copy_both": {
+    "message": "Quell już uspokaja wyszukiwanie, banery cookies i pop-upy. Pomóż go ulepszać anonimowymi statystykami albo zostaw je wyłączone."
+  },
+  "fr_copy_ready": {
+    "message": "Ukrywa odpowiedzi AI w wyszukiwarce. Chcesz, żeby uspokoił też banery cookies i pop-upy?"
+  },
+  "paused_here": {
+    "message": "Wstrzymano tutaj"
+  },
+  "until_time": {
+    "message": "do $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "until_resume": {
+    "message": "do wznowienia"
+  },
+  "off_head": {
+    "message": "Quell jest wyłączony."
+  },
+  "off_sub": {
+    "message": "Nigdzie nic nie jest ukrywane. Kliknij księżyc, aby go włączyć."
+  },
+  "on_head": {
+    "message": "Quell jest włączony."
+  },
+  "on_sub": {
+    "message": "Quell jest włączony · $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "norun_head": {
+    "message": "Quell nie działa na tej stronie."
+  },
+  "norun_sub": {
+    "message": "Nie ma tu nic do ukrycia. $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "hid_things_one": {
+    "message": "Ukryto na tej stronie: $P1$.",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "hid_things_other": {
+    "message": "Ukryto na tej stronie: $P1$.",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "nothing_head": {
+    "message": "Na tej stronie nie ma nic do ukrycia."
+  },
+  "access_notice": {
+    "message": "Quell potrzebuje Twojej zgody, by działać w Google i Bing."
+  },
+  "fr_intro": {
+    "message": "**Banery cookies** ukrywają komunikaty „używamy plików cookies” i potrafią kliknąć „odrzuć wszystkie” za Ciebie. **Pop-upy** ukrywają okna newslettera, dymki czatu i banery „otwórz w aplikacji”. Ten sam dostęp pozwala Quell ukrywać przyciski AI i usuwać śledzenie z linków na innych stronach."
+  },
+  "share_counts": {
+    "message": "Udostępniaj anonimowe statystyki użycia, aby pomóc ulepszać Quell"
+  },
+  "whats_sent": {
+    "message": "Co jest wysyłane"
+  },
+  "sent_body": {
+    "message": "Losowy identyfikator instalacji, wersja Quell i przeglądarka, które przełączniki są włączone, ile elementów ukryła każda funkcja, otwarcia okienka i kliknięcia przycisków oraz komunikaty o błędach. Nigdy odwiedzane strony, Twoje wyszukiwania ani historia przeglądania."
+  },
+  "fr_note": {
+    "message": "Każdy z przycisków zapisuje Twój wybór powyżej. Włączenie prosi przeglądarkę raz o dostęp do wszystkich stron; Quell nigdy nie zapisuje odwiedzanych stron."
+  },
+  "fr_note_upgrade": {
+    "message": "Zapisz zachowuje Twój wybór powyżej. Możesz go zmienić w każdej chwili w ustawieniach Quell."
+  },
+  "fr_not_allowed": {
+    "message": "Nie włączono: przeglądarka na to nie pozwoliła. Możesz spróbować ponownie lub pominąć."
+  },
+  "usage_counts_short": {
+    "message": "Statystyki użycia"
+  },
+  "whats_new": {
+    "message": "Co nowego"
+  },
+  "wn_note": {
+    "message": "To, co jest na liście, pozostaje wyłączone, dopóki tego nie włączysz. Przeglądarka zapyta raz o dostęp do wszystkich stron."
+  },
+  "wn_look": {
+    "message": "Nowy wygląd."
+  },
+  "wn_cp": {
+    "message": "Banery cookies i pop-upy, także prośby o rejestrację i logowanie."
+  },
+  "wn_signup": {
+    "message": "Prośby o rejestrację i logowanie można ukryć."
+  },
+  "wn_aiweb": {
+    "message": "Przyciski AI i asystenci czatu na innych stronach."
+  },
+  "wn_links": {
+    "message": "Śledzenie usuwane z linków."
+  },
+  "wn_name_cookies": {
+    "message": "banery cookies"
+  },
+  "wn_name_popups": {
+    "message": "pop-upy"
+  },
+  "wn_name_aiweb": {
+    "message": "AI na stronach"
+  },
+  "wn_name_links": {
+    "message": "czyszczenie linków"
+  },
+  "wn_sum": {
+    "message": "Włącza: $P1$.",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "nr_title": {
+    "message": "Co nowego w wersji $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "nr_fine": {
+    "message": "Twoje ustawienia działają na każdej stronie."
+  },
+  "rn_1": {
+    "message": "Wyszukiwanie: ukrywa kartę Tryb AI w Bing Wiadomości."
+  },
+  "rn_2": {
+    "message": "Pop-upy: ukrywa monit o logowanie na IMDb i pop-upy z wyborem języka w Walmart."
+  },
+  "rn_3": {
+    "message": "AI na stronach: ukrywa przycisk Sparky AI w Walmart."
+  },
+  "rn_4": {
+    "message": "Schludniejsze okienko: jeden wiersz na element, w sam raz."
+  },
+  "hidden_here_aria": {
+    "message": "Ukryte na tej stronie"
+  },
+  "peek": {
+    "message": "Podgląd"
+  },
+  "undo": {
+    "message": "Cofnij"
+  },
+  "hide_again": {
+    "message": "Ukryj ponownie"
+  },
+  "peek_aria": {
+    "message": "Podgląd: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "undo_aria": {
+    "message": "Cofnij ukrycie: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "hide_again_aria": {
+    "message": "Ukryj ponownie: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "restored_here": {
+    "message": "Przywrócono na tej stronie"
+  },
+  "show_fewer": {
+    "message": "Pokaż mniej"
+  },
+  "show_more": {
+    "message": "Pokaż jeszcze $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "peek_default": {
+    "message": "Widoczne na stronie przez kilka sekund."
+  },
+  "det_hidden_page": {
+    "message": "Ukryte na tej stronie"
+  },
+  "det_hidden": {
+    "message": "Ukryte"
+  },
+  "det_rejected": {
+    "message": "Odrzucone za Ciebie"
+  },
+  "det_engine_hidden": {
+    "message": "$P1$ · ukryte",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "site_more": {
+    "message": "Więcej dla tej strony"
+  },
+  "site_choose": {
+    "message": "Wybierz osobno"
+  },
+  "site_broken": {
+    "message": "Ta strona wygląda na zepsutą"
+  },
+  "pause_here": {
+    "message": "Wstrzymaj tutaj"
+  },
+  "pause_for": {
+    "message": "na"
+  },
+  "pause_hour": {
+    "message": "1 godz."
+  },
+  "pause_today": {
+    "message": "Dziś"
+  },
+  "pause_always": {
+    "message": "Zawsze"
+  },
+  "resume_site": {
+    "message": "Wznów na tej stronie"
+  },
+  "keep_ai_site": {
+    "message": "Zostaw AI na tej stronie"
+  },
+  "allow_cookies_here": {
+    "message": "Zezwól tu na banery cookies"
+  },
+  "allow_popups_here": {
+    "message": "Zezwól tu na pop-upy"
+  },
+  "feat_aria": {
+    "message": "Co robi Quell"
+  },
+  "row_search": {
+    "message": "Wyszukiwanie"
+  },
+  "row_cookies": {
+    "message": "Banery cookies"
+  },
+  "row_popups": {
+    "message": "Pop-upy"
+  },
+  "row_links": {
+    "message": "Usuwaj śledzenie z linków"
+  },
+  "row_aiweb": {
+    "message": "AI na stronach"
+  },
+  "status_off": {
+    "message": "Quell jest wyłączony"
+  },
+  "row_off_search": {
+    "message": "Ukrywa odpowiedzi AI w wyszukiwarce"
+  },
+  "row_off_cookie": {
+    "message": "Ukrywa komunikaty o cookies"
+  },
+  "row_off_popup": {
+    "message": "Ukrywa pop-upy rejestracji i czatu"
+  },
+  "on_search_pages": {
+    "message": "Działa na stronach wyszukiwania"
+  },
+  "on_other_pages": {
+    "message": "Działa na innych stronach"
+  },
+  "watching": {
+    "message": "Czuwa. Nic tu do ukrycia"
+  },
+  "banners_hid_one": {
+    "message": "Ukryto banerów: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "banners_hid_other": {
+    "message": "Ukryto banerów: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "banners_rejected_one": {
+    "message": "Odrzucono banerów: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "banners_rejected_other": {
+    "message": "Odrzucono banerów: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "hid_here": {
+    "message": "Ukryto tu: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "aiweb_off": {
+    "message": "Ukrywa przyciski AI na stronach"
+  },
+  "scripts_blocked_one": {
+    "message": "Zablokowano skryptów AI: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "scripts_blocked_other": {
+    "message": "Zablokowano skryptów AI: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "aiweb_need_access": {
+    "message": "Przyciski wymagają dostępu do wszystkich stron"
+  },
+  "links_off": {
+    "message": "Usuwa trackery z linków"
+  },
+  "links_cleaned_one": {
+    "message": "Oczyszczono tu linków: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "links_cleaned_other": {
+    "message": "Oczyszczono tu linków: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "links_watching": {
+    "message": "Czuwa. Nic tu do oczyszczenia"
+  },
+  "prompts_closed_one": {
+    "message": "Zamknięto próśb o rejestrację: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "prompts_closed_other": {
+    "message": "Zamknięto próśb o rejestrację: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "search_options": {
+    "message": "Opcje wyszukiwania"
+  },
+  "cookie_options": {
+    "message": "Opcje banerów cookies"
+  },
+  "popup_options": {
+    "message": "Opcje pop-upów"
+  },
+  "link_options": {
+    "message": "Opcje linków"
+  },
+  "aiweb_options": {
+    "message": "Opcje AI na stronach"
+  },
+  "google_handling": {
+    "message": "Jak Quell traktuje Google"
+  },
+  "mode_hide": {
+    "message": "Ukryj AI"
+  },
+  "mode_classic": {
+    "message": "Klasyczne wyniki"
+  },
+  "mode_leave": {
+    "message": "Zostaw"
+  },
+  "hint_cleanweb": {
+    "message": "Zwykła lista linków Google, w ogóle bez AI. Najpewniejsza opcja."
+  },
+  "hint_leave": {
+    "message": "Quell zostawia Google takim, jakim Google go serwuje."
+  },
+  "s_overview": {
+    "message": "Przegląd od AI nad wynikami"
+  },
+  "s_aimode": {
+    "message": "Tryb AI"
+  },
+  "s_paa": {
+    "message": "Odpowiedzi otwierane w „Podobne pytania”"
+  },
+  "paa_kept": {
+    "message": "Zostają. Sam o nie prosisz"
+  },
+  "paa_hidden": {
+    "message": "Też ukryte"
+  },
+  "s_gemini": {
+    "message": "Przyciski i promocje Gemini"
+  },
+  "bing_copilot": {
+    "message": "Bing Copilot"
+  },
+  "bing_copilot_d": {
+    "message": "Panel, przyciski i podpowiedzi"
+  },
+  "other_engines": {
+    "message": "DuckDuckGo, Brave i Yahoo"
+  },
+  "other_engines_d": {
+    "message": "Prosi przeglądarkę o dostęp do tych trzech stron"
+  },
+  "mode_source": {
+    "message": "Wyłączone u źródła"
+  },
+  "mode_hide_it": {
+    "message": "Ukryj"
+  },
+  "reject_label": {
+    "message": "Klikaj „odrzuć wszystkie” za mnie"
+  },
+  "reject_d": {
+    "message": "Zamiast tylko ukrywać baner. Pozwala załadować się narzędziu zgód strony, żeby mogło odpowiedzieć."
+  },
+  "p_news": {
+    "message": "Zapisy na newsletter"
+  },
+  "p_chat": {
+    "message": "Widżety czatu"
+  },
+  "p_app": {
+    "message": "Banery „otwórz w aplikacji”"
+  },
+  "p_signup": {
+    "message": "Prośby o rejestrację i logowanie"
+  },
+  "link_warn": {
+    "message": "Ostrzegaj, gdy strona podmienia kod afiliacyjny"
+  },
+  "link_warn_d": {
+    "message": "Tylko ostrzega. Quell nigdy nie zmienia kodu afiliacyjnego"
+  },
+  "aiweb_access": {
+    "message": "Ukrywanie przycisków i paneli wymaga dostępu do wszystkich stron"
+  },
+  "aiweb_access_d": {
+    "message": "Przeglądarka pyta raz. Quell oddaje dostęp, gdy nic go nie używa."
+  },
+  "aiweb_buttons": {
+    "message": "Przyciski i panele AI"
+  },
+  "aiweb_buttons_d": {
+    "message": "Przyciski „Ask AI” na stronach takich jak dokumentacje i sklepy"
+  },
+  "aiweb_chat": {
+    "message": "Asystenci czatu AI"
+  },
+  "aiweb_chat_d": {
+    "message": "Widżety czatu, których produktem jest agent AI"
+  },
+  "aiweb_support": {
+    "message": "Czaty wsparcia z AI"
+  },
+  "aiweb_support_d": {
+    "message": "Może usunąć czat wsparcia ze strony"
+  },
+  "aiweb_replay": {
+    "message": "Nagrywanie sesji przez AI"
+  },
+  "aiweb_replay_d": {
+    "message": "Blokuje narzędzia odtwarzające Twoją wizytę"
+  },
+  "settings_aria": {
+    "message": "Ustawienia"
+  },
+  "more_aria": {
+    "message": "Więcej"
+  },
+  "quell_links_aria": {
+    "message": "Linki Quell"
+  },
+  "usage_counts": {
+    "message": "Anonimowe statystyki użycia"
+  },
+  "usage_counts_d": {
+    "message": "Tylko liczby, by pomóc ulepszać Quell. Nigdy odwiedzane strony."
+  },
+  "feedback": {
+    "message": "Opinia"
+  },
+  "privacy": {
+    "message": "Prywatność"
+  },
+  "by_pd": {
+    "message": "od Purple Directive"
+  },
+  "rate": {
+    "message": "Oceń"
+  },
+  "sponsor": {
+    "message": "Wesprzyj"
+  },
+  "donate": {
+    "message": "Darowizna"
+  },
+  "err_list_full": {
+    "message": "Ta lista stron jest pełna. Najpierw usuń stronę, której już nie potrzebujesz."
+  },
+  "err_save": {
+    "message": "Nie udało się zapisać zmiany. Spróbuj ponownie za minutę."
+  },
+  "info_gave_back_search": {
+    "message": "Quell oddał dostęp do wszystkich stron. Działa teraz tylko na stronach wyszukiwania."
+  },
+  "info_gave_back_engines": {
+    "message": "Quell oddał dostęp do wszystkich stron. Zachowuje dostęp do Google, Bing, DuckDuckGo, Brave i Yahoo."
+  },
+  "info_gave_back_engines_off": {
+    "message": "Quell oddał dostęp do wszystkich stron. Korzystały z niego DuckDuckGo, Brave i Yahoo — włącz je ponownie, aby zezwolić tylko na te trzy."
+  },
+  "cf_off_t": {
+    "message": "Wyłączyć Quell?"
+  },
+  "cf_off_b": {
+    "message": "Odpowiedzi AI, banery cookies i pop-upy znów będą się pojawiać na każdej stronie, dopóki go nie włączysz."
+  },
+  "cf_off_yes": {
+    "message": "Wyłącz"
+  },
+  "cf_off_no": {
+    "message": "Zostaw Quell włączony"
+  },
+  "cf_ai_t": {
+    "message": "Znów pokazywać AI w wyszukiwarce?"
+  },
+  "cf_ai_b": {
+    "message": "Google, Bing i każda inna włączona wyszukiwarka będą pokazywać odpowiedzi AI jak zwykle."
+  },
+  "cf_google_t": {
+    "message": "Zostawić AI Google w spokoju?"
+  },
+  "cf_google_b": {
+    "message": "Przeglądy od AI i Tryb AI znów pojawią się w Google."
+  },
+  "cf_overview_t": {
+    "message": "Znów pokazywać Przegląd od AI?"
+  },
+  "cf_aimode_t": {
+    "message": "Znów pokazywać Tryb AI?"
+  },
+  "cf_paa_t": {
+    "message": "Znów pokazywać odpowiedzi z „Podobne pytania”?"
+  },
+  "cf_gemini_t": {
+    "message": "Znów pokazywać przyciski i promocje Gemini?"
+  },
+  "cf_surface_one_b": {
+    "message": "Google pokaże to jak zwykle. Możesz to ukryć ponownie w każdej chwili."
+  },
+  "cf_surface_many_b": {
+    "message": "Google pokaże je jak zwykle. Możesz je ukryć ponownie w każdej chwili."
+  },
+  "cf_bing_t": {
+    "message": "Znów pokazywać Bing Copilot?"
+  },
+  "cf_bing_b": {
+    "message": "Wrócą panel Copilot w Bing, jego przyciski i podpowiedzi."
+  },
+  "cf_engine_t": {
+    "message": "Zostawić AI tej wyszukiwarki w spokoju?"
+  },
+  "cf_engine_b": {
+    "message": "Jej odpowiedzi AI znów będą widoczne."
+  },
+  "cf_siteai_t": {
+    "message": "Zostawić AI na $P1$?",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "cf_siteai_b": {
+    "message": "Quell zostawi w spokoju odpowiedzi AI tej strony. Wszystko inne, co robi Quell, nadal działa."
+  },
+  "cf_siteai_yes": {
+    "message": "Zostaw AI tutaj"
+  },
+  "report_title": {
+    "message": "Zgłosić, że ta strona wygląda na zepsutą?"
+  },
+  "report_intro": {
+    "message": "Quell wyśle do Purple Directive dokładnie to i nic więcej:"
+  },
+  "report_fine1": {
+    "message": "Bez adresu strony, bez zawartości strony, bez identyfikatorów. Jak każde żądanie sieciowe trafia na nasz serwer z Twojego adresu IP; serwer go nie zapisuje ani nie przechowuje."
+  },
+  "report_fine2": {
+    "message": "Potrzebujesz naprawy od razu? Użyj Wstrzymaj tutaj albo przełączników w sekcji ~~Wybierz osobno~~."
+  },
+  "report_send": {
+    "message": "Wyślij zgłoszenie"
+  },
+  "rep_err_400": {
+    "message": "Quell nie może zgłosić tego adresu — nie wygląda na publiczną stronę."
+  },
+  "rep_err_429": {
+    "message": "Zbyt wiele zgłoszeń stąd w tej chwili. Spróbuj ponownie za minutę."
+  },
+  "rep_err_403": {
+    "message": "Ta kopia Quell nie może wysyłać zgłoszeń (mogą tylko wersje ze sklepów)."
+  },
+  "rep_err_unknown": {
+    "message": "Nie udało się teraz wysłać. Spróbuj ponownie później."
+  },
+  "rep_declined": {
+    "message": "Nie wysłano — odmówiono uprawnienia Firefoksa."
+  },
+  "rep_sending": {
+    "message": "Wysyłanie…"
+  },
+  "rep_sent": {
+    "message": "Wysłano. Dziękujemy — zgłoszenia trafiają do cotygodniowej aktualizacji reguł."
+  },
+  "aff_notice": {
+    "message": "Ta strona właśnie zmieniła swój kod afiliacyjny. Quell niczego nie zmienił."
+  },
+  "aff_learn_more": {
+    "message": "Dowiedz się więcej"
+  },
+  "aff_dismiss": {
+    "message": "Zamknij"
+  },
+  "welcome_title": {
+    "message": "Witaj w Quell"
+  },
+  "welcome_lead": {
+    "message": "Ukrywa odpowiedzi AI, o które nie prosisz, a całą resztę zostawia w spokoju."
+  },
+  "welcome_access": {
+    "message": "Przeglądarka nie pozwoliła jeszcze Quell działać w Google i Bing."
+  },
+  "welcome_allow": {
+    "message": "Zezwól w Google i Bing"
+  },
+  "welcome_links_h": {
+    "message": "Linki"
+  },
+  "welcome_search_p": {
+    "message": "Ukrywa Przegląd od AI nad wynikami Google, Tryb AI, Gemini i Bing Copilot. Odpowiedzi, które sam otwierasz w „Podobne pytania”, zostają. DuckDuckGo, Brave i Yahoo są o jeden przełącznik dalej."
+  },
+  "welcome_cookies_p": {
+    "message": "Ukrywa komunikaty „używamy plików cookies” i klika „odrzuć wszystkie” za Ciebie, gdy strona korzysta z narzędzia zgód, które Quell zna."
+  },
+  "welcome_popups_p": {
+    "message": "Okna zapisu na newsletter, dymki czatu i banery „otwórz w aplikacji” oraz okna „zarejestruj się lub zaloguj, by czytać dalej”, które zasłaniają stronę z już widocznym tekstem."
+  },
+  "welcome_links_p": {
+    "message": "Usuwa z linków kody śledzące (utm_, fbclid, gclid i podobne) i prowadzi wynik Google lub Bing prosto na jego stronę. Kody afiliacyjne nigdy nie są ruszane. Opcjonalne ostrzeżenie informuje, gdy strona sklepu podmienia swój kod afiliacyjny."
+  },
+  "welcome_fr_h": {
+    "message": "Włączyć banery cookies, pop-upy i czyszczenie linków?"
+  },
+  "welcome_fr_h_upgrade": {
+    "message": "Jeszcze jedno"
+  },
+  "welcome_fr_p": {
+    "message": "Wymagają dostępu do wszystkich stron. Ten sam dostęp pozwala Quell ukrywać przyciski AI i usuwać śledzenie z linków na innych stronach. Przeglądarka pyta raz. Quell nigdy nie zapisuje odwiedzanych stron i oddaje dostęp, gdy nic go nie używa."
+  },
+  "welcome_note": {
+    "message": "Każdy z przycisków zapisuje Twój wybór powyżej."
+  },
+  "welcome_note_upgrade": {
+    "message": "Zapisz zachowuje Twój wybór powyżej. Możesz go zmienić w każdej chwili z ikony na pasku narzędzi."
+  },
+  "welcome_saved": {
+    "message": "Zapisano. Wszystko to możesz zmienić z ikony na pasku narzędzi."
+  },
+  "welcome_pin_h": {
+    "message": "Przypnij Quell do paska narzędzi"
+  },
+  "welcome_pin_p": {
+    "message": "Otwórz menu z puzzlem, a potem przypnij półksiężyc. Każdy przełącznik działa od razu. Jeśli strona wygląda źle, wstrzymaj Quell dla niej w tym samym miejscu."
+  },
+  "welcome_never": {
+    "message": "Czego Quell nigdy nie zrobi"
+  },
+  "welcome_never_1": {
+    "message": "Nie ukryje prawdziwego wyniku wyszukiwania. Każda wersja jest pod tym kątem testowana."
+  },
+  "welcome_never_2": {
+    "message": "Nie zapisuje odwiedzanych stron. Quell działa na Twoim urządzeniu. Anonimowe statystyki są wysyłane tylko za Twoją zgodą i nigdy nie zawierają stron, wyszukiwań ani historii."
+  },
+  "welcome_never_3": {
+    "message": "Nie sprzedaje ani nie udostępnia danych i nie używa ich do niczego poza naprawianiem i ulepszaniem Quell."
+  },
+  "welcome_never_4": {
+    "message": "Nie trzyma dostępu, którego nie używa. Gdy żaden przełącznik nie potrzebuje już dostępu do wszystkich stron (banery cookies, pop-upy, czyszczenie linków, przyciski AI na stronach oraz wyszukiwarki DuckDuckGo, Brave i Yahoo), Quell go oddaje."
+  },
+  "welcome_sync": {
+    "message": "Twoje ustawienia synchronizują się przez Twoje konto w przeglądarce, tak jak zakładki."
+  },
+  "welcome_sync_opera": {
+    "message": "Twoje ustawienia są zapisane w tej przeglądarce."
+  },
+  "welcome_never_fine": {
+    "message": "Poza statystykami użycia, na które zezwalasz, Quell wysyła tylko zgłoszenie „ta strona wygląda na zepsutą”, które sam postanawiasz wysłać: wyłącznie domenę strony i wersję Quell, pokazane Ci przed wysłaniem."
+  },
+  "welcome_privacy": {
+    "message": "Polityka prywatności"
+  },
+  "welcome_sponsor": {
+    "message": "Wesprzyj na GitHubie"
+  },
+  "welcome_donate": {
+    "message": "Darowizna kartą"
+  },
+  "welcome_free": {
+    "message": "Darmowy i open source · Purple Directive"
+  },
+  "lbl_ai_feature": {
+    "message": "Funkcja AI"
+  },
+  "lbl_copilot": {
+    "message": "Copilot"
+  },
+  "lbl_cookie_banner": {
+    "message": "Baner cookies"
+  },
+  "lbl_chat_widget": {
+    "message": "Widżet czatu"
+  },
+  "lbl_pop_up": {
+    "message": "Pop-up"
+  },
+  "lbl_sign_up_prompt": {
+    "message": "Prośba o rejestrację"
+  },
+  "lbl_ai_answer": {
+    "message": "Odpowiedź AI"
+  },
+  "lbl_search_bar_sparkle": {
+    "message": "Iskra w pasku wyszukiwania"
+  },
+  "lbl_ai_chip": {
+    "message": "Znacznik AI"
+  },
+  "lbl_ask_tab": {
+    "message": "Karta Zapytaj"
+  },
+  "lbl_ai_overview": {
+    "message": "Przegląd od AI"
+  },
+  "lbl_ai_mode": {
+    "message": "Tryb AI"
+  },
+  "lbl_ai_mode_tab": {
+    "message": "Karta Tryb AI"
+  },
+  "lbl_ai_mode_follow_up_box": {
+    "message": "Pole pytań uzupełniających Trybu AI"
+  },
+  "lbl_people_also_ask_answer": {
+    "message": "Odpowiedź z „Podobne pytania”"
+  },
+  "lbl_gemini_promo": {
+    "message": "Promocja Gemini"
+  },
+  "lbl_ai_assist_menu_item": {
+    "message": "Asystent AI w menu"
+  },
+  "lbl_ai_assistant_link": {
+    "message": "Link do asystenta AI"
+  },
+  "lbl_ai_ask_bar": {
+    "message": "Pasek pytań AI"
+  },
+  "lbl_ai_assistant_chat": {
+    "message": "Czat asystenta AI"
+  },
+  "lbl_ai_chat_bar": {
+    "message": "Pasek czatu AI"
+  },
+  "lbl_ai_chatbot_box": {
+    "message": "Okno chatbota AI"
+  },
+  "lbl_ai_gift_assistant": {
+    "message": "Asystent prezentów AI"
+  },
+  "lbl_ai_price_history": {
+    "message": "Historia cen AI"
+  },
+  "lbl_ai_question_box": {
+    "message": "Pole pytań AI"
+  },
+  "lbl_ai_question_pills": {
+    "message": "Podpowiedzi pytań AI"
+  },
+  "lbl_ai_search_bar": {
+    "message": "Pasek wyszukiwania AI"
+  },
+  "lbl_ai_summary_button": {
+    "message": "Przycisk podsumowania AI"
+  },
+  "lbl_ai_video_summary": {
+    "message": "Podsumowanie wideo AI"
+  },
+  "lbl_agentforce_ai_chat": {
+    "message": "Czat AI Agentforce"
+  },
+  "lbl_ask_ai_button": {
+    "message": "Przycisk „Ask AI”"
+  },
+  "lbl_ask_ai_buttons": {
+    "message": "Przyciski „Ask AI”"
+  },
+  "lbl_ask_alexa_questions": {
+    "message": "Pytania do Alexy"
+  },
+  "lbl_ask_gordon_button": {
+    "message": "Przycisk „Ask Gordon”"
+  },
+  "lbl_ask_learn_button": {
+    "message": "Przycisk „Ask Learn”"
+  },
+  "lbl_ask_mongodb_ai_button": {
+    "message": "Przycisk „Ask MongoDB AI”"
+  },
+  "lbl_ask_youtube_button": {
+    "message": "Przycisk „Ask YouTube”"
+  },
+  "lbl_ask_youtube_filter": {
+    "message": "Filtr „Ask YouTube”"
+  },
+  "lbl_ask_assistant_button": {
+    "message": "Przycisk asystenta"
+  },
+  "lbl_ask_button": {
+    "message": "Przycisk „Ask”"
+  },
+  "lbl_ask_button_on_the_player": {
+    "message": "Przycisk „Ask” w odtwarzaczu"
+  },
+  "lbl_ask_questions_section": {
+    "message": "Sekcja Zadaj pytanie"
+  },
+  "lbl_chatbase_ai_chat": {
+    "message": "Czat AI Chatbase"
+  },
+  "lbl_customers_say_ai": {
+    "message": "Klienci mówią (AI)"
+  },
+  "lbl_forethought_ai_chat": {
+    "message": "Czat AI Forethought"
+  },
+  "lbl_gorgias_chat": {
+    "message": "Czat Gorgias"
+  },
+  "lbl_grok_button": {
+    "message": "Przycisk Grok"
+  },
+  "lbl_grok_drawer": {
+    "message": "Panel Grok"
+  },
+  "lbl_grok_image_button": {
+    "message": "Przycisk obrazu Grok"
+  },
+  "lbl_grok_link": {
+    "message": "Link Grok"
+  },
+  "lbl_grok_menu_item": {
+    "message": "Grok w menu"
+  },
+  "lbl_grok_promotion": {
+    "message": "Promocja Grok"
+  },
+  "lbl_hubspot_chatbot": {
+    "message": "Chatbot HubSpot"
+  },
+  "lbl_intercom_ai_chat": {
+    "message": "Czat AI Intercom"
+  },
+  "lbl_landbot_ai_chat": {
+    "message": "Czat AI Landbot"
+  },
+  "lbl_livechat_ai_chat": {
+    "message": "Czat AI LiveChat"
+  },
+  "lbl_meta_ai_link": {
+    "message": "Link Meta AI"
+  },
+  "lbl_qualified_ai_chat": {
+    "message": "Czat AI Qualified"
+  },
+  "lbl_rufus_button": {
+    "message": "Przycisk Rufus"
+  },
+  "lbl_rufus_panel": {
+    "message": "Panel Rufus"
+  },
+  "lbl_search_this_page_link": {
+    "message": "Link „Szukaj na tej stronie”"
+  },
+  "lbl_sparky_ai_button": {
+    "message": "Przycisk Sparky AI"
+  },
+  "lbl_today_s_news_ai": {
+    "message": "Dzisiejsze wiadomości (AI)"
+  },
+  "lbl_today_s_news_heading": {
+    "message": "Nagłówek „Dzisiejsze wiadomości”"
+  },
+  "lbl_top_highlights_ai": {
+    "message": "Najważniejsze punkty (AI)"
+  },
+  "lbl_yellow_ai_chat": {
+    "message": "Czat Yellow.ai"
+  },
+  "lbl_zendesk_ai_chat": {
+    "message": "Czat AI Zendesk"
+  }
+}

@@ -55,7 +55,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 GECKO_ID = "quell@purpledirective.com"
-SHORT_NAME = "Hide AI Overviews & Cookie Popups — Quell"  # 41 chars, ≤ 45 (AMO, Opera); the Chrome name is the same
+SHORT_NAME = "__MSG_extName__"  # localized in _locales: every extName is ≤ 45 characters (AMO, Opera); tests/i18n.mjs checks it
 FIREFOX_NAME = SHORT_NAME
 
 

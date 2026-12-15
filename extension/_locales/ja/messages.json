@@ -1,0 +1,1061 @@
+{
+  "extName": {
+    "message": "AI による概要と Cookie ポップアップを非表示 — Quell"
+  },
+  "extDescription": {
+    "message": "Google の AI による概要・AI モード、Bing Copilot を非表示にし、本物の検索結果はそのまま。Cookie バナーとポップアップもブロック。無料。"
+  },
+  "actionTitle": {
+    "message": "Quell"
+  },
+  "on": {
+    "message": "オン"
+  },
+  "off": {
+    "message": "オフ"
+  },
+  "close": {
+    "message": "閉じる"
+  },
+  "cancel": {
+    "message": "キャンセル"
+  },
+  "save": {
+    "message": "保存"
+  },
+  "allow": {
+    "message": "許可"
+  },
+  "turn_on": {
+    "message": "オンにする"
+  },
+  "not_now": {
+    "message": "今はしない"
+  },
+  "show_it": {
+    "message": "表示する"
+  },
+  "keep_hidden": {
+    "message": "非表示のまま"
+  },
+  "list_sep": {
+    "message": "、"
+  },
+  "master_switch": {
+    "message": "Quell のオンとオフ"
+  },
+  "since": {
+    "message": "インストール以来 $P1$ 件を非表示",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "fr_head_both": {
+    "message": "もう一つだけ。"
+  },
+  "fr_head_ready": {
+    "message": "Quell の準備ができました。"
+  },
+  "fr_copy_both": {
+    "message": "Quell はすでに検索、Cookie バナー、ポップアップを静かにしています。匿名の利用回数で改善に協力するか、オフのままにできます。"
+  },
+  "fr_copy_ready": {
+    "message": "検索の AI の回答を非表示にします。Cookie バナーとポップアップも静かにしますか？"
+  },
+  "paused_here": {
+    "message": "ここで一時停止中"
+  },
+  "until_time": {
+    "message": "$P1$ まで",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "until_resume": {
+    "message": "再開するまで"
+  },
+  "off_head": {
+    "message": "Quell はオフです。"
+  },
+  "off_sub": {
+    "message": "どこも非表示にしていません。月をクリックするとオンになります。"
+  },
+  "on_head": {
+    "message": "Quell はオンです。"
+  },
+  "on_sub": {
+    "message": "Quell はオン · $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "norun_head": {
+    "message": "このページでは Quell は動作しません。"
+  },
+  "norun_sub": {
+    "message": "ここで隠すものはありません。$P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "hid_things_one": {
+    "message": "このページで $P1$ 件を非表示にしました。",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "hid_things_other": {
+    "message": "このページで $P1$ 件を非表示にしました。",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "nothing_head": {
+    "message": "このページで隠すものはありません。"
+  },
+  "access_notice": {
+    "message": "Google と Bing で動作するには許可が必要です。"
+  },
+  "fr_intro": {
+    "message": "**Cookie バナー**は「Cookie を使用しています」の通知を隠し、代わりに「すべて拒否」を押せます。**ポップアップ**はニュースレターの枠、チャットの吹き出し、「アプリで開く」バナーを隠します。同じアクセスで、AI ボタンの非表示や他のサイトのリンクからのトラッキング除去もできます。"
+  },
+  "share_counts": {
+    "message": "匿名の利用回数を共有して Quell の改善に協力する"
+  },
+  "whats_sent": {
+    "message": "送信される内容"
+  },
+  "sent_body": {
+    "message": "ランダムなインストール ID、Quell のバージョンとブラウザ、オンのスイッチ、各機能が非表示にした件数、ポップアップを開いた回数とボタンのクリック数、エラーメッセージ。閲覧したページ、検索内容、閲覧履歴は一切送りません。"
+  },
+  "fr_note": {
+    "message": "どちらのボタンでも上の選択を保存します。オンにすると、すべてのサイトへのアクセスをブラウザが一度だけ確認します。Quell は閲覧したページを記録しません。"
+  },
+  "fr_note_upgrade": {
+    "message": "保存すると上の選択が維持されます。Quell の設定からいつでも変更できます。"
+  },
+  "fr_not_allowed": {
+    "message": "オンにできませんでした。ブラウザが許可しませんでした。もう一度試すか、スキップしてください。"
+  },
+  "usage_counts_short": {
+    "message": "利用回数"
+  },
+  "whats_new": {
+    "message": "新機能"
+  },
+  "wn_note": {
+    "message": "ここに挙げた機能は、オンにするまでオフです。すべてのサイトへのアクセスをブラウザが一度だけ確認します。"
+  },
+  "wn_look": {
+    "message": "新しいデザイン。"
+  },
+  "wn_cp": {
+    "message": "Cookie バナーとポップアップ（登録・ログインの案内を含む）。"
+  },
+  "wn_signup": {
+    "message": "登録・ログインの案内を非表示にできます。"
+  },
+  "wn_aiweb": {
+    "message": "他のウェブサイトの AI ボタンと AI チャットアシスタント。"
+  },
+  "wn_links": {
+    "message": "リンクからトラッキングを除去。"
+  },
+  "wn_name_cookies": {
+    "message": "Cookie バナー"
+  },
+  "wn_name_popups": {
+    "message": "ポップアップ"
+  },
+  "wn_name_aiweb": {
+    "message": "ウェブサイトの AI"
+  },
+  "wn_name_links": {
+    "message": "リンクのクリーンアップ"
+  },
+  "wn_sum": {
+    "message": "オンにするもの：$P1$。",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "nr_title": {
+    "message": "$P1$ の新機能",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "nr_fine": {
+    "message": "設定はどのウェブサイトにも反映されます。"
+  },
+  "rn_1": {
+    "message": "検索：Bing ニュースの AI モードタブを非表示にします。"
+  },
+  "rn_2": {
+    "message": "ポップアップ：IMDb のログイン案内と Walmart の言語ポップアップを非表示にします。"
+  },
+  "rn_3": {
+    "message": "ウェブサイトの AI：Walmart の Sparky AI ボタンを非表示にします。"
+  },
+  "rn_4": {
+    "message": "すっきりしたポップアップ：1 項目 1 行で、ちょうどよいサイズ。"
+  },
+  "hidden_here_aria": {
+    "message": "このページで非表示にしたもの"
+  },
+  "peek": {
+    "message": "のぞく"
+  },
+  "undo": {
+    "message": "元に戻す"
+  },
+  "hide_again": {
+    "message": "再び非表示"
+  },
+  "peek_aria": {
+    "message": "$P1$ をのぞく",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "undo_aria": {
+    "message": "非表示を取り消す：$P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "hide_again_aria": {
+    "message": "再び非表示にする：$P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "restored_here": {
+    "message": "このページで元に戻しました"
+  },
+  "show_fewer": {
+    "message": "表示を減らす"
+  },
+  "show_more": {
+    "message": "さらに $P1$ 件を表示",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "peek_default": {
+    "message": "数秒間ページに表示します。"
+  },
+  "det_hidden_page": {
+    "message": "このページで非表示"
+  },
+  "det_hidden": {
+    "message": "非表示"
+  },
+  "det_rejected": {
+    "message": "代わりに拒否しました"
+  },
+  "det_engine_hidden": {
+    "message": "$P1$ · 非表示",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "site_more": {
+    "message": "このサイトのその他"
+  },
+  "site_choose": {
+    "message": "機能ごとに選ぶ"
+  },
+  "site_broken": {
+    "message": "このサイトの表示がおかしい"
+  },
+  "pause_here": {
+    "message": "ここで一時停止"
+  },
+  "pause_for": {
+    "message": "期間"
+  },
+  "pause_hour": {
+    "message": "1 時間"
+  },
+  "pause_today": {
+    "message": "今日"
+  },
+  "pause_always": {
+    "message": "ずっと"
+  },
+  "resume_site": {
+    "message": "このサイトで再開"
+  },
+  "keep_ai_site": {
+    "message": "このサイトでは AI を残す"
+  },
+  "allow_cookies_here": {
+    "message": "ここでは Cookie バナーを許可"
+  },
+  "allow_popups_here": {
+    "message": "ここではポップアップを許可"
+  },
+  "feat_aria": {
+    "message": "Quell の機能"
+  },
+  "row_search": {
+    "message": "検索"
+  },
+  "row_cookies": {
+    "message": "Cookie バナー"
+  },
+  "row_popups": {
+    "message": "ポップアップ"
+  },
+  "row_links": {
+    "message": "リンクのトラッキングを除去"
+  },
+  "row_aiweb": {
+    "message": "ウェブサイトの AI"
+  },
+  "status_off": {
+    "message": "Quell はオフです"
+  },
+  "row_off_search": {
+    "message": "検索の AI の回答を非表示にします"
+  },
+  "row_off_cookie": {
+    "message": "Cookie の通知を非表示にします"
+  },
+  "row_off_popup": {
+    "message": "登録やチャットのポップアップを非表示にします"
+  },
+  "on_search_pages": {
+    "message": "検索ページで有効"
+  },
+  "on_other_pages": {
+    "message": "他のページで有効"
+  },
+  "watching": {
+    "message": "監視中。ここで隠すものはありません"
+  },
+  "banners_hid_one": {
+    "message": "バナーを $P1$ 件非表示",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "banners_hid_other": {
+    "message": "バナーを $P1$ 件非表示",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "banners_rejected_one": {
+    "message": "バナーを $P1$ 件拒否",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "banners_rejected_other": {
+    "message": "バナーを $P1$ 件拒否",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "hid_here": {
+    "message": "ここで $P1$ 件を非表示",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "aiweb_off": {
+    "message": "ウェブサイトの AI ボタンを非表示にします"
+  },
+  "scripts_blocked_one": {
+    "message": "AI スクリプトを $P1$ 件ブロック",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "scripts_blocked_other": {
+    "message": "AI スクリプトを $P1$ 件ブロック",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "aiweb_need_access": {
+    "message": "ボタンにはすべてのサイトへのアクセスが必要です"
+  },
+  "links_off": {
+    "message": "リンクからトラッカーを除去します"
+  },
+  "links_cleaned_one": {
+    "message": "ここでリンクを $P1$ 件クリーンアップ",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "links_cleaned_other": {
+    "message": "ここでリンクを $P1$ 件クリーンアップ",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "links_watching": {
+    "message": "監視中。ここで除去するものはありません"
+  },
+  "prompts_closed_one": {
+    "message": "登録の案内を $P1$ 件閉じました",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "prompts_closed_other": {
+    "message": "登録の案内を $P1$ 件閉じました",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "search_options": {
+    "message": "検索のオプション"
+  },
+  "cookie_options": {
+    "message": "Cookie バナーのオプション"
+  },
+  "popup_options": {
+    "message": "ポップアップのオプション"
+  },
+  "link_options": {
+    "message": "リンクのオプション"
+  },
+  "aiweb_options": {
+    "message": "ウェブサイトの AI のオプション"
+  },
+  "google_handling": {
+    "message": "Google での Quell の動作"
+  },
+  "mode_hide": {
+    "message": "AI を隠す"
+  },
+  "mode_classic": {
+    "message": "従来の結果"
+  },
+  "mode_leave": {
+    "message": "そのまま"
+  },
+  "hint_cleanweb": {
+    "message": "AI のない、Google のシンプルなリンク一覧です。最も確実な方法です。"
+  },
+  "hint_leave": {
+    "message": "Quell は Google をそのままの状態にします。"
+  },
+  "s_overview": {
+    "message": "検索結果の上の AI による概要"
+  },
+  "s_aimode": {
+    "message": "AI モード"
+  },
+  "s_paa": {
+    "message": "「他の人はこちらも質問」で開いた回答"
+  },
+  "paa_kept": {
+    "message": "残します。自分で開いたものです"
+  },
+  "paa_hidden": {
+    "message": "これも非表示"
+  },
+  "s_gemini": {
+    "message": "Gemini のボタンと宣伝"
+  },
+  "bing_copilot": {
+    "message": "Bing Copilot"
+  },
+  "bing_copilot_d": {
+    "message": "パネル、ボタン、候補"
+  },
+  "other_engines": {
+    "message": "DuckDuckGo、Brave、Yahoo"
+  },
+  "other_engines_d": {
+    "message": "この 3 つのサイトへのアクセスをブラウザに確認します"
+  },
+  "mode_source": {
+    "message": "元から無効にする"
+  },
+  "mode_hide_it": {
+    "message": "隠す"
+  },
+  "reject_label": {
+    "message": "「すべて拒否」を代わりに押す"
+  },
+  "reject_d": {
+    "message": "バナーを隠すだけでなく、サイトの同意ツールを読み込ませて応答させます。"
+  },
+  "p_news": {
+    "message": "ニュースレターの登録枠"
+  },
+  "p_chat": {
+    "message": "チャットウィジェット"
+  },
+  "p_app": {
+    "message": "「アプリで開く」バナー"
+  },
+  "p_signup": {
+    "message": "登録・ログインの案内"
+  },
+  "link_warn": {
+    "message": "アフィリエイトコードが差し替えられたら警告"
+  },
+  "link_warn_d": {
+    "message": "警告するだけです。Quell がアフィリエイトコードを変更することはありません"
+  },
+  "aiweb_access": {
+    "message": "ボタンやパネルを隠すにはすべてのサイトへのアクセスが必要です"
+  },
+  "aiweb_access_d": {
+    "message": "ブラウザが一度だけ確認します。使わなくなったら Quell が返します。"
+  },
+  "aiweb_buttons": {
+    "message": "AI ボタンとパネル"
+  },
+  "aiweb_buttons_d": {
+    "message": "ドキュメントや店舗サイトなどの「Ask AI」ボタン"
+  },
+  "aiweb_chat": {
+    "message": "AI チャットアシスタント"
+  },
+  "aiweb_chat_d": {
+    "message": "AI エージェントそのものが商品のチャットウィジェット"
+  },
+  "aiweb_support": {
+    "message": "AI を使うサポートチャット"
+  },
+  "aiweb_support_d": {
+    "message": "サイトのサポートチャットを消すことがあります"
+  },
+  "aiweb_replay": {
+    "message": "AI によるセッション記録"
+  },
+  "aiweb_replay_d": {
+    "message": "あなたの訪問を再生するツールを止めます"
+  },
+  "settings_aria": {
+    "message": "設定"
+  },
+  "more_aria": {
+    "message": "その他"
+  },
+  "quell_links_aria": {
+    "message": "Quell のリンク"
+  },
+  "usage_counts": {
+    "message": "匿名の利用回数"
+  },
+  "usage_counts_d": {
+    "message": "Quell の改善のための回数のみ。閲覧したページは一切送りません。"
+  },
+  "feedback": {
+    "message": "フィードバック"
+  },
+  "privacy": {
+    "message": "プライバシー"
+  },
+  "by_pd": {
+    "message": "Purple Directive 提供"
+  },
+  "rate": {
+    "message": "評価"
+  },
+  "sponsor": {
+    "message": "支援"
+  },
+  "donate": {
+    "message": "寄付"
+  },
+  "err_list_full": {
+    "message": "サイトの一覧がいっぱいです。不要なサイトを先に削除してください。"
+  },
+  "err_save": {
+    "message": "変更を保存できませんでした。しばらくしてからもう一度お試しください。"
+  },
+  "info_gave_back_search": {
+    "message": "Quell はすべてのサイトへのアクセスを返しました。今後は検索ページでのみ動作します。"
+  },
+  "info_gave_back_engines": {
+    "message": "Quell はすべてのサイトへのアクセスを返しました。Google、Bing、DuckDuckGo、Brave、Yahoo へのアクセスは保持します。"
+  },
+  "info_gave_back_engines_off": {
+    "message": "Quell はすべてのサイトへのアクセスを返しました。DuckDuckGo、Brave、Yahoo がそれを使っていました。この 3 つだけを許可するには、もう一度オンにしてください。"
+  },
+  "cf_off_t": {
+    "message": "Quell をオフにしますか？"
+  },
+  "cf_off_b": {
+    "message": "オンに戻すまで、AI の回答、Cookie バナー、ポップアップがすべてのサイトで再び表示されます。"
+  },
+  "cf_off_yes": {
+    "message": "オフにする"
+  },
+  "cf_off_no": {
+    "message": "オンのままにする"
+  },
+  "cf_ai_t": {
+    "message": "検索の AI を再び表示しますか？"
+  },
+  "cf_ai_b": {
+    "message": "Google、Bing、オンにした他の検索エンジンが、通常どおり AI の回答を表示します。"
+  },
+  "cf_google_t": {
+    "message": "Google の AI をそのままにしますか？"
+  },
+  "cf_google_b": {
+    "message": "Google で AI による概要と AI モードが再び表示されます。"
+  },
+  "cf_overview_t": {
+    "message": "AI による概要を再び表示しますか？"
+  },
+  "cf_aimode_t": {
+    "message": "AI モードを再び表示しますか？"
+  },
+  "cf_paa_t": {
+    "message": "「他の人はこちらも質問」の回答を再び表示しますか？"
+  },
+  "cf_gemini_t": {
+    "message": "Gemini のボタンと宣伝を再び表示しますか？"
+  },
+  "cf_surface_one_b": {
+    "message": "Google が通常どおり表示します。いつでも再び非表示にできます。"
+  },
+  "cf_surface_many_b": {
+    "message": "Google が通常どおり表示します。いつでも再び非表示にできます。"
+  },
+  "cf_bing_t": {
+    "message": "Bing Copilot を再び表示しますか？"
+  },
+  "cf_bing_b": {
+    "message": "Bing の Copilot パネル、ボタン、候補が元に戻ります。"
+  },
+  "cf_engine_t": {
+    "message": "この検索エンジンの AI をそのままにしますか？"
+  },
+  "cf_engine_b": {
+    "message": "AI の回答が再び表示されます。"
+  },
+  "cf_siteai_t": {
+    "message": "$P1$ で AI を残しますか？",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "cf_siteai_b": {
+    "message": "Quell はこのサイトの AI の回答には手を加えません。Quell のそれ以外の機能は引き続き動作します。"
+  },
+  "cf_siteai_yes": {
+    "message": "ここでは AI を残す"
+  },
+  "report_title": {
+    "message": "このサイトの表示がおかしいと報告しますか？"
+  },
+  "report_intro": {
+    "message": "Quell は次の内容だけを Purple Directive に送信します。"
+  },
+  "report_fine1": {
+    "message": "ページのアドレス、ページの内容、識別子は含まれません。ほかのウェブ通信と同様、サーバーにはあなたの IP アドレスから届きますが、サーバーはそれを記録も保存もしません。"
+  },
+  "report_fine2": {
+    "message": "今すぐ直したい場合は、「ここで一時停止」か、~~機能ごとに選ぶ~~のスイッチを使ってください。"
+  },
+  "report_send": {
+    "message": "報告を送信"
+  },
+  "rep_err_400": {
+    "message": "このアドレスは報告できません。公開ウェブサイトではないようです。"
+  },
+  "rep_err_429": {
+    "message": "ここからの報告が多すぎます。1 分後にもう一度お試しください。"
+  },
+  "rep_err_403": {
+    "message": "この Quell は報告を送信できません（ストア版のみ可能です）。"
+  },
+  "rep_err_unknown": {
+    "message": "今は送信できませんでした。後でもう一度お試しください。"
+  },
+  "rep_declined": {
+    "message": "送信しませんでした。Firefox の権限が拒否されました。"
+  },
+  "rep_sending": {
+    "message": "送信中…"
+  },
+  "rep_sent": {
+    "message": "送信しました。ありがとうございます。報告は毎週のルール更新に反映されます。"
+  },
+  "aff_notice": {
+    "message": "このページがアフィリエイトコードを変更しました。Quell は何も変更していません。"
+  },
+  "aff_learn_more": {
+    "message": "詳細を見る"
+  },
+  "aff_dismiss": {
+    "message": "閉じる"
+  },
+  "welcome_title": {
+    "message": "Quell へようこそ"
+  },
+  "welcome_lead": {
+    "message": "頼んでいない AI の回答を隠し、それ以外には手を加えません。"
+  },
+  "welcome_access": {
+    "message": "ブラウザが Quell の Google と Bing での動作をまだ許可していません。"
+  },
+  "welcome_allow": {
+    "message": "Google と Bing で許可"
+  },
+  "welcome_links_h": {
+    "message": "リンク"
+  },
+  "welcome_search_p": {
+    "message": "Google の検索結果の上の AI による概要、AI モード、Gemini、Bing Copilot を隠します。「他の人はこちらも質問」で自分で開いた回答は残ります。DuckDuckGo、Brave、Yahoo もスイッチ一つで対応できます。"
+  },
+  "welcome_cookies_p": {
+    "message": "「Cookie を使用しています」の通知を隠し、Quell が対応している同意ツールをサイトが使っている場合は、代わりに「すべて拒否」を押します。"
+  },
+  "welcome_popups_p": {
+    "message": "ニュースレター登録の枠、チャットの吹き出し、「アプリで開く」バナー、そして本文がすでにあるページを覆う「続きを読むには登録またはログイン」の枠。"
+  },
+  "welcome_links_p": {
+    "message": "リンクからトラッキングコード（utm_、fbclid、gclid など）を取り除き、Google や Bing の検索結果を直接そのサイトへ移動します。アフィリエイトコードには一切手を加えません。ショッピングページがアフィリエイトコードを差し替えた場合に知らせる警告も、任意で使えます。"
+  },
+  "welcome_fr_h": {
+    "message": "Cookie バナー、ポップアップ、リンクのクリーンアップをオンにしますか？"
+  },
+  "welcome_fr_h_upgrade": {
+    "message": "もう一つだけ"
+  },
+  "welcome_fr_p": {
+    "message": "これらにはすべてのサイトへのアクセスが必要です。同じアクセスで、AI ボタンの非表示や他のサイトのリンクからのトラッキング除去もできます。ブラウザが一度だけ確認します。Quell は閲覧したページを記録せず、使わなくなったらアクセスを返します。"
+  },
+  "welcome_note": {
+    "message": "どちらのボタンでも上の選択を保存します。"
+  },
+  "welcome_note_upgrade": {
+    "message": "保存すると上の選択が維持されます。ツールバーのアイコンからいつでも変更できます。"
+  },
+  "welcome_saved": {
+    "message": "保存しました。ツールバーのアイコンからいつでも変更できます。"
+  },
+  "welcome_pin_h": {
+    "message": "Quell をツールバーに固定"
+  },
+  "welcome_pin_p": {
+    "message": "パズルのピースのメニューを開き、三日月を固定してください。すべてのスイッチはすぐに使えます。サイトの表示がおかしいときは、同じ場所からそのサイトだけ Quell を一時停止できます。"
+  },
+  "welcome_never": {
+    "message": "Quell が絶対にしないこと"
+  },
+  "welcome_never_1": {
+    "message": "本物の検索結果を隠すこと。すべてのリリースでこれをテストしています。"
+  },
+  "welcome_never_2": {
+    "message": "閲覧したページを記録すること。Quell はあなたの端末上で動作します。匿名の利用回数は許可した場合のみ送信され、ページ、検索、履歴は含まれません。"
+  },
+  "welcome_never_3": {
+    "message": "データを販売・共有すること、Quell の修正と改善以外に使うこと。"
+  },
+  "welcome_never_4": {
+    "message": "使っていないアクセスを持ち続けること。すべてのサイトへのアクセスがどのスイッチにも不要になると（Cookie バナー、ポップアップ、リンクのクリーンアップ、ウェブサイトの AI ボタン、DuckDuckGo・Brave・Yahoo）、Quell はそれを返します。"
+  },
+  "welcome_sync": {
+    "message": "設定は、ブックマークと同じようにお使いのブラウザのアカウントで同期されます。"
+  },
+  "welcome_sync_opera": {
+    "message": "設定はこのブラウザに保存されます。"
+  },
+  "welcome_never_fine": {
+    "message": "許可した利用回数を除き、Quell が送るのは、あなたが送信を選んだ「このサイトの表示がおかしい」という報告だけです。内容はサイトのドメインと Quell のバージョンのみで、送信前に表示されます。"
+  },
+  "welcome_privacy": {
+    "message": "プライバシーポリシー"
+  },
+  "welcome_sponsor": {
+    "message": "GitHub で支援"
+  },
+  "welcome_donate": {
+    "message": "カードで寄付"
+  },
+  "welcome_free": {
+    "message": "無料・オープンソース · Purple Directive"
+  },
+  "lbl_ai_feature": {
+    "message": "AI 機能"
+  },
+  "lbl_copilot": {
+    "message": "Copilot"
+  },
+  "lbl_cookie_banner": {
+    "message": "Cookie バナー"
+  },
+  "lbl_chat_widget": {
+    "message": "チャットウィジェット"
+  },
+  "lbl_pop_up": {
+    "message": "ポップアップ"
+  },
+  "lbl_sign_up_prompt": {
+    "message": "登録の案内"
+  },
+  "lbl_ai_answer": {
+    "message": "AI の回答"
+  },
+  "lbl_search_bar_sparkle": {
+    "message": "検索バーのきらめき"
+  },
+  "lbl_ai_chip": {
+    "message": "AI チップ"
+  },
+  "lbl_ask_tab": {
+    "message": "質問タブ"
+  },
+  "lbl_ai_overview": {
+    "message": "AI による概要"
+  },
+  "lbl_ai_mode": {
+    "message": "AI モード"
+  },
+  "lbl_ai_mode_tab": {
+    "message": "AI モードのタブ"
+  },
+  "lbl_ai_mode_follow_up_box": {
+    "message": "AI モードの追加質問欄"
+  },
+  "lbl_people_also_ask_answer": {
+    "message": "「他の人はこちらも質問」の回答"
+  },
+  "lbl_gemini_promo": {
+    "message": "Gemini の宣伝"
+  },
+  "lbl_ai_assist_menu_item": {
+    "message": "メニューの AI アシスト"
+  },
+  "lbl_ai_assistant_link": {
+    "message": "AI アシスタントへのリンク"
+  },
+  "lbl_ai_ask_bar": {
+    "message": "AI 質問バー"
+  },
+  "lbl_ai_assistant_chat": {
+    "message": "AI アシスタントのチャット"
+  },
+  "lbl_ai_chat_bar": {
+    "message": "AI チャットバー"
+  },
+  "lbl_ai_chatbot_box": {
+    "message": "AI チャットボット欄"
+  },
+  "lbl_ai_gift_assistant": {
+    "message": "AI ギフトアシスタント"
+  },
+  "lbl_ai_price_history": {
+    "message": "AI 価格履歴"
+  },
+  "lbl_ai_question_box": {
+    "message": "AI 質問欄"
+  },
+  "lbl_ai_question_pills": {
+    "message": "AI の質問候補"
+  },
+  "lbl_ai_search_bar": {
+    "message": "AI 検索バー"
+  },
+  "lbl_ai_summary_button": {
+    "message": "AI 要約ボタン"
+  },
+  "lbl_ai_video_summary": {
+    "message": "AI 動画要約"
+  },
+  "lbl_agentforce_ai_chat": {
+    "message": "Agentforce の AI チャット"
+  },
+  "lbl_ask_ai_button": {
+    "message": "「Ask AI」ボタン"
+  },
+  "lbl_ask_ai_buttons": {
+    "message": "「Ask AI」ボタン（複数）"
+  },
+  "lbl_ask_alexa_questions": {
+    "message": "Alexa への質問"
+  },
+  "lbl_ask_gordon_button": {
+    "message": "「Ask Gordon」ボタン"
+  },
+  "lbl_ask_learn_button": {
+    "message": "「Ask Learn」ボタン"
+  },
+  "lbl_ask_mongodb_ai_button": {
+    "message": "「Ask MongoDB AI」ボタン"
+  },
+  "lbl_ask_youtube_button": {
+    "message": "「Ask YouTube」ボタン"
+  },
+  "lbl_ask_youtube_filter": {
+    "message": "「Ask YouTube」フィルタ"
+  },
+  "lbl_ask_assistant_button": {
+    "message": "アシスタントボタン"
+  },
+  "lbl_ask_button": {
+    "message": "「Ask」ボタン"
+  },
+  "lbl_ask_button_on_the_player": {
+    "message": "プレーヤーの「Ask」ボタン"
+  },
+  "lbl_ask_questions_section": {
+    "message": "質問セクション"
+  },
+  "lbl_chatbase_ai_chat": {
+    "message": "Chatbase の AI チャット"
+  },
+  "lbl_customers_say_ai": {
+    "message": "お客様の声（AI）"
+  },
+  "lbl_forethought_ai_chat": {
+    "message": "Forethought の AI チャット"
+  },
+  "lbl_gorgias_chat": {
+    "message": "Gorgias チャット"
+  },
+  "lbl_grok_button": {
+    "message": "Grok ボタン"
+  },
+  "lbl_grok_drawer": {
+    "message": "Grok パネル"
+  },
+  "lbl_grok_image_button": {
+    "message": "Grok 画像ボタン"
+  },
+  "lbl_grok_link": {
+    "message": "Grok リンク"
+  },
+  "lbl_grok_menu_item": {
+    "message": "メニューの Grok"
+  },
+  "lbl_grok_promotion": {
+    "message": "Grok の宣伝"
+  },
+  "lbl_hubspot_chatbot": {
+    "message": "HubSpot チャットボット"
+  },
+  "lbl_intercom_ai_chat": {
+    "message": "Intercom の AI チャット"
+  },
+  "lbl_landbot_ai_chat": {
+    "message": "Landbot の AI チャット"
+  },
+  "lbl_livechat_ai_chat": {
+    "message": "LiveChat の AI チャット"
+  },
+  "lbl_meta_ai_link": {
+    "message": "Meta AI リンク"
+  },
+  "lbl_qualified_ai_chat": {
+    "message": "Qualified の AI チャット"
+  },
+  "lbl_rufus_button": {
+    "message": "Rufus ボタン"
+  },
+  "lbl_rufus_panel": {
+    "message": "Rufus パネル"
+  },
+  "lbl_search_this_page_link": {
+    "message": "「このページを検索」リンク"
+  },
+  "lbl_sparky_ai_button": {
+    "message": "Sparky AI ボタン"
+  },
+  "lbl_today_s_news_ai": {
+    "message": "今日のニュース（AI）"
+  },
+  "lbl_today_s_news_heading": {
+    "message": "「今日のニュース」見出し"
+  },
+  "lbl_top_highlights_ai": {
+    "message": "注目ポイント（AI）"
+  },
+  "lbl_yellow_ai_chat": {
+    "message": "Yellow.ai チャット"
+  },
+  "lbl_zendesk_ai_chat": {
+    "message": "Zendesk の AI チャット"
+  }
+}

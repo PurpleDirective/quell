@@ -23,6 +23,7 @@
   const SC = {
     normal: ['https://www.youtube.com/watch?v=x', {}, ITEMS.youtube, 0],
     many: ['https://www.google.com/search?q=egg', {}, ITEMS.many, 2],
+    one: ['https://example.com/', {}, [{ id: 'o1', kind: 'search', label: 'AI Overview', detail: 'Google · hidden' }], 0],
     nothing: ['https://example.com/', {}, [], 0],
     off: ['https://www.youtube.com/', { enabled: false }, ITEMS.youtube, 0],
     paused: ['https://www.youtube.com/', { sitePauses: { 'www.youtube.com': { until: Date.now() + 3600e3 } }, aiAllowlist: ['www.youtube.com'], cookieAllowlist: ['www.youtube.com'], popupAllowlist: ['www.youtube.com'], aiWebAllowlist: ['www.youtube.com'] }, [], 0],
@@ -60,7 +61,13 @@
   const ev = () => ({ addListener() {}, removeListener() {}, hasListener() { return false; } });
 
   const host = /^https?:/.test(url) ? new URL(url).hostname : null;
+  // ?lang=de shows the popup in German (any folder under extension/_locales).
+  const lang = q.get('lang') || 'en';
+  const loadLocale = (l) => {
+    try { const x = new XMLHttpRequest(); x.open('GET', '/_locales/' + l + '/messages.json', false); x.send(); return x.status === 200 ? JSON.parse(x.responseText) : {}; } catch (_) { return {}; }
+  };
   window.chrome = {
+    i18n: window.__makeFakeI18n(lang, loadLocale),
     storage: { local: area('local'), sync: area('sync'), session: area('session'), onChanged: { addListener: (f) => listeners.push(f), removeListener() {} } },
     runtime: {
       id: 'quellpreview', getManifest: () => window.__MANIFEST, getURL: (p) => location.origin + '/' + String(p).replace(/^\//, ''),

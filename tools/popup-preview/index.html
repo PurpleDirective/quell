@@ -24,7 +24,7 @@
     for (const [k, label] of SC) {
       if (only && only !== k) continue;
       const f = document.createElement('figure');
-      f.innerHTML = `<figcaption>${label}</figcaption><iframe src="/src/popup/popup.html?sc=${k}" title="${label}"></iframe>`;
+      f.innerHTML = `<figcaption>${label}</figcaption><iframe src="/src/popup/popup.html?sc=${k}&lang=${new URLSearchParams(location.search).get('lang') || 'en'}" title="${label}"></iframe>`;
       grid.append(f);
     }
     for (const b of bar.children) b.classList.toggle('on', b.dataset.k === (only || 'all'));

@@ -1,0 +1,1061 @@
+{
+  "extName": {
+    "message": "AI-overzichten & cookiepop-ups weg — Quell"
+  },
+  "extDescription": {
+    "message": "Verbergt Google AI-overzichten, AI-modus en Bing Copilot, laat echte resultaten staan. Blokkeert cookiemeldingen en pop-ups. Gratis."
+  },
+  "actionTitle": {
+    "message": "Quell"
+  },
+  "on": {
+    "message": "Aan"
+  },
+  "off": {
+    "message": "Uit"
+  },
+  "close": {
+    "message": "Sluiten"
+  },
+  "cancel": {
+    "message": "Annuleren"
+  },
+  "save": {
+    "message": "Opslaan"
+  },
+  "allow": {
+    "message": "Toestaan"
+  },
+  "turn_on": {
+    "message": "Inschakelen"
+  },
+  "not_now": {
+    "message": "Niet nu"
+  },
+  "show_it": {
+    "message": "Tonen"
+  },
+  "keep_hidden": {
+    "message": "Verborgen houden"
+  },
+  "list_sep": {
+    "message": ", "
+  },
+  "master_switch": {
+    "message": "Quell aan of uit"
+  },
+  "since": {
+    "message": "$P1$ verborgen sinds de installatie",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "fr_head_both": {
+    "message": "Nog één ding."
+  },
+  "fr_head_ready": {
+    "message": "Quell is klaar."
+  },
+  "fr_copy_both": {
+    "message": "Quell maakt zoeken, cookiemeldingen en pop-ups al rustiger. Help het verbeteren met anonieme tellingen, of laat dat uit."
+  },
+  "fr_copy_ready": {
+    "message": "Het verbergt AI-antwoorden in zoekresultaten. Wil je dat het ook cookiemeldingen en pop-ups tot rust brengt?"
+  },
+  "paused_here": {
+    "message": "Hier gepauzeerd"
+  },
+  "until_time": {
+    "message": "tot $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "until_resume": {
+    "message": "tot je hervat"
+  },
+  "off_head": {
+    "message": "Quell staat uit."
+  },
+  "off_sub": {
+    "message": "Nergens wordt iets verborgen. Klik op de maan om het in te schakelen."
+  },
+  "on_head": {
+    "message": "Quell staat aan."
+  },
+  "on_sub": {
+    "message": "Quell staat aan · $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "norun_head": {
+    "message": "Quell werkt niet op deze pagina."
+  },
+  "norun_sub": {
+    "message": "Hier valt niets te verbergen. $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "hid_things_one": {
+    "message": "$P1$ ding verborgen op deze pagina.",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "hid_things_other": {
+    "message": "$P1$ dingen verborgen op deze pagina.",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "nothing_head": {
+    "message": "Niets te verbergen op deze pagina."
+  },
+  "access_notice": {
+    "message": "Quell heeft je toestemming nodig om op Google en Bing te werken."
+  },
+  "fr_intro": {
+    "message": "**Cookiemeldingen** verbergt “we gebruiken cookies”-meldingen en kan voor jou “alles weigeren” kiezen. **Pop-ups** verbergt nieuwsbriefvensters, chatbellen en “open in app”-banners. Met dezelfde toegang kan Quell ook AI-knoppen verbergen en tracking uit links op andere sites halen."
+  },
+  "share_counts": {
+    "message": "Deel anonieme gebruikstellingen om Quell te helpen verbeteren"
+  },
+  "whats_sent": {
+    "message": "Wat wordt verzonden"
+  },
+  "sent_body": {
+    "message": "Een willekeurige installatie-ID, Quell-versie en browser, welke schakelaars aan staan, hoeveel items elke functie verborg, hoe vaak het popupvenster is geopend en welke knoppen zijn gebruikt, en foutmeldingen. Nooit de pagina’s die je bezoekt, je zoekopdrachten of je browsegeschiedenis."
+  },
+  "fr_note": {
+    "message": "Beide knoppen slaan je keuze hierboven op. Bij het inschakelen vraagt je browser één keer om toegang tot alle sites; Quell legt nooit vast welke pagina’s je bezoekt."
+  },
+  "fr_note_upgrade": {
+    "message": "Opslaan bewaart je keuze hierboven. Je kunt die altijd wijzigen in de instellingen van Quell."
+  },
+  "fr_not_allowed": {
+    "message": "Niet ingeschakeld: je browser stond het niet toe. Je kunt het opnieuw proberen of overslaan."
+  },
+  "usage_counts_short": {
+    "message": "Gebruikstellingen"
+  },
+  "whats_new": {
+    "message": "Nieuw"
+  },
+  "wn_note": {
+    "message": "Wat hier staat, blijft uit tot je het inschakelt. Je browser vraagt daarvoor één keer om toegang tot alle sites."
+  },
+  "wn_look": {
+    "message": "Een nieuwe look."
+  },
+  "wn_cp": {
+    "message": "Cookiemeldingen en pop-ups, inclusief verzoeken om je aan te melden of in te loggen."
+  },
+  "wn_signup": {
+    "message": "Verzoeken om je aan te melden of in te loggen kunnen worden verborgen."
+  },
+  "wn_aiweb": {
+    "message": "AI-knoppen en chatassistenten op andere websites."
+  },
+  "wn_links": {
+    "message": "Tracking uit links verwijderd."
+  },
+  "wn_name_cookies": {
+    "message": "cookiemeldingen"
+  },
+  "wn_name_popups": {
+    "message": "pop-ups"
+  },
+  "wn_name_aiweb": {
+    "message": "AI op websites"
+  },
+  "wn_name_links": {
+    "message": "linkopschoning"
+  },
+  "wn_sum": {
+    "message": "Schakelt in: $P1$.",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "nr_title": {
+    "message": "Nieuw in $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "nr_fine": {
+    "message": "Je instellingen gelden op elke website."
+  },
+  "rn_1": {
+    "message": "Zoeken: verbergt het tabblad AI-modus in Bing Nieuws."
+  },
+  "rn_2": {
+    "message": "Pop-ups: verbergt het inlogverzoek van IMDb en de taalpop-ups van Walmart."
+  },
+  "rn_3": {
+    "message": "AI op websites: verbergt de Sparky AI-knop van Walmart."
+  },
+  "rn_4": {
+    "message": "Een nettere popup: één regel per item, op maat."
+  },
+  "hidden_here_aria": {
+    "message": "Verborgen op deze pagina"
+  },
+  "peek": {
+    "message": "Kijken"
+  },
+  "undo": {
+    "message": "Ongedaan"
+  },
+  "hide_again": {
+    "message": "Weer verbergen"
+  },
+  "peek_aria": {
+    "message": "Kijk naar $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "undo_aria": {
+    "message": "Verbergen ongedaan maken: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "hide_again_aria": {
+    "message": "Weer verbergen: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "restored_here": {
+    "message": "Hersteld op deze pagina"
+  },
+  "show_fewer": {
+    "message": "Minder tonen"
+  },
+  "show_more": {
+    "message": "$P1$ meer tonen",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "peek_default": {
+    "message": "Een paar seconden zichtbaar op de pagina."
+  },
+  "det_hidden_page": {
+    "message": "Verborgen op deze pagina"
+  },
+  "det_hidden": {
+    "message": "Verborgen"
+  },
+  "det_rejected": {
+    "message": "Voor jou geweigerd"
+  },
+  "det_engine_hidden": {
+    "message": "$P1$ · verborgen",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "site_more": {
+    "message": "Meer voor deze site"
+  },
+  "site_choose": {
+    "message": "Per functie kiezen"
+  },
+  "site_broken": {
+    "message": "Deze site lijkt kapot"
+  },
+  "pause_here": {
+    "message": "Hier pauzeren"
+  },
+  "pause_for": {
+    "message": "voor"
+  },
+  "pause_hour": {
+    "message": "1 uur"
+  },
+  "pause_today": {
+    "message": "Vandaag"
+  },
+  "pause_always": {
+    "message": "Altijd"
+  },
+  "resume_site": {
+    "message": "Hervatten op deze site"
+  },
+  "keep_ai_site": {
+    "message": "AI op deze site laten staan"
+  },
+  "allow_cookies_here": {
+    "message": "Cookiemeldingen hier toestaan"
+  },
+  "allow_popups_here": {
+    "message": "Pop-ups hier toestaan"
+  },
+  "feat_aria": {
+    "message": "Wat Quell doet"
+  },
+  "row_search": {
+    "message": "Zoeken"
+  },
+  "row_cookies": {
+    "message": "Cookiemeldingen"
+  },
+  "row_popups": {
+    "message": "Pop-ups"
+  },
+  "row_links": {
+    "message": "Tracking uit links halen"
+  },
+  "row_aiweb": {
+    "message": "AI op websites"
+  },
+  "status_off": {
+    "message": "Quell staat uit"
+  },
+  "row_off_search": {
+    "message": "Verbergt AI-antwoorden bij het zoeken"
+  },
+  "row_off_cookie": {
+    "message": "Verbergt cookiemeldingen"
+  },
+  "row_off_popup": {
+    "message": "Verbergt aanmeld- en chatpop-ups"
+  },
+  "on_search_pages": {
+    "message": "Actief op zoekpagina’s"
+  },
+  "on_other_pages": {
+    "message": "Actief op andere pagina’s"
+  },
+  "watching": {
+    "message": "Let op. Hier niets te verbergen"
+  },
+  "banners_hid_one": {
+    "message": "$P1$ melding verborgen",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "banners_hid_other": {
+    "message": "$P1$ meldingen verborgen",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "banners_rejected_one": {
+    "message": "$P1$ melding geweigerd",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "banners_rejected_other": {
+    "message": "$P1$ meldingen geweigerd",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "hid_here": {
+    "message": "$P1$ hier verborgen",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "aiweb_off": {
+    "message": "Verbergt AI-knoppen op websites"
+  },
+  "scripts_blocked_one": {
+    "message": "$P1$ AI-script geblokkeerd",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "scripts_blocked_other": {
+    "message": "$P1$ AI-scripts geblokkeerd",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "aiweb_need_access": {
+    "message": "Knoppen hebben toegang tot alle sites nodig"
+  },
+  "links_off": {
+    "message": "Haalt trackers uit links"
+  },
+  "links_cleaned_one": {
+    "message": "$P1$ link hier opgeschoond",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "links_cleaned_other": {
+    "message": "$P1$ links hier opgeschoond",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "links_watching": {
+    "message": "Let op. Hier niets op te schonen"
+  },
+  "prompts_closed_one": {
+    "message": "$P1$ aanmeldverzoek gesloten",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "prompts_closed_other": {
+    "message": "$P1$ aanmeldverzoeken gesloten",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "search_options": {
+    "message": "Zoekopties"
+  },
+  "cookie_options": {
+    "message": "Opties voor cookiemeldingen"
+  },
+  "popup_options": {
+    "message": "Pop-upopties"
+  },
+  "link_options": {
+    "message": "Linkopties"
+  },
+  "aiweb_options": {
+    "message": "Opties voor AI op websites"
+  },
+  "google_handling": {
+    "message": "Hoe Quell met Google omgaat"
+  },
+  "mode_hide": {
+    "message": "AI verbergen"
+  },
+  "mode_classic": {
+    "message": "Klassieke resultaten"
+  },
+  "mode_leave": {
+    "message": "Laten staan"
+  },
+  "hint_cleanweb": {
+    "message": "Googles gewone lijst met links, helemaal zonder AI. De betrouwbaarste optie."
+  },
+  "hint_leave": {
+    "message": "Quell laat Google zoals Google het aanbiedt."
+  },
+  "s_overview": {
+    "message": "AI-overzicht boven de resultaten"
+  },
+  "s_aimode": {
+    "message": "AI-modus"
+  },
+  "s_paa": {
+    "message": "Antwoorden die je opent bij “Anderen vroegen ook”"
+  },
+  "paa_kept": {
+    "message": "Blijven staan. Je vroeg erom"
+  },
+  "paa_hidden": {
+    "message": "Ook verborgen"
+  },
+  "s_gemini": {
+    "message": "Gemini-knoppen & promo’s"
+  },
+  "bing_copilot": {
+    "message": "Bing Copilot"
+  },
+  "bing_copilot_d": {
+    "message": "Paneel, knoppen & suggesties"
+  },
+  "other_engines": {
+    "message": "DuckDuckGo, Brave & Yahoo"
+  },
+  "other_engines_d": {
+    "message": "Vraagt je browser om toegang tot deze drie sites"
+  },
+  "mode_source": {
+    "message": "Uit bij de bron"
+  },
+  "mode_hide_it": {
+    "message": "Verbergen"
+  },
+  "reject_label": {
+    "message": "“Alles weigeren” voor mij kiezen"
+  },
+  "reject_d": {
+    "message": "In plaats van de melding alleen te verbergen. Laat de toestemmingstool van de site laden zodat die kan antwoorden."
+  },
+  "p_news": {
+    "message": "Aanmeldingen voor nieuwsbrieven"
+  },
+  "p_chat": {
+    "message": "Chatwidgets"
+  },
+  "p_app": {
+    "message": "“Open in app”-banners"
+  },
+  "p_signup": {
+    "message": "Verzoeken om je aan te melden of in te loggen"
+  },
+  "link_warn": {
+    "message": "Waarschuw me als een site een affiliatecode vervangt"
+  },
+  "link_warn_d": {
+    "message": "Waarschuwt alleen. Quell wijzigt nooit een affiliatecode"
+  },
+  "aiweb_access": {
+    "message": "Om knoppen en panelen te verbergen is toegang tot alle sites nodig"
+  },
+  "aiweb_access_d": {
+    "message": "Je browser vraagt het één keer. Quell geeft het terug als niets het gebruikt."
+  },
+  "aiweb_buttons": {
+    "message": "AI-knoppen en -panelen"
+  },
+  "aiweb_buttons_d": {
+    "message": "“Ask AI”-knoppen op sites zoals documentatie en webwinkels"
+  },
+  "aiweb_chat": {
+    "message": "AI-chatassistenten"
+  },
+  "aiweb_chat_d": {
+    "message": "Chatwidgets waarvan de AI-agent het product is"
+  },
+  "aiweb_support": {
+    "message": "Supportchats met AI"
+  },
+  "aiweb_support_d": {
+    "message": "Kan de supportchat van een site verwijderen"
+  },
+  "aiweb_replay": {
+    "message": "AI-sessieopname"
+  },
+  "aiweb_replay_d": {
+    "message": "Stopt tools die je bezoek terugspelen"
+  },
+  "settings_aria": {
+    "message": "Instellingen"
+  },
+  "more_aria": {
+    "message": "Meer"
+  },
+  "quell_links_aria": {
+    "message": "Quell-links"
+  },
+  "usage_counts": {
+    "message": "Anonieme gebruikstellingen"
+  },
+  "usage_counts_d": {
+    "message": "Alleen tellingen, om Quell te helpen verbeteren. Nooit de pagina’s die je bezoekt."
+  },
+  "feedback": {
+    "message": "Feedback"
+  },
+  "privacy": {
+    "message": "Privacy"
+  },
+  "by_pd": {
+    "message": "door Purple Directive"
+  },
+  "rate": {
+    "message": "Beoordelen"
+  },
+  "sponsor": {
+    "message": "Sponsoren"
+  },
+  "donate": {
+    "message": "Doneren"
+  },
+  "err_list_full": {
+    "message": "Die lijst met sites is vol. Verwijder eerst een site die je niet meer nodig hebt."
+  },
+  "err_save": {
+    "message": "Die wijziging kon niet worden opgeslagen. Probeer het over een minuut opnieuw."
+  },
+  "info_gave_back_search": {
+    "message": "Quell heeft de toegang tot alle sites teruggegeven. Het werkt nu alleen nog op zoekpagina’s."
+  },
+  "info_gave_back_engines": {
+    "message": "Quell heeft de toegang tot alle sites teruggegeven. Het houdt toegang tot Google, Bing, DuckDuckGo, Brave en Yahoo."
+  },
+  "info_gave_back_engines_off": {
+    "message": "Quell heeft de toegang tot alle sites teruggegeven. DuckDuckGo, Brave en Yahoo gebruikten die — schakel ze opnieuw in om alleen die drie toe te staan."
+  },
+  "cf_off_t": {
+    "message": "Quell uitschakelen?"
+  },
+  "cf_off_b": {
+    "message": "AI-antwoorden, cookiemeldingen en pop-ups verschijnen weer, op elke site, tot je Quell weer inschakelt."
+  },
+  "cf_off_yes": {
+    "message": "Uitschakelen"
+  },
+  "cf_off_no": {
+    "message": "Quell aan laten"
+  },
+  "cf_ai_t": {
+    "message": "AI bij het zoeken weer tonen?"
+  },
+  "cf_ai_b": {
+    "message": "Google, Bing en elke andere zoekmachine die je hebt ingeschakeld tonen hun AI-antwoorden weer zoals gewoonlijk."
+  },
+  "cf_google_t": {
+    "message": "De AI van Google met rust laten?"
+  },
+  "cf_google_b": {
+    "message": "AI-overzichten en de AI-modus verschijnen weer op Google."
+  },
+  "cf_overview_t": {
+    "message": "Het AI-overzicht weer tonen?"
+  },
+  "cf_aimode_t": {
+    "message": "De AI-modus weer tonen?"
+  },
+  "cf_paa_t": {
+    "message": "Antwoorden bij “Anderen vroegen ook” weer tonen?"
+  },
+  "cf_gemini_t": {
+    "message": "Gemini-knoppen en promo’s weer tonen?"
+  },
+  "cf_surface_one_b": {
+    "message": "Google toont het weer zoals gewoonlijk. Je kunt het op elk moment opnieuw verbergen."
+  },
+  "cf_surface_many_b": {
+    "message": "Google toont ze weer zoals gewoonlijk. Je kunt ze op elk moment opnieuw verbergen."
+  },
+  "cf_bing_t": {
+    "message": "Bing Copilot weer tonen?"
+  },
+  "cf_bing_b": {
+    "message": "Het Copilot-paneel van Bing, de knoppen en suggesties komen terug."
+  },
+  "cf_engine_t": {
+    "message": "De AI van deze zoekmachine met rust laten?"
+  },
+  "cf_engine_b": {
+    "message": "De AI-antwoorden verschijnen weer."
+  },
+  "cf_siteai_t": {
+    "message": "AI op $P1$ laten staan?",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "cf_siteai_b": {
+    "message": "Quell laat de AI-antwoorden van deze site met rust. Al het andere dat Quell doet, blijft werken."
+  },
+  "cf_siteai_yes": {
+    "message": "AI hier laten staan"
+  },
+  "report_title": {
+    "message": "Melden dat deze site kapot lijkt?"
+  },
+  "report_intro": {
+    "message": "Quell stuurt precies dit naar Purple Directive, en niets anders:"
+  },
+  "report_fine1": {
+    "message": "Geen paginaadres, geen pagina-inhoud, geen identificatiegegevens. Zoals elk webverzoek bereikt het onze server vanaf je IP-adres; de server legt het niet vast en bewaart het niet."
+  },
+  "report_fine2": {
+    "message": "Moet het nu worden opgelost? Gebruik Hier pauzeren, of de schakelaars onder ~~Per functie kiezen~~."
+  },
+  "report_send": {
+    "message": "Melding verzenden"
+  },
+  "rep_err_400": {
+    "message": "Quell kan dit adres niet melden — het lijkt geen openbare website."
+  },
+  "rep_err_429": {
+    "message": "Er zijn zojuist te veel meldingen van hier gekomen. Probeer het over een minuut opnieuw."
+  },
+  "rep_err_403": {
+    "message": "Deze kopie van Quell kan geen meldingen verzenden (alleen storeversies kunnen dat)."
+  },
+  "rep_err_unknown": {
+    "message": "Verzenden lukt nu niet. Probeer het later opnieuw."
+  },
+  "rep_declined": {
+    "message": "Niet verzonden — de Firefox-toestemming is geweigerd."
+  },
+  "rep_sending": {
+    "message": "Verzenden…"
+  },
+  "rep_sent": {
+    "message": "Verzonden. Bedankt — meldingen gaan mee in de wekelijkse regelupdate."
+  },
+  "aff_notice": {
+    "message": "Deze pagina heeft zojuist zijn affiliatecode gewijzigd. Quell heeft niets aangepast."
+  },
+  "aff_learn_more": {
+    "message": "Meer informatie"
+  },
+  "aff_dismiss": {
+    "message": "Sluiten"
+  },
+  "welcome_title": {
+    "message": "Welkom bij Quell"
+  },
+  "welcome_lead": {
+    "message": "Het verbergt de AI-antwoorden waar je niet om vroeg en laat al het andere met rust."
+  },
+  "welcome_access": {
+    "message": "Je browser heeft Quell nog niet toegestaan om op Google en Bing te werken."
+  },
+  "welcome_allow": {
+    "message": "Toestaan op Google en Bing"
+  },
+  "welcome_links_h": {
+    "message": "Links"
+  },
+  "welcome_search_p": {
+    "message": "Verbergt het AI-overzicht boven Google-resultaten, de AI-modus, Gemini en Bing Copilot. Antwoorden die je zelf opent bij “Anderen vroegen ook” blijven staan. DuckDuckGo, Brave en Yahoo staan een schakelaar verderop."
+  },
+  "welcome_cookies_p": {
+    "message": "Verbergt “we gebruiken cookies”-meldingen en kiest voor jou “alles weigeren” als de site een toestemmingstool gebruikt die Quell kent."
+  },
+  "welcome_popups_p": {
+    "message": "Vensters voor nieuwsbriefaanmeldingen, chatbellen en “open in app”-banners, en de “meld je aan of log in om verder te lezen”-vensters die een pagina bedekken waarvan de tekst er al staat."
+  },
+  "welcome_links_p": {
+    "message": "Haalt trackingcodes (utm_, fbclid, gclid en dergelijke) uit links en stuurt een Google- of Bing-resultaat rechtstreeks naar zijn site. Affiliatecodes blijven altijd onaangeroerd. Een optionele waarschuwing laat weten als een winkelpagina zijn affiliatecode vervangt."
+  },
+  "welcome_fr_h": {
+    "message": "Cookiemeldingen, pop-ups en linkopschoning inschakelen?"
+  },
+  "welcome_fr_h_upgrade": {
+    "message": "Nog één ding"
+  },
+  "welcome_fr_p": {
+    "message": "Daarvoor is toegang tot alle sites nodig. Met dezelfde toegang kan Quell AI-knoppen verbergen en tracking uit links op andere sites halen. Je browser vraagt het één keer. Quell legt nooit vast welke pagina’s je bezoekt en geeft de toegang terug als niets hem gebruikt."
+  },
+  "welcome_note": {
+    "message": "Beide knoppen slaan je keuze hierboven op."
+  },
+  "welcome_note_upgrade": {
+    "message": "Opslaan bewaart je keuze hierboven. Je kunt die altijd wijzigen via het werkbalkpictogram."
+  },
+  "welcome_saved": {
+    "message": "Opgeslagen. Je kunt dit allemaal wijzigen via het werkbalkpictogram."
+  },
+  "welcome_pin_h": {
+    "message": "Zet Quell vast op je werkbalk"
+  },
+  "welcome_pin_p": {
+    "message": "Open het puzzelstukmenu en zet dan de maansikkel vast. Elke schakelaar werkt meteen. Ziet een site er raar uit, pauzeer Quell dan voor die site op dezelfde plek."
+  },
+  "welcome_never": {
+    "message": "Wat Quell nooit doet"
+  },
+  "welcome_never_1": {
+    "message": "Een echt zoekresultaat verbergen. Elke versie wordt daarop getest."
+  },
+  "welcome_never_2": {
+    "message": "Vastleggen welke pagina’s je bezoekt. Quell werkt op je apparaat. Anonieme gebruikstellingen worden alleen verzonden als je dat toestaat en bevatten nooit pagina’s, zoekopdrachten of geschiedenis."
+  },
+  "welcome_never_3": {
+    "message": "Gegevens verkopen of delen, of ze voor iets anders gebruiken dan Quell repareren en verbeteren."
+  },
+  "welcome_never_4": {
+    "message": "Toegang vasthouden die het niet gebruikt. Als geen enkele schakelaar nog toegang tot alle sites nodig heeft (cookiemeldingen, pop-ups, linkopschoning, AI-knoppen op websites en de zoekmachines DuckDuckGo, Brave en Yahoo), geeft Quell die terug."
+  },
+  "welcome_sync": {
+    "message": "Je instellingen synchroniseren via je eigen browseraccount, net als bladwijzers."
+  },
+  "welcome_sync_opera": {
+    "message": "Je instellingen worden in deze browser opgeslagen."
+  },
+  "welcome_never_fine": {
+    "message": "Afgezien van gebruikstellingen die je toestaat, verzendt Quell alleen een “deze site lijkt kapot”-melding die je zelf verstuurt: alleen het domein van de site en de versie van Quell, getoond voordat het wordt verzonden."
+  },
+  "welcome_privacy": {
+    "message": "Privacybeleid"
+  },
+  "welcome_sponsor": {
+    "message": "Sponsor op GitHub"
+  },
+  "welcome_donate": {
+    "message": "Doneer met kaart"
+  },
+  "welcome_free": {
+    "message": "Gratis en open source · Purple Directive"
+  },
+  "lbl_ai_feature": {
+    "message": "AI-functie"
+  },
+  "lbl_copilot": {
+    "message": "Copilot"
+  },
+  "lbl_cookie_banner": {
+    "message": "Cookiemelding"
+  },
+  "lbl_chat_widget": {
+    "message": "Chatwidget"
+  },
+  "lbl_pop_up": {
+    "message": "Pop-up"
+  },
+  "lbl_sign_up_prompt": {
+    "message": "Aanmeldverzoek"
+  },
+  "lbl_ai_answer": {
+    "message": "AI-antwoord"
+  },
+  "lbl_search_bar_sparkle": {
+    "message": "Vonkje in de zoekbalk"
+  },
+  "lbl_ai_chip": {
+    "message": "AI-chip"
+  },
+  "lbl_ask_tab": {
+    "message": "Tabblad Vragen"
+  },
+  "lbl_ai_overview": {
+    "message": "AI-overzicht"
+  },
+  "lbl_ai_mode": {
+    "message": "AI-modus"
+  },
+  "lbl_ai_mode_tab": {
+    "message": "Tabblad AI-modus"
+  },
+  "lbl_ai_mode_follow_up_box": {
+    "message": "Vervolgvraagveld van de AI-modus"
+  },
+  "lbl_people_also_ask_answer": {
+    "message": "Antwoord bij “Anderen vroegen ook”"
+  },
+  "lbl_gemini_promo": {
+    "message": "Gemini-promo"
+  },
+  "lbl_ai_assist_menu_item": {
+    "message": "AI-assistent in het menu"
+  },
+  "lbl_ai_assistant_link": {
+    "message": "Link naar de AI-assistent"
+  },
+  "lbl_ai_ask_bar": {
+    "message": "AI-vraagbalk"
+  },
+  "lbl_ai_assistant_chat": {
+    "message": "Chat van de AI-assistent"
+  },
+  "lbl_ai_chat_bar": {
+    "message": "AI-chatbalk"
+  },
+  "lbl_ai_chatbot_box": {
+    "message": "AI-chatbotvenster"
+  },
+  "lbl_ai_gift_assistant": {
+    "message": "AI-cadeauassistent"
+  },
+  "lbl_ai_price_history": {
+    "message": "AI-prijsgeschiedenis"
+  },
+  "lbl_ai_question_box": {
+    "message": "AI-vraagveld"
+  },
+  "lbl_ai_question_pills": {
+    "message": "AI-vraagsuggesties"
+  },
+  "lbl_ai_search_bar": {
+    "message": "AI-zoekbalk"
+  },
+  "lbl_ai_summary_button": {
+    "message": "AI-samenvattingsknop"
+  },
+  "lbl_ai_video_summary": {
+    "message": "AI-videosamenvatting"
+  },
+  "lbl_agentforce_ai_chat": {
+    "message": "Agentforce AI-chat"
+  },
+  "lbl_ask_ai_button": {
+    "message": "“Ask AI”-knop"
+  },
+  "lbl_ask_ai_buttons": {
+    "message": "“Ask AI”-knoppen"
+  },
+  "lbl_ask_alexa_questions": {
+    "message": "Vragen aan Alexa"
+  },
+  "lbl_ask_gordon_button": {
+    "message": "“Ask Gordon”-knop"
+  },
+  "lbl_ask_learn_button": {
+    "message": "“Ask Learn”-knop"
+  },
+  "lbl_ask_mongodb_ai_button": {
+    "message": "“Ask MongoDB AI”-knop"
+  },
+  "lbl_ask_youtube_button": {
+    "message": "“Ask YouTube”-knop"
+  },
+  "lbl_ask_youtube_filter": {
+    "message": "“Ask YouTube”-filter"
+  },
+  "lbl_ask_assistant_button": {
+    "message": "Assistentknop"
+  },
+  "lbl_ask_button": {
+    "message": "“Ask”-knop"
+  },
+  "lbl_ask_button_on_the_player": {
+    "message": "“Ask”-knop op de speler"
+  },
+  "lbl_ask_questions_section": {
+    "message": "Sectie Vragen stellen"
+  },
+  "lbl_chatbase_ai_chat": {
+    "message": "Chatbase AI-chat"
+  },
+  "lbl_customers_say_ai": {
+    "message": "Klanten zeggen (AI)"
+  },
+  "lbl_forethought_ai_chat": {
+    "message": "Forethought AI-chat"
+  },
+  "lbl_gorgias_chat": {
+    "message": "Gorgias-chat"
+  },
+  "lbl_grok_button": {
+    "message": "Grok-knop"
+  },
+  "lbl_grok_drawer": {
+    "message": "Grok-paneel"
+  },
+  "lbl_grok_image_button": {
+    "message": "Grok-afbeeldingsknop"
+  },
+  "lbl_grok_link": {
+    "message": "Grok-link"
+  },
+  "lbl_grok_menu_item": {
+    "message": "Grok in het menu"
+  },
+  "lbl_grok_promotion": {
+    "message": "Grok-promo"
+  },
+  "lbl_hubspot_chatbot": {
+    "message": "HubSpot-chatbot"
+  },
+  "lbl_intercom_ai_chat": {
+    "message": "Intercom AI-chat"
+  },
+  "lbl_landbot_ai_chat": {
+    "message": "Landbot AI-chat"
+  },
+  "lbl_livechat_ai_chat": {
+    "message": "LiveChat AI-chat"
+  },
+  "lbl_meta_ai_link": {
+    "message": "Meta AI-link"
+  },
+  "lbl_qualified_ai_chat": {
+    "message": "Qualified AI-chat"
+  },
+  "lbl_rufus_button": {
+    "message": "Rufus-knop"
+  },
+  "lbl_rufus_panel": {
+    "message": "Rufus-paneel"
+  },
+  "lbl_search_this_page_link": {
+    "message": "Link “Zoeken op deze pagina”"
+  },
+  "lbl_sparky_ai_button": {
+    "message": "Sparky AI-knop"
+  },
+  "lbl_today_s_news_ai": {
+    "message": "Nieuws van vandaag (AI)"
+  },
+  "lbl_today_s_news_heading": {
+    "message": "Kop “Nieuws van vandaag”"
+  },
+  "lbl_top_highlights_ai": {
+    "message": "Topfragmenten (AI)"
+  },
+  "lbl_yellow_ai_chat": {
+    "message": "Yellow.ai-chat"
+  },
+  "lbl_zendesk_ai_chat": {
+    "message": "Zendesk AI-chat"
+  }
+}
