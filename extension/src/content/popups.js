@@ -75,11 +75,18 @@
   // now available!", "Switch countries") are HighlightLayoutManager layers that
   // hold only the text and a "Close <title>" button; the header control they
   // point at (the language button) is their parent's, never a target. A layer
-  // with a link or an input is a real menu or form and stays.
+  // with a link or an input is a real menu or form and stays. The close button is
+  // matched by its icon (i.ld-Close), not its label: the label is in the page's
+  // language ("Cerrar …" on Spanish Walmart, read live 2026-12-15).
   const PROMO_SITE = [
-    { host: /(^|\.)walmart\.com$/, sel: ['div[class*="HighlightLayoutManager_layoutManager"]:has(button[aria-label^="Close " i]):not(:has(a, input, select, textarea))'] },
+    { host: /(^|\.)walmart\.com$/, sel: ['div[class*="HighlightLayoutManager_layoutManager"]:has(button i.ld-Close, button[aria-label^="Close " i], button[aria-label^="Cerrar " i]):not(:has(a, input, select, textarea))'] },
   ];
   const PROMO_SEED = PROMO_SITE.filter((p) => p.host.test(location.hostname)).flatMap((p) => p.sel);
+  // These callouts sit inside the site's header by design, so the in-header
+  // guard (inFlowInNav, for WebMD's Subscribe button) would always keep them;
+  // a named callout skips that one guard. Content, sign-in and cart guards stay.
+  const PROMO_JOIN = PROMO_SEED.join(', ');
+  const isPromo = (el) => !!PROMO_JOIN && el.matches(PROMO_JOIN);
 
   const KEEP = ':not([data-quell-keep])';
   const SITE_MARK = 'data-quell-pop';   // set only on verified site-rule matches
@@ -347,7 +354,7 @@
     // is content or a sign-in / cart surface.
     for (const el of queryAll(selectors)) {
       if (el.hasAttribute('data-quell-keep')) continue;
-      if (isContent(el) || isSensitive(el) || inFlowInNav(el) || (G && G.protects(el))) { el.setAttribute('data-quell-keep', '1'); continue; }
+      if (isContent(el) || isSensitive(el) || (!isPromo(el) && inFlowInNav(el)) || (G && G.protects(el))) { el.setAttribute('data-quell-keep', '1'); continue; }
       n += count(el);
     }
     // Site rules: hide only what is verifiably a nag.

@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- Walmart header callouts, shape read on the live page 2026-12-15 (es-US and
+     en-US). The callout layers hold only text and a close button; its label is
+     in the page's language ("Cerrar …" / "Close …"), its icon is i.ld-Close. -->
+<html lang="es"><head><meta charset="utf-8"><title>Walmart fixture</title>
+<style>
+  body { margin: 0; font: 14px sans-serif; }
+  header { position: relative; height: 84px; background: #0053e2; color: #fff; }
+  .absolute { position: absolute; } .top-0 { top: 0; } .left-0 { left: 0; }
+  .callout { background: #001e60; color: #fff; padding: 8px 11px; white-space: nowrap; }
+  main { height: 1600px; padding: 16px; }
+</style></head>
+<body>
+<header>
+  <button id="lang-btn" type="button" aria-label="Seleccionar idioma">EN</button>
+  <div id="lang-anchor" style="position: relative">
+    <!-- Spanish callout: close button labelled "Cerrar …" -->
+    <div id="callout-es" class="absolute top-0 left-0 HighlightLayoutManager_layoutManager__GDci9">
+      <div class="callout"><span>Inglés / English ¡ya está disponible!</span>
+        <button type="button" aria-label="Cerrar Inglés / English ¡ya está disponible!"><i class="ld ld-Close"></i></button></div>
+    </div>
+    <!-- English callout: close button labelled "Close …" -->
+    <div id="callout-en" class="absolute top-0 left-0 HighlightLayoutManager_layoutManager__GDci9" style="top: 40px">
+      <div class="callout"><span>Spanish / Español now available!</span>
+        <button type="button" aria-label="Close Spanish / Español now available!"><i class="ld ld-Close"></i></button></div>
+    </div>
+    <!-- A real menu in the same kind of layer: it has links, so it stays. -->
+    <div id="menu-layer" class="absolute top-0 left-0 HighlightLayoutManager_layoutManager__GDci9" style="left: 300px">
+      <div class="callout"><a href="/es">Español</a> <a href="/en">English</a>
+        <button type="button" aria-label="Cerrar menú"><i class="ld ld-Close"></i></button></div>
+    </div>
+  </div>
+</header>
+<main id="main">Ofertas de temporada</main>
+</body></html>

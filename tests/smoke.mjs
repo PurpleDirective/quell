@@ -3874,6 +3874,27 @@ console.log('Pop-ups: in-flow header controls are kept (WebMD):');
   await pg.close();
 }
 
+// --- 0.7.6: Walmart header callouts, in Spanish and English ------------------------
+console.log('Pop-ups: Walmart header callouts (any page language):');
+{
+  const FIXD = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures');
+  const popSrc = SETTINGS_SRC + '\n' + readFileSync(path.join(EXT, 'src/content/popups.js'), 'utf8');
+  const stub = `window.__state={popupsEnabled:true};window.__cbs=[];window.__sent=[];
+    window.chrome={storage:{local:{get:async(d)=>({...d,...window.__state})},onChanged:{addListener:(f)=>window.__cbs.push(f)}},
+      runtime:{sendMessage:async(m)=>{ if(m.type==='blocked'){window.__sent.push(m);return;} if(m.type==='popupRules') return {generic:[],site:[]}; }}};`;
+  const pg = await ctx.newPage();
+  await pg.route('http://www.walmart.com/**', (r) => r.fulfill({ contentType: 'text/html', body: readFileSync(path.join(FIXD, 'walmart-header.html'), 'utf8') }));
+  await pg.addInitScript({ content: stub + '\n' + popSrc });
+  await pg.goto('http://www.walmart.com/');
+  await pg.waitForTimeout(1200);
+  const shown = (id) => pg.evaluate((i) => { const e = document.getElementById(i); return !!e && e.getClientRects().length > 0 && getComputedStyle(e).display !== 'none'; }, id);
+  ok(!(await shown('callout-es')), 'Walmart: the Spanish callout ("Cerrar …" close button) is hidden');
+  ok(!(await shown('callout-en')), 'Walmart: the English callout ("Close …" close button) is hidden');
+  ok(await shown('menu-layer'), 'Walmart: a layer with links (a real menu) stays');
+  ok(await shown('lang-btn') && await shown('main'), 'Walmart: the language button and the page stay');
+  await pg.close();
+}
+
 // --- 0.7.4: sign-up and log-in prompts (Pop-ups group) -----------------------------
 // Fixtures in tests/fixtures/ keep the shapes measured on live pages 2026-11-06.
 console.log('Sign-up and log-in prompts:');
