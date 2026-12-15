@@ -219,10 +219,10 @@
     "message": "Pop-ups : masque l’invite de connexion d’IMDb et les pop-ups de langue de Walmart."
   },
   "rn_3": {
-    "message": "IA sur les sites web : masque le bouton IA Sparky de Walmart."
+    "message": "IA sur les sites web : Amazon, Kayak et Airbnb dans tous les pays, plus le bouton Sparky de Walmart."
   },
   "rn_4": {
-    "message": "Une fenêtre plus nette : une ligne par élément, à la bonne taille."
+    "message": "Désormais en 11 langues, repère les réponses IA dans la langue de votre recherche et pèse moins sur les pages chargées."
   },
   "hidden_here_aria": {
     "message": "Masqué sur cette page"

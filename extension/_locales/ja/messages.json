@@ -219,10 +219,10 @@
     "message": "ポップアップ：IMDb のログイン案内と Walmart の言語ポップアップを非表示にします。"
   },
   "rn_3": {
-    "message": "ウェブサイトの AI：Walmart の Sparky AI ボタンを非表示にします。"
+    "message": "ウェブサイトの AI：すべての国の Amazon、Kayak、Airbnb と、Walmart の Sparky ボタンに対応。"
   },
   "rn_4": {
-    "message": "すっきりしたポップアップ：1 項目 1 行で、ちょうどよいサイズ。"
+    "message": "11 言語に対応。検索した言語の AI 回答も見つけ、重いページでも軽く動きます。"
   },
   "hidden_here_aria": {
     "message": "このページで非表示にしたもの"

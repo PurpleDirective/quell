@@ -219,10 +219,10 @@
     "message": "팝업: IMDb의 로그인 안내와 Walmart의 언어 팝업을 숨겨요."
   },
   "rn_3": {
-    "message": "웹사이트의 AI: Walmart의 Sparky AI 버튼을 숨겨요."
+    "message": "웹사이트의 AI: 모든 국가의 Amazon, Kayak, Airbnb와 Walmart의 Sparky 버튼까지 숨겨요."
   },
   "rn_4": {
-    "message": "더 깔끔해진 팝업: 항목당 한 줄, 알맞은 크기."
+    "message": "이제 11개 언어를 지원하고, 검색한 언어의 AI 답변을 찾아내며, 무거운 페이지에서도 가볍게 작동해요."
   },
   "hidden_here_aria": {
     "message": "이 페이지에서 숨긴 항목"

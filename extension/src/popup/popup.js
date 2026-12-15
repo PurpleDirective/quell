@@ -352,7 +352,7 @@ function renderHero(s) {
 // Update with every version (pipeline/bump.sh prints the reminder); a test
 // fails when `version` and the manifest disagree.
 const RELEASE_NOTES = {
-  version: '0.7.6',
+  version: '0.7.7',
   // Message keys (_locales), one per line of the notes.
   lines: ['rn_1', 'rn_2', 'rn_3', 'rn_4'],
 };

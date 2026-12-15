@@ -169,9 +169,9 @@ globalThis.QuellSettings.hidden.listen();
 // folded. None of it widens what Quell may hide: each label is matched only
 // where its English twin already was (outside links, outside organic results).
 window.Quell.L = window.Quell.L || {
-  // Google's heading on an AI answer. English is verified live; the rest are the
-  // names Google gives the feature in each language and are not re-read on live
-  // pages (listed as unverified in the 0.7.7 notes).
+  // Google's heading on an AI answer. English is verified live; German "Übersicht
+  // mit KI", Japanese "AI による概要" and Polish "Przegląd od AI" match Google's
+  // own blog/help pages (checked 2026-12-15); the rest are not re-read on live pages.
   aiOverview: [
     'ai overview', 'übersicht mit ki', 'ki-übersicht', 'vista creada con ia', 'descripción general creada por ia',
     'aperçu ia', 'présentation ia', 'panoramica ia', 'panoramica ai', 'visão geral criada por ia',

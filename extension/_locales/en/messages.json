@@ -219,10 +219,10 @@
     "message": "Pop-ups: hides IMDb’s sign-in prompt and Walmart’s language pop-ups."
   },
   "rn_3": {
-    "message": "AI on websites: hides Walmart’s Sparky AI button."
+    "message": "AI on websites: Amazon, Kayak and Airbnb in every country, plus Walmart’s Sparky button."
   },
   "rn_4": {
-    "message": "A tidier popup: one line per item, sized to fit."
+    "message": "Now in 11 languages, finds AI answers in your search language, and runs lighter on busy pages."
   },
   "hidden_here_aria": {
     "message": "Hidden on this page"

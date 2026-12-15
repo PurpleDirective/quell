@@ -219,10 +219,10 @@
     "message": "Pop-ups: oculta el aviso de inicio de sesión de IMDb y los pop-ups de idioma de Walmart."
   },
   "rn_3": {
-    "message": "IA en sitios web: oculta el botón de IA Sparky de Walmart."
+    "message": "IA en sitios web: Amazon, Kayak y Airbnb en todos los países, y el botón Sparky de Walmart."
   },
   "rn_4": {
-    "message": "Una ventana más ordenada: una línea por elemento, ajustada al tamaño."
+    "message": "Ahora en 11 idiomas, detecta respuestas de IA en el idioma de tu búsqueda y consume menos en páginas pesadas."
   },
   "hidden_here_aria": {
     "message": "Oculto en esta página"

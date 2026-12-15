@@ -1,4 +1,4 @@
-# Quell — store listings (v0.7.6)
+# Quell — store listings (v0.7.7)
 
 Build with `pipeline/package.sh`:
 
@@ -22,7 +22,7 @@ Everything the Developer Dashboard asks for, in order.
 Hide Google AI Overviews, AI Mode and Bing Copilot and keep every real result. Blocks cookie banners and pop-ups too. Free.
 
 **Category:** Tools
-**Language:** English
+**Language:** English (default). Localized listings for de, es, fr, it, ja, ko, nl, pl, pt_BR, hi: store/listings/<lang>.md — paste each into the dashboard's per-language fields.
 
 **Description:**
 
@@ -42,8 +42,11 @@ Cookie banners, pop-ups and links need your browser's all-sites access. Quell as
 
 AI ON OTHER WEBSITES
 Quell can also hide "Ask AI" buttons and panels on sites such as docs and shops, and stop AI chat widgets from loading. Off after an update until you turn it on. Four switches: AI buttons and panels, AI chat assistants, support chats that use AI (off by default, because it can remove a site's support chat), and AI session recording (off by default). Hiding buttons and panels needs your browser's all-sites access, asked once; stopping chat scripts needs none. Pause it for a site any time.
-Covered today: YouTube (Ask buttons, AI summaries, Ask questions), Amazon (Rufus / Alexa for shopping, AI highlights and review summaries), X (Grok buttons and drawer, Today's News), Airbnb (the AI search bar), many documentation and shopping sites, and the chat launchers of many AI chat services. Not covered: Quora. Reddit's AI features did not appear for our test account, so we do not claim them.
+Covered today: YouTube (Ask buttons, AI summaries, Ask questions), Amazon in every country it sells in (Rufus / Alexa for shopping, AI highlights and review summaries), X (Grok buttons and drawer, Today's News), Airbnb and Kayak country sites (the AI search bar), Walmart (the Sparky button), many documentation and shopping sites, and the chat launchers of many AI chat services. Not covered: Quora. Reddit's AI features did not appear for our test account, so we do not claim them.
 What it does not do: AI crawlers work on servers and AI built into your browser is out of reach, and features that only some accounts or regions see may be missed.
+
+IN YOUR LANGUAGE
+Quell's popup and welcome page are in English, German, Spanish, French, Italian, Japanese, Korean, Dutch, Polish, Portuguese (Brazil) and Hindi. It also looks for AI answers on search pages in those languages. If one slips through, the "this site looks broken" report tells us.
 
 SEE WHAT IT HID
 Open Quell on any page to see what it hid there. Peek at an item, or bring it back with Undo. If a site looks wrong, pause Quell on it for an hour, for today, or until you resume. You can also send a "this site looks broken" report from the same place.
@@ -190,6 +193,9 @@ and once with it on. Captions, labels and framing are the only things drawn.
   the popup with Peek and Undo, and the paused-on-this-site state
 - `screenshot-3-1280x800.png` — "Cookie banners and pop-ups, quietly gone."
   the welcome page: the three features and the one-time ask
+- `screenshot-4-1280x800.png` — "In your language." the popup over the same
+  Google tab in German, Spanish, Japanese and French (0.7.7; strings from the real
+  _locales files, read the way Chrome reads them)
 - `tile-small-440x280.png` — small promo tile
 - `marquee-1400x560.png` — marquee promo tile (optional upload)
 - Icon: `extension/icons/icon128.png` (uploaded from the zip automatically)
