@@ -160,3 +160,36 @@ window.Quell = window.Quell || {
 // and Undo) are answered by the one listener in src/shared/settings.js. It
 // answers Quell's own popup only, never a page, a tab or another extension.
 globalThis.QuellSettings.hidden.listen();
+
+// Words in the page's language that detection reads (0.7.7). Detection prefers a
+// signal that does not depend on language (an address such as udm=50, a stable
+// attribute, a vendor's own class); these tables are for the places where only
+// the page's words exist. Target languages: en de es fr it pt (BR and PT) nl pl
+// ja ko hi. Every label here is compared in lower case, with runs of spaces
+// folded. None of it widens what Quell may hide: each label is matched only
+// where its English twin already was (outside links, outside organic results).
+window.Quell.L = window.Quell.L || {
+  // Google's heading on an AI answer. English is verified live; the rest are the
+  // names Google gives the feature in each language and are not re-read on live
+  // pages (listed as unverified in the 0.7.7 notes).
+  aiOverview: [
+    'ai overview', 'übersicht mit ki', 'ki-übersicht', 'vista creada con ia', 'descripción general creada por ia',
+    'aperçu ia', 'présentation ia', 'panoramica ia', 'panoramica ai', 'visão geral criada por ia',
+    'visão geral de ia', 'vista geral de ia', 'vista geral criada por ia', 'ai-overzicht', 'przegląd od ai', 'ai による概要', 'ai の概要', 'ai 개요',
+    'एआई से खास जानकारी', 'एआई ओवरव्यू',
+  ],
+  // The AI Mode surface (tab, heading, Bing News tab).
+  aiMode: [
+    'ai mode', 'ki-modus', 'modo ia', 'mode ia', 'modalità ia', 'ai-modus', 'tryb ai',
+    'ai モード', 'ai 모드', 'एआई मोड',
+  ],
+  // Google's other AI labels (English only: no localized form is known).
+  aiOther: ['generative ai', 'search with ai'],
+  // aria-label of the AI Mode follow-up box ("Ask anything").
+  askAnything: [
+    'ask anything', 'alles fragen', 'pregunta lo que quieras', "posez n'importe quelle question",
+    'chiedi qualsiasi cosa', 'pergunte o que quiser', 'vraag maar raak', 'zapytaj o cokolwiek',
+    '何でも聞いてください', '무엇이든 물어보세요', 'कुछ भी पूछें',
+  ],
+  norm: (s) => String(s || '').replace(/\s+/g, ' ').trim().toLowerCase(),
+};

@@ -42,6 +42,10 @@
       // The "Search Assist" and "Ask Duck.ai" chips in the top bar are AI entry
       // points: they go with the AI answer (hidden by what they say, near the top).
       chipText: /^(search assist|ask duck\.ai|duck\.ai)$/i,
+      // The same chips by where they lead, which is the same in every language:
+      // Duck.ai (a duck.ai address or ia=chat) and the Search Assist toggle
+      // (an assist= parameter).
+      chipHref: /duck\.ai|[?&]ia=chat|[?&]assist=/i,
       // Web results only. `/?q=…&ia=chat` is Duck.ai — a chat the user opened
       // on purpose — and ia=images/videos/news are other verticals; none of
       // them are a place to be rewriting the URL.
@@ -64,7 +68,8 @@
       organic: '#mixed-main',
       cleanParam: ['summary', '0'],
       // Brave's "Ask" tab in the top nav is its AI chat mode: it goes with the
-      // AI answer. Found by what it is (a link to /ask that says "Ask").
+      // AI answer. Found by what it is (a short link to /ask in the nav), not by
+      // its word, which Brave translates.
       askTab: 'a[href^="/ask"]',
       // Brave's web results live at /search. /images, /videos, /news and
       // especially /ask (its explicit AI page) are not ours to rewrite.
@@ -114,7 +119,8 @@
       label: 'ai summary',
       block: '.grp-genAISum, ol.searchCenterTop > li, .dd.genAiDD',
       organic: 'ol.searchCenterMiddle',
-      sparkleSwitch: 'form[role="search"] button[role="switch"][aria-label="Ask Scout"]',
+      // "Scout" is the product's name and stays in every language ("Scout fragen").
+      sparkleSwitch: 'form[role="search"] button[role="switch"][aria-label*="Scout" i]',
       // "AI Summary" is a phrase Yahoo also renders in knowledge panels and
       // in organic titles, so the label alone may not hide anything — the
       // block must carry Yahoo's own AI-summary markup too, the same guard
@@ -241,11 +247,24 @@
         if (!alreadyCounted(block)) { block.dataset.quellCounted = '1'; hidden++; }
       }
     }
+    // The AI block itself, by its own markup, in any page language: a node that
+    // carries the engine's AI-answer marker takes its enclosing block, outside
+    // the organic results.
+    if (cfg.labelRequires) {
+      for (const m of document.querySelectorAll(cfg.labelRequires)) {
+        const block = m.closest(cfg.block);
+        if (!block || isOrganic(block) || isOrganic(m) || block.dataset.quellHidden === '1') continue;
+        block.style.setProperty('display', 'none', 'important');
+        block.dataset.quellHidden = '1';
+        if (!alreadyCounted(block)) { block.dataset.quellCounted = '1'; hidden++; }
+      }
+    }
     if (cfg.sparkleSwitch) hidden += hideSparkle();
     if (cfg.chipText) {
       for (const a of document.querySelectorAll('a, button, [role="tab"]')) {
         if (isOrganic(a) || a.dataset.quellHidden === '1' || a.closest('[data-quell-hidden="1"]')) continue;
-        if (!cfg.chipText.test((a.textContent || '').trim()) || a.getBoundingClientRect().top + scrollY > 260) continue;
+        const chip = cfg.chipText.test((a.textContent || '').trim()) || (cfg.chipHref && cfg.chipHref.test(a.getAttribute('href') || ''));
+        if (!chip || a.getBoundingClientRect().top + scrollY > 260) continue;
         const tabEl = a.closest('li, [role="tab"]') || a;
         tabEl.style.setProperty('display', 'none', 'important');
         tabEl.dataset.quellHidden = '1';
@@ -256,7 +275,7 @@
     if (cfg.askTab) {
       for (const a of document.querySelectorAll(cfg.askTab)) {
         if (isOrganic(a) || a.dataset.quellHidden === '1') continue;
-        if ((a.textContent || '').trim().toLowerCase() !== 'ask') continue;
+        if (!/^\/ask\/?$/.test(a.pathname) || (a.textContent || '').trim().length > 24 || !a.closest('nav, header, [role="tablist"], [role="tab"], li')) continue;
         const tabEl = a.closest('[role="tab"], li') || a;
         tabEl.style.setProperty('display', 'none', 'important');
         tabEl.dataset.quellHidden = '1';

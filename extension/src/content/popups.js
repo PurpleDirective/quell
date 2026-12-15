@@ -102,16 +102,62 @@
   // Things a user may be in the middle of: signing in, paying, their cart.
   const SENSITIVE_INPUT = 'input[type="password" i], input[autocomplete~="current-password" i], '
     + 'input[autocomplete~="new-password" i], input[autocomplete~="cc-number" i], input[autocomplete~="username" i]';
-  const SENSITIVE_FORM_RE = /log-?in|sign-?in|signin|auth|password|account|cart|basket|checkout|payment|billing/i;
+  // Sign-in, account, cart, checkout and payment words, kept in the target
+  // languages (en de es fr it pt nl pl ja ko hi) so the guard reads a German or
+  // Japanese page as it reads an English one. Every term here makes Quell hide
+  // LESS, never more; a term that is also a sign-up word is left out (see
+  // AMBIGUOUS_RE) so a newsletter form is not mistaken for a login.
+  const SENSITIVE_FORM_RE = new RegExp('log-?in|sign-?in|signin|auth|password|account|cart|basket|checkout|payment|billing|'
+    + 'einlogg|passwort|kennwort|\\bkonto\\b|warenkorb|\\bkasse\\b|bezahl|zahlung|rechnungs|'
+    + 'iniciar[-_ ]?sesi|contrase[nñ]a|\\bcuenta\\b|carrito|\\bcesta\\b|finalizar|facturaci|\\bpago|'
+    + 'connexion|se[-_ ]?connecter|mot[-_ ]?de[-_ ]?passe|\\bcompte\\b|panier|paiement|facturation|'
+    + '\\baccedi|\\baccesso|carrello|\\bcassa\\b|pagamento|fatturazione|'
+    + 'iniciar[-_ ]?sess|\\bsenha\\b|palavra[-_ ]?passe|\\bconta\\b|carrinho|\\bcesto\\b|'
+    + 'inloggen|wachtwoord|winkelwagen|afrekenen|betaling|'
+    + 'zaloguj|logowanie|has[łl]o|konto|koszyk|\\bkasa\\b|p[łl]atno|'
+    + 'ログイン|サインイン|パスワード|アカウント|カート|買い物かご|レジ|お支払い|決済|お会計|'
+    + '로그인|비밀번호|계정|장바구니|결제|'
+    + 'लॉग|साइन इन|पासवर्ड|खाता|कार्ट|चेकआउट|भुगतान', 'i');
   const DIALOG_SEL = '[role="dialog"], [role="alertdialog"], [aria-modal="true"], dialog';
   const SENSITIVE_TEXT_RE = /\b(sign[\s-]?in|log[\s-]?in|password|checkout|check out|your (cart|bag|basket)|shopping (cart|bag|basket)|added to (your )?(cart|bag|basket)|order summary)\b/i;
+  // The same, in the other target languages. Latin-script words need a word
+  // start (so "Kasse" does not match inside a longer word); ja / ko / hi do not.
+  const SENSITIVE_TEXT_INTL_RE = new RegExp('(?:^|[^\\p{L}])(?:'
+    + 'einloggen|melden sie sich an|melde dich an|passwort|kennwort|zur kasse|kasse|warenkorb|in den warenkorb|bestell[uü]bersicht|'
+    + 'iniciar sesi[oó]n|inicia sesi[oó]n|acceder|contrase[nñ]a|finalizar (?:la )?compra|tu carrito|carrito de (?:la )?compra|a[nñ]adido al carrito|resumen del pedido|tu cesta|'
+    + 'se connecter|connectez-vous|connexion|mot de passe|passer (?:la )?commande|votre panier|ajout[eé] au panier|r[eé]capitulatif de (?:la )?commande|'
+    + 'accedi|password|il tuo carrello|aggiunto al carrello|riepilogo (?:dell.)?ordine|procedi al pagamento|cassa|'
+    + 'iniciar sess[aã]o|inicie sess[aã]o|entrar|fa[cç]a login|fazer login|senha|palavra-passe|(?:o )?seu (?:carrinho|cesto)|adicionado ao carrinho|resumo do pedido|finalizar (?:a )?compra|'
+    + 'inloggen|wachtwoord|afrekenen|winkelwagen|toegevoegd aan (?:je |uw )?winkelwagen|besteloverzicht|'
+    + 'zaloguj|has[łl]o|koszyk|do koszyka|podsumowanie zam[óo]wienia|z[łl]ó[żz] zam[óo]wienie|kasa'
+    + ')(?![\\p{L}])|ログイン|サインイン|パスワード|カート|買い物かご|レジに進む|ご注文内容|注文内容|お支払い|'
+    + '로그인|비밀번호|장바구니|결제|주문 요약|'
+    + '(?:लॉग इन|साइन इन|पासवर्ड|कार्ट|चेकआउट|भुगतान)', 'iu');
+  // Words that mean "log in" in one place and "sign up for the newsletter" in
+  // another (de anmelden, nl aanmelden): they count as a sign-in only when the
+  // text is not about a newsletter.
+  const AMBIGUOUS_RE = /(?:^|[^\p{L}])(?:anmelden|anmeldung|aanmelden|inschrijven)(?![\p{L}])/iu;
+  const NEWSLETTERISH_RE = /newsletter|nieuwsbrief|infolettre|bolet[ií]n|biuletyn|メルマガ|ニュースレター|뉴스레터|न्यूज़लेटर/i;
+  const sensitiveText = (t) => SENSITIVE_TEXT_RE.test(t) || SENSITIVE_TEXT_INTL_RE.test(t)
+    || (AMBIGUOUS_RE.test(t) && !NEWSLETTERISH_RE.test(t));
 
   // What this layer is FOR, used to confirm a site-rule match.
   const EMAIL_INPUT = 'input[type="email" i], input[name*="email" i], input[id*="email" i], '
-    + 'input[autocomplete~="email" i], input[placeholder*="email" i], input[placeholder*="e-mail" i]';
-  const SIGNUP_RE = /newsletter|subscri|sign[\s-]?up|mailing list|e-?mail (list|updates|offers)|join (our|the) (list|club|community)/i;
+    + 'input[autocomplete~="email" i], input[placeholder*="email" i], input[placeholder*="e-mail" i], '
+    + 'input[placeholder*="correo" i], input[placeholder*="courriel" i], input[name*="mail" i]';
+  const SIGNUP_RE = /newsletter|subscri|sign[\s-]?up|mailing list|e-?mail (list|updates|offers)|join (our|the) (list|club|community)|nieuwsbrief|infolettre|bolet[ií]n|suscr[ií]b|abonni|abonn[eé]|abbonati|iscriviti|assine|inscreva-se|assinar|inschrijven|biuletyn|zapisz si[eę]|メルマガ|ニュースレター|メールマガジン|購読|뉴스레터|구독|न्यूज़लेटर|सब्सक्राइब/i;
   const CHAT_RE = /intercom|drift|zendesk|zopim|tawk|crisp|hubspot-messages|livechat|tidio|olark|freshchat|fc_frame|gorgias|helpscout|beacon|chat[-_ ]?(widget|launcher|bubble|button)/i;
-  const APP_RE = /open in (the )?app|get the app|download (the|our) app|use the app|install (the|our) app|smart-?banner|app store|google play/i;
+  const APP_RE = new RegExp('open in (the )?app|get the app|download (the|our) app|use the app|install (the|our) app|smart-?banner|app store|google play|'
+    + 'in der app [öo]ffnen|app (herunter)?laden|app installieren|lade unsere app|'
+    + 'abrir en la (app|aplicaci[oó]n)|descarga(r)? (la|nuestra) (app|aplicaci[oó]n)|usa la app|instala la app|'
+    + "ouvrir (dans|sur) l.appli|t[eé]l[eé]charge[zr]? l.appli|installe[zr] l.appli|utilise[zr] l.appli|"
+    + "apri nell.app|scarica l.app|usa l.app|installa l.app|"
+    + 'abrir no (app|aplicativo)|baixe? o (app|aplicativo)|descarregar a app|instal[ae]r? o (app|aplicativo)|'
+    + 'open in de app|download de app|gebruik de app|installeer de app|'
+    + 'otw[óo]rz w aplikacji|pobierz aplikacj|u[żz]yj aplikacji|zainstaluj aplikacj|'
+    + 'アプリで開く|アプリで見る|アプリをダウンロード|アプリを入手|アプリをインストール|'
+    + '앱에서 열기|앱에서 보기|앱으로 보기|앱 다운로드|앱 설치|'
+    + 'ऐप में खोलें|ऐप डाउनलोड|ऐप इंस्टॉल|ऐप पाएं', 'i');
   const APP_LINK = 'a[href*="apps.apple.com"], a[href*="itunes.apple.com"], a[href*="play.google.com"]';
 
   let active = false;
@@ -190,7 +236,7 @@
       .filter(Boolean);
     for (const d of dialogs) {
       const label = attrText(d) + ' ' + textOf(d, 2000);
-      if (SENSITIVE_TEXT_RE.test(label)) return true;
+      if (sensitiveText(label)) return true;
     }
     return false;
   };
@@ -315,9 +361,21 @@
   // or fixed along the bottom, that asks you to use the app and carries its own
   // close control. Never inside the page's header or nav (the header's own "Get
   // the app" button stays), never content, never a bar with no way to dismiss it.
-  const APPBAR_RE = /\bapp\b/i;
-  const APP_VERB = /\b(get|save|open|use|download|install|continue|try)\b/i;
-  const CLOSE_SEL = '[aria-label*="close" i], [aria-label*="dismiss" i], [class*="close" i], [data-testid*="close" i]';
+  // (JavaScript's \b only knows ASCII letters, so the words with accents use
+  // "not preceded / followed by a letter" instead.)
+  const APPBAR_RE = /(?:^|[^\p{L}])(?:app|apps|appli\p{L}*|aplicaci[oó]n|aplicativo|aplikacj\p{L}*)(?![\p{L}])|アプリ|앱|ऐप/iu;
+  const APP_VERB = new RegExp('\\b(?:get|save|open|use|download|install|continue|try)\\b|(?:^|[^\\p{L}])(?:'
+    + '[öo]ffnen|laden|herunterladen|installieren|nutzen|verwenden|holen|'
+    + 'abrir|descargar?|usar?|instalar?|obt[eé]n|continuar|ouvrir|t[eé]l[eé]charger|installer|utiliser|obtenir|continuer|'
+    + 'apri|scarica|installa|ottieni|continua|abra|baixar?|baixe|instale|descarregar|openen|gebruik|installeer|haal|'
+    + 'otw[óo]rz|pobierz|u[żz]yj|zainstaluj|kontynuuj)|開く|ダウンロード|インストール|入手|使う|利用|見る|'
+    + '열기|다운로드|설치|사용|받기|보기|खोलें|डाउनलोड|इंस्टॉल|पाएं|उपयोग', 'iu');
+  // Close / dismiss controls by label, in the target languages; the class and
+  // test-id forms need no translation.
+  const CLOSE_SEL = '[aria-label*="close" i], [aria-label*="dismiss" i], [class*="close" i], [data-testid*="close" i], '
+    + '[aria-label*="schlie" i], [aria-label*="ablehnen" i], [aria-label*="cerrar" i], [aria-label*="fermer" i], [aria-label*="ignorer" i], '
+    + '[aria-label*="chiud" i], [aria-label*="ignora" i], [aria-label*="fechar" i], [aria-label*="dispensar" i], [aria-label*="sluit" i], '
+    + '[aria-label*="negeren" i], [aria-label*="zamknij" i], [aria-label*="zamknąć" i], [aria-label*="閉じる"], [aria-label*="닫"], [aria-label*="बंद"]';
   const appBars = () => {
     if (!appOn || !document.body) return 0;
     let n = 0, looked = 0;

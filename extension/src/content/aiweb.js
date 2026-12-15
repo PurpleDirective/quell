@@ -46,7 +46,8 @@
   // highest ancestor with nothing visible left, never a landmark such as a nav,
   // header or article, never one that still holds other content). A separator
   // that sat beside it ("or", a bar, a slash) goes too, so none is left dangling.
-  const SEP = /^(or|and|\||\/|·|•|-|–|—)$/i;
+  // "or" / "and" in the page's language (en de es fr it pt nl pl ja ko hi).
+  const SEP = /^(or|and|oder|und|o|y|ou|et|e|of|en|lub|albo|i|oraz|または|あるいは|と|또는|및|그리고|या|और|\||\/|·|•|-|–|—)$/i;
   const OWNER = 'aiweb';
   function hideSeparator(el, what) {
     const E = S.emptied;

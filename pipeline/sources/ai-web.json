@@ -408,7 +408,17 @@
     "www.youtube.com"
    ],
    "selectors": [
-    "yt-searchbox button-view-model:has(> button[aria-label=\"Ask YouTube\"])"
+    "yt-searchbox button-view-model:has(> button[aria-label=\"Ask YouTube\"])",
+    "yt-searchbox button-view-model:has(> button[aria-label=\"YouTube fragen\"])",
+    "yt-searchbox button-view-model:has(> button[aria-label=\"Preguntar a YouTube\"])",
+    "yt-searchbox button-view-model:has(> button[aria-label=\"Demander à YouTube\"])",
+    "yt-searchbox button-view-model:has(> button[aria-label=\"Chiedi a YouTube\"])",
+    "yt-searchbox button-view-model:has(> button[aria-label=\"Pergunte ao YouTube\"])",
+    "yt-searchbox button-view-model:has(> button[aria-label=\"Vraag het aan YouTube\"])",
+    "yt-searchbox button-view-model:has(> button[aria-label=\"Zapytaj YouTube\"])",
+    "yt-searchbox button-view-model:has(> button[aria-label=\"YouTube に質問\"])",
+    "yt-searchbox button-view-model:has(> button[aria-label=\"YouTube에 질문하기\"])",
+    "yt-searchbox button-view-model:has(> button[aria-label=\"YouTube से पूछें\"])"
    ],
    "hide": "element",
    "what": "\"Ask YouTube\" button in the search box",
@@ -448,7 +458,17 @@
     "www.youtube.com"
    ],
    "selectors": [
-    "ytd-watch-metadata yt-button-view-model:has(> button-view-model > button[aria-label=\"Ask\"])"
+    "ytd-watch-metadata yt-button-view-model:has(> button-view-model > button[aria-label=\"Ask\"])",
+    "ytd-watch-metadata yt-button-view-model:has(> button-view-model > button[aria-label=\"Fragen\"])",
+    "ytd-watch-metadata yt-button-view-model:has(> button-view-model > button[aria-label=\"Preguntar\"])",
+    "ytd-watch-metadata yt-button-view-model:has(> button-view-model > button[aria-label=\"Demander\"])",
+    "ytd-watch-metadata yt-button-view-model:has(> button-view-model > button[aria-label=\"Chiedi\"])",
+    "ytd-watch-metadata yt-button-view-model:has(> button-view-model > button[aria-label=\"Perguntar\"])",
+    "ytd-watch-metadata yt-button-view-model:has(> button-view-model > button[aria-label=\"Vragen\"])",
+    "ytd-watch-metadata yt-button-view-model:has(> button-view-model > button[aria-label=\"Zapytaj\"])",
+    "ytd-watch-metadata yt-button-view-model:has(> button-view-model > button[aria-label=\"質問\"])",
+    "ytd-watch-metadata yt-button-view-model:has(> button-view-model > button[aria-label=\"질문하기\"])",
+    "ytd-watch-metadata yt-button-view-model:has(> button-view-model > button[aria-label=\"पूछें\"])"
    ],
    "hide": "element",
    "what": "\"Ask\" button next to like and share",
@@ -474,7 +494,17 @@
     "www.youtube.com"
    ],
    "selectors": [
-    "#movie_player yt-player-quick-action-buttons button-view-model:has(> button[aria-label=\"Ask\"])"
+    "#movie_player yt-player-quick-action-buttons button-view-model:has(> button[aria-label=\"Ask\"])",
+    "#movie_player yt-player-quick-action-buttons button-view-model:has(> button[aria-label=\"Fragen\"])",
+    "#movie_player yt-player-quick-action-buttons button-view-model:has(> button[aria-label=\"Preguntar\"])",
+    "#movie_player yt-player-quick-action-buttons button-view-model:has(> button[aria-label=\"Demander\"])",
+    "#movie_player yt-player-quick-action-buttons button-view-model:has(> button[aria-label=\"Chiedi\"])",
+    "#movie_player yt-player-quick-action-buttons button-view-model:has(> button[aria-label=\"Perguntar\"])",
+    "#movie_player yt-player-quick-action-buttons button-view-model:has(> button[aria-label=\"Vragen\"])",
+    "#movie_player yt-player-quick-action-buttons button-view-model:has(> button[aria-label=\"Zapytaj\"])",
+    "#movie_player yt-player-quick-action-buttons button-view-model:has(> button[aria-label=\"質問\"])",
+    "#movie_player yt-player-quick-action-buttons button-view-model:has(> button[aria-label=\"질문하기\"])",
+    "#movie_player yt-player-quick-action-buttons button-view-model:has(> button[aria-label=\"पूछें\"])"
    ],
    "hide": "element",
    "what": "\"Ask\" button on the player",
@@ -617,7 +647,8 @@
    ],
    "selectors": [
     "article button[aria-label=\"Grok actions\"]",
-    "button[aria-label=\"Grok actions\"]"
+    "button[aria-label=\"Grok actions\"]",
+    "article button[aria-label*=\"Grok\" i]:not([data-testid*=\"follow\" i])"
    ],
    "hide": "element",
    "what": "Grok button on a post",
@@ -705,7 +736,7 @@
    ],
    "text": {
     "sel": "h2, h3, h4, h5, h6, span.a-size-base-plus",
-    "re": "^Ask (Alexa|Rufus)$"
+    "re": "^(Ask (Alexa|Rufus)|(Alexa|Rufus) fragen|Pregunta(r)? a (Alexa|Rufus)|Demander à (Alexa|Rufus)|Demandez à (Alexa|Rufus)|Chiedi a (Alexa|Rufus)|Pergunte (à|a|ao) (Alexa|Rufus)|Vraag (het )?(aan )?(Alexa|Rufus)|Zapytaj (Alexę|Rufusa|Alexa|Rufus)|(Alexa|Rufus)に聞く|(Alexa|Rufus)에게 물어보기|(Alexa|Rufus) से पूछें)$"
    },
    "hide": "element",
    "what": "\"Ask Alexa\" heading and its question pills",
