@@ -9,10 +9,10 @@
     "message": "Quell"
   },
   "on": {
-    "message": "Sí"
+    "message": "Activo"
   },
   "off": {
-    "message": "No"
+    "message": "Inactivo"
   },
   "close": {
     "message": "Cerrar"
