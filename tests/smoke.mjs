@@ -1072,7 +1072,9 @@ await sw.evaluate(() => QuellSettings.set({ firstRunDone: true, whatsNewSeen: '0
   // Master off reads as off, in words.
   await sw.evaluate(() => QuellSettings.set({ enabled: false }));
   await page.reload();
-  await page.waitForTimeout(200);
+  // Wait for the render, not a fixed delay: the popup also loads its messages
+  // (0.7.7), and a slow CI runner had not drawn it after 200 ms.
+  await page.waitForFunction(() => /off/i.test(document.getElementById('pageStatus')?.textContent || ''), null, { timeout: 5000 }).catch(() => {});
   ok(/off/i.test(await page.evaluate(() => document.getElementById('pageStatus').textContent)),
     'status line says Quell is off when the master switch is off');
   await sw.evaluate(() => QuellSettings.set({ enabled: true }));
