@@ -13,7 +13,8 @@
     "button[data-bi-name='ask-learn-assistant-entry']"
    ],
    "hide": "element",
-   "what": "Ask Learn (Copilot) button in article header"
+   "what": "Ask Learn (Copilot) button in article header",
+   "label": "Ask Learn button"
   },
   {
    "id": "learn-microsoft-com-1",
@@ -26,7 +27,8 @@
     "button[data-test-id='ai-summary-cta']"
    ],
    "hide": "element",
-   "what": "Summarize this article for me (AI summary) chip"
+   "what": "Summarize this article for me (AI summary) chip",
+   "label": "AI summary button"
   },
   {
    "id": "docs-stripe-com-2",
@@ -39,7 +41,8 @@
     "a[aria-controls='StripeAssistant']"
    ],
    "hide": "element",
-   "what": "Ask AI (Stripe Assistant) header button"
+   "what": "Ask AI (Stripe Assistant) header button",
+   "label": "Ask AI button"
   },
   {
    "id": "docs-docker-com-3",
@@ -51,7 +54,8 @@
     "button[aria-label^='Ask Gordon']"
    ],
    "hide": "element",
-   "what": "Ask Gordon AI assistant header button"
+   "what": "Ask Gordon AI assistant header button",
+   "label": "Ask Gordon button"
   },
   {
    "id": "docs-pinecone-io-4",
@@ -64,7 +68,8 @@
     ".chat-assistant-floating-input"
    ],
    "hide": "ancestor:.chat-assistant-floating-input",
-   "what": "Mintlify AI assistant floating ask bar"
+   "what": "Mintlify AI assistant floating ask bar",
+   "label": "AI ask bar"
   },
   {
    "id": "mongodb-com-5",
@@ -77,19 +82,71 @@
     "button[class*='chatbot-button']"
    ],
    "hide": "element",
-   "what": "Ask MongoDB AI button in docs action bar"
+   "what": "Ask MongoDB AI button in docs action bar",
+   "label": "Ask MongoDB AI button"
   },
   {
    "id": "kayak-com-6",
    "group": "buttons",
    "hosts": [
-    "www.kayak.com"
+    "www.kayak.com",
+    "kayak.co.uk",
+    "kayak.de",
+    "kayak.fr",
+    "kayak.es",
+    "kayak.it",
+    "kayak.nl",
+    "kayak.ca",
+    "kayak.com.au",
+    "kayak.co.in",
+    "kayak.ae",
+    "kayak.ch",
+    "kayak.at",
+    "kayak.pt",
+    "kayak.se",
+    "kayak.dk",
+    "kayak.no",
+    "kayak.pl",
+    "kayak.com.br",
+    "kayak.com.mx",
+    "kayak.co.jp",
+    "kayak.co.kr",
+    "kayak.com.sg",
+    "kayak.com.hk",
+    "kayak.co.nz",
+    "kayak.ie",
+    "kayak.com.ar",
+    "kayak.co.id",
+    "kayak.com.my",
+    "kayak.co.th",
+    "kayak.com.tr",
+    "kayak.com.ph",
+    "kayak.com.tw",
+    "kayak.cl",
+    "kayak.com.co",
+    "kayak.com.pe",
+    "kayak.fi",
+    "kayak.cz",
+    "kayak.hu",
+    "kayak.ro",
+    "kayak.gr",
+    "kayak.bg",
+    "kayak.hr",
+    "kayak.co.za",
+    "kayak.com.eg",
+    "kayak.sa",
+    "kayak.qa",
+    "kayak.com.kw",
+    "kayak.com.vn",
+    "kayak.pk",
+    "kayak.co.il"
    ],
    "selectors": [
     "[role='button'][aria-label='Open AI chat']"
    ],
    "hide": "ancestor:div:has(> [role='button'][aria-label='Open AI chat'])",
-   "what": "Open AI chat bar (fixed at bottom)"
+   "what": "Open AI chat bar (fixed at bottom)",
+   "label": "AI chat bar"
   },
   {
    "id": "etsy-com-9",
@@ -101,7 +158,8 @@
     "#gifting-assistant-prompt-banner-root"
    ],
    "hide": "element",
-   "what": "AI gift assistant prompt banner"
+   "what": "AI gift assistant prompt banner",
+   "label": "AI gift assistant"
   },
   {
    "id": "facebook-com-10",
@@ -113,7 +171,8 @@
     "a[href*='meta.ai']"
    ],
    "hide": "element",
-   "what": "Meta AI footer link"
+   "what": "Meta AI footer link",
+   "label": "Meta AI link"
   },
   {
    "id": "instagram-com-11",
@@ -125,7 +184,8 @@
     "a[href*='meta.ai']"
    ],
    "hide": "ancestor:div:has(> a[href*='meta.ai'])",
-   "what": "Meta AI footer link"
+   "what": "Meta AI footer link",
+   "label": "Meta AI link"
   },
   {
    "id": "stackoverflow-com-12",
@@ -138,7 +198,8 @@
     "a[href*='ai-assist']"
    ],
    "hide": "ancestor:li:has(> #nav-askstack)",
-   "what": "AI Assist left-nav entry"
+   "what": "AI Assist left-nav entry",
+   "label": "AI Assist menu item"
   },
   {
    "id": "docs-sentry-io-14",
@@ -150,7 +211,8 @@
     "button[aria-label='Ask AI']"
    ],
    "hide": "element",
-   "what": "Ask AI header button"
+   "what": "Ask AI header button",
+   "label": "Ask AI button"
   },
   {
    "id": "docs-temporal-io-15",
@@ -163,7 +225,8 @@
     "button[aria-label='Ask AI']"
    ],
    "hide": "element",
-   "what": "Ask AI navbar button"
+   "what": "Ask AI navbar button",
+   "label": "Ask AI button"
   },
   {
    "id": "shopify-dev-16",
@@ -175,7 +238,8 @@
     "#open-assistant"
    ],
    "hide": "ancestor:li:has(> #open-assistant)",
-   "what": "Ask assistant header button"
+   "what": "Ask assistant header button",
+   "label": "Ask assistant button"
   },
   {
    "id": "docs-datadoghq-com-17",
@@ -190,7 +254,8 @@
     ".home-ai-divider"
    ],
    "hide": "element",
-   "what": "Ask AI buttons"
+   "what": "Ask AI buttons",
+   "label": "Ask AI buttons"
   },
   {
    "id": "redis-io-18",
@@ -202,7 +267,8 @@
     "#search-welcome"
    ],
    "hide": "ancestor:form:has(#search-welcome)",
-   "what": "Ask our chatbot input"
+   "what": "Ask our chatbot input",
+   "label": "AI chatbot box"
   },
   {
    "id": "docs-mapbox-com-19",
@@ -214,7 +280,8 @@
     "a[href='/ask-ai/']"
    ],
    "hide": "element",
-   "what": "Developer AI Assistant link"
+   "what": "Developer AI Assistant link",
+   "label": "AI Assistant link"
   },
   {
    "id": "logrocket-com-20",
@@ -229,7 +296,8 @@
     "[aria-label='Open Intercom Messenger']"
    ],
    "hide": "element",
-   "what": "Intercom Messenger launcher (Fin AI agent front door)"
+   "what": "Intercom Messenger launcher (Fin AI agent front door)",
+   "label": "Intercom AI chat"
   },
   {
    "id": "zendesk-com-21",
@@ -243,7 +311,8 @@
     "iframe[data-product='web_widget']"
    ],
    "hide": "element",
-   "what": "Zendesk messaging launcher (AI agent chat)"
+   "what": "Zendesk messaging launcher (AI agent chat)",
+   "label": "Zendesk AI chat"
   },
   {
    "id": "hubspot-com-22",
@@ -255,7 +324,8 @@
     "#hubspot-messages-iframe-container"
    ],
    "hide": "element",
-   "what": "HubSpot chat widget / chatbot container"
+   "what": "HubSpot chat widget / chatbot container",
+   "label": "HubSpot chatbot"
   },
   {
    "id": "forethought-ai-23",
@@ -268,7 +338,8 @@
     "iframe[name='Virtual Assistant Chat']"
    ],
    "hide": "element",
-   "what": "Forethought Solve virtual assistant"
+   "what": "Forethought Solve virtual assistant",
+   "label": "Forethought AI chat"
   },
   {
    "id": "gorgias-com-24",
@@ -281,7 +352,8 @@
     "iframe#chat-campaigns"
    ],
    "hide": "element",
-   "what": "Gorgias chat button and campaign popup"
+   "what": "Gorgias chat button and campaign popup",
+   "label": "Gorgias chat"
   },
   {
    "id": "chatbase-co-25",
@@ -294,7 +366,8 @@
     "#chatbase-message-bubbles"
    ],
    "hide": "element",
-   "what": "Chatbase AI agent bubble"
+   "what": "Chatbase AI agent bubble",
+   "label": "Chatbase AI chat"
   },
   {
    "id": "landbot-io-26",
@@ -307,7 +380,8 @@
     "#awe-panel"
    ],
    "hide": "element",
-   "what": "Landbot AI launcher and panel (site-specific ids)"
+   "what": "Landbot AI launcher and panel (site-specific ids)",
+   "label": "Landbot AI chat"
   },
   {
    "id": "fullstory-com-27",
@@ -319,7 +393,8 @@
     "iframe#q-messenger-frame"
    ],
    "hide": "element",
-   "what": "Qualified (Piper AI SDR) messenger iframe"
+   "what": "Qualified (Piper AI SDR) messenger iframe",
+   "label": "Qualified AI chat"
   },
   {
    "id": "livechat-com-28",
@@ -331,7 +406,8 @@
     "#chat-widget-container"
    ],
    "hide": "element",
-   "what": "LiveChat widget container (AI assistant)"
+   "what": "LiveChat widget container (AI assistant)",
+   "label": "LiveChat AI chat"
   },
   {
    "id": "yellow-ai-29",
@@ -344,7 +420,8 @@
     "#ymDivWrapper"
    ],
    "hide": "element",
-   "what": "Yellow.ai Mia chat launcher"
+   "what": "Yellow.ai Mia chat launcher",
+   "label": "Yellow.ai chat"
   },
   {
    "id": "algolia-com-30",
@@ -358,7 +435,8 @@
     "#agentforce-facade"
    ],
    "hide": "element",
-   "what": "Salesforce Agentforce chat facade"
+   "what": "Salesforce Agentforce chat facade",
+   "label": "Agentforce AI chat"
   },
   {
    "id": "inkeep-com-32",
@@ -370,7 +448,8 @@
     "button[aria-label='Ask AI']"
    ],
    "hide": "element",
-   "what": "Inkeep Ask AI floating button"
+   "what": "Inkeep Ask AI floating button",
+   "label": "Ask AI button"
   },
   {
    "id": "youtube-masthead-ask",
@@ -379,10 +458,21 @@
     "www.youtube.com"
    ],
    "selectors": [
-    "yt-searchbox button-view-model:has(> button[aria-label=\"Ask YouTube\"])"
+    "yt-searchbox button-view-model:has(> button[aria-label=\"Ask YouTube\"])",
+    "yt-searchbox button-view-model:has(> button[aria-label=\"YouTube fragen\"])",
+    "yt-searchbox button-view-model:has(> button[aria-label=\"Preguntar a YouTube\"])",
+    "yt-searchbox button-view-model:has(> button[aria-label=\"Demander à YouTube\"])",
+    "yt-searchbox button-view-model:has(> button[aria-label=\"Chiedi a YouTube\"])",
+    "yt-searchbox button-view-model:has(> button[aria-label=\"Pergunte ao YouTube\"])",
+    "yt-searchbox button-view-model:has(> button[aria-label=\"Vraag het aan YouTube\"])",
+    "yt-searchbox button-view-model:has(> button[aria-label=\"Zapytaj YouTube\"])",
+    "yt-searchbox button-view-model:has(> button[aria-label=\"YouTube に質問\"])",
+    "yt-searchbox button-view-model:has(> button[aria-label=\"YouTube에 질문하기\"])",
+    "yt-searchbox button-view-model:has(> button[aria-label=\"YouTube से पूछें\"])"
    ],
    "hide": "element",
-   "what": "\"Ask YouTube\" button in the search box"
+   "what": "\"Ask YouTube\" button in the search box",
+   "label": "Ask YouTube button"
   },
   {
    "id": "youtube-ask-chip",
@@ -394,7 +484,8 @@
     "yt-chip-cloud-chip-renderer[chip-style=\"STYLE_AI_MODE_CHIP\"]"
    ],
    "hide": "element",
-   "what": "\"Ask YouTube\" chip in the search filters"
+   "what": "\"Ask YouTube\" chip in the search filters",
+   "label": "Ask YouTube filter"
   },
   {
    "id": "youtube-summary",
@@ -407,7 +498,8 @@
     "#video-summary:has(> ytd-expandable-metadata-renderer[has-video-summary])"
    ],
    "hide": "element",
-   "what": "AI video summary row"
+   "what": "AI video summary row",
+   "label": "AI video summary"
   },
   {
    "id": "youtube-actions-ask",
@@ -416,10 +508,21 @@
     "www.youtube.com"
    ],
    "selectors": [
-    "ytd-watch-metadata yt-button-view-model:has(> button-view-model > button[aria-label=\"Ask\"])"
+    "ytd-watch-metadata yt-button-view-model:has(> button-view-model > button[aria-label=\"Ask\"])",
+    "ytd-watch-metadata yt-button-view-model:has(> button-view-model > button[aria-label=\"Fragen\"])",
+    "ytd-watch-metadata yt-button-view-model:has(> button-view-model > button[aria-label=\"Preguntar\"])",
+    "ytd-watch-metadata yt-button-view-model:has(> button-view-model > button[aria-label=\"Demander\"])",
+    "ytd-watch-metadata yt-button-view-model:has(> button-view-model > button[aria-label=\"Chiedi\"])",
+    "ytd-watch-metadata yt-button-view-model:has(> button-view-model > button[aria-label=\"Perguntar\"])",
+    "ytd-watch-metadata yt-button-view-model:has(> button-view-model > button[aria-label=\"Vragen\"])",
+    "ytd-watch-metadata yt-button-view-model:has(> button-view-model > button[aria-label=\"Zapytaj\"])",
+    "ytd-watch-metadata yt-button-view-model:has(> button-view-model > button[aria-label=\"質問\"])",
+    "ytd-watch-metadata yt-button-view-model:has(> button-view-model > button[aria-label=\"질문하기\"])",
+    "ytd-watch-metadata yt-button-view-model:has(> button-view-model > button[aria-label=\"पूछें\"])"
    ],
    "hide": "element",
-   "what": "\"Ask\" button next to like and share"
+   "what": "\"Ask\" button next to like and share",
+   "label": "Ask button"
   },
   {
    "id": "youtube-ask-questions",
@@ -431,7 +534,8 @@
     "yt-video-description-youchat-section-view-model"
    ],
    "hide": "element",
-   "what": "\"Ask questions\" section in the description"
+   "what": "\"Ask questions\" section in the description",
+   "label": "Ask questions section"
   },
   {
    "id": "youtube-player-ask",
@@ -440,16 +544,49 @@
     "www.youtube.com"
    ],
    "selectors": [
-    "#movie_player yt-player-quick-action-buttons button-view-model:has(> button[aria-label=\"Ask\"])"
+    "#movie_player yt-player-quick-action-buttons button-view-model:has(> button[aria-label=\"Ask\"])",
+    "#movie_player yt-player-quick-action-buttons button-view-model:has(> button[aria-label=\"Fragen\"])",
+    "#movie_player yt-player-quick-action-buttons button-view-model:has(> button[aria-label=\"Preguntar\"])",
+    "#movie_player yt-player-quick-action-buttons button-view-model:has(> button[aria-label=\"Demander\"])",
+    "#movie_player yt-player-quick-action-buttons button-view-model:has(> button[aria-label=\"Chiedi\"])",
+    "#movie_player yt-player-quick-action-buttons button-view-model:has(> button[aria-label=\"Perguntar\"])",
+    "#movie_player yt-player-quick-action-buttons button-view-model:has(> button[aria-label=\"Vragen\"])",
+    "#movie_player yt-player-quick-action-buttons button-view-model:has(> button[aria-label=\"Zapytaj\"])",
+    "#movie_player yt-player-quick-action-buttons button-view-model:has(> button[aria-label=\"質問\"])",
+    "#movie_player yt-player-quick-action-buttons button-view-model:has(> button[aria-label=\"질문하기\"])",
+    "#movie_player yt-player-quick-action-buttons button-view-model:has(> button[aria-label=\"पूछें\"])"
    ],
    "hide": "element",
-   "what": "\"Ask\" button on the player"
+   "what": "\"Ask\" button on the player",
+   "label": "Ask button on the player"
   },
   {
    "id": "amazon-rufus-launcher",
    "group": "buttons",
    "hosts": [
-    "www.amazon.com"
+    "amazon.com",
+    "amazon.co.uk",
+    "amazon.de",
+    "amazon.fr",
+    "amazon.it",
+    "amazon.es",
+    "amazon.ca",
+    "amazon.com.au",
+    "amazon.co.jp",
+    "amazon.in",
+    "amazon.nl",
+    "amazon.se",
+    "amazon.pl",
+    "amazon.sg",
+    "amazon.ae",
+    "amazon.sa",
+    "amazon.com.br",
+    "amazon.com.mx",
+    "amazon.com.tr",
+    "amazon.eg",
+    "amazon.com.be",
+    "amazon.ie",
+    "amazon.co.za"
    ],
    "selectors": [
     "#nav-rufus-disco",
@@ -457,78 +594,216 @@
     "button[aria-label='Open Alexa panel']"
    ],
    "hide": "element",
-   "what": "Rufus (\"Alexa for shopping\") button in the top bar"
+   "what": "Rufus (\"Alexa for shopping\") button in the top bar",
+   "label": "Rufus button"
   },
   {
    "id": "amazon-rufus-panel",
    "group": "buttons",
    "hosts": [
-    "www.amazon.com"
+    "amazon.com",
+    "amazon.co.uk",
+    "amazon.de",
+    "amazon.fr",
+    "amazon.it",
+    "amazon.es",
+    "amazon.ca",
+    "amazon.com.au",
+    "amazon.co.jp",
+    "amazon.in",
+    "amazon.nl",
+    "amazon.se",
+    "amazon.pl",
+    "amazon.sg",
+    "amazon.ae",
+    "amazon.sa",
+    "amazon.com.br",
+    "amazon.com.mx",
+    "amazon.com.tr",
+    "amazon.eg",
+    "amazon.com.be",
+    "amazon.ie",
+    "amazon.co.za"
    ],
    "selectors": [
     "#nav-flyout-rufus",
     "div.rufus-panel-container"
    ],
    "hide": "element",
-   "what": "Rufus (\"Alexa for shopping\") side panel"
+   "what": "Rufus (\"Alexa for shopping\") side panel",
+   "label": "Rufus panel"
   },
   {
    "id": "amazon-search-pills",
    "group": "buttons",
    "hosts": [
-    "www.amazon.com"
+    "amazon.com",
+    "amazon.co.uk",
+    "amazon.de",
+    "amazon.fr",
+    "amazon.it",
+    "amazon.es",
+    "amazon.ca",
+    "amazon.com.au",
+    "amazon.co.jp",
+    "amazon.in",
+    "amazon.nl",
+    "amazon.se",
+    "amazon.pl",
+    "amazon.sg",
+    "amazon.ae",
+    "amazon.sa",
+    "amazon.com.br",
+    "amazon.com.mx",
+    "amazon.com.tr",
+    "amazon.eg",
+    "amazon.com.be",
+    "amazon.ie",
+    "amazon.co.za"
    ],
    "selectors": [
     "#nile-ingress-pills-container",
     "[data-csa-c-content-id^='rufus-partner-sp-dsk-tw-bottom-pill-content']"
    ],
    "hide": "element",
-   "what": "AI suggested-question pills in search results"
+   "what": "AI suggested-question pills in search results",
+   "label": "AI question pills"
   },
   {
    "id": "amazon-top-highlights",
    "group": "buttons",
    "hosts": [
-    "www.amazon.com"
+    "amazon.com",
+    "amazon.co.uk",
+    "amazon.de",
+    "amazon.fr",
+    "amazon.it",
+    "amazon.es",
+    "amazon.ca",
+    "amazon.com.au",
+    "amazon.co.jp",
+    "amazon.in",
+    "amazon.nl",
+    "amazon.se",
+    "amazon.pl",
+    "amazon.sg",
+    "amazon.ae",
+    "amazon.sa",
+    "amazon.com.br",
+    "amazon.com.mx",
+    "amazon.com.tr",
+    "amazon.eg",
+    "amazon.com.be",
+    "amazon.ie",
+    "amazon.co.za"
    ],
    "selectors": [
     "#nile-inline-insights_feature_div",
     "#dpx-insights-desktop"
    ],
    "hide": "element",
-   "what": "\"Top highlights\" AI summary"
+   "what": "\"Top highlights\" AI summary",
+   "label": "Top highlights (AI)"
   },
   {
    "id": "amazon-looking-for",
    "group": "buttons",
    "hosts": [
-    "www.amazon.com"
+    "amazon.com",
+    "amazon.co.uk",
+    "amazon.de",
+    "amazon.fr",
+    "amazon.it",
+    "amazon.es",
+    "amazon.ca",
+    "amazon.com.au",
+    "amazon.co.jp",
+    "amazon.in",
+    "amazon.nl",
+    "amazon.se",
+    "amazon.pl",
+    "amazon.sg",
+    "amazon.ae",
+    "amazon.sa",
+    "amazon.com.br",
+    "amazon.com.mx",
+    "amazon.com.tr",
+    "amazon.eg",
+    "amazon.com.be",
+    "amazon.ie",
+    "amazon.co.za"
    ],
    "selectors": [
     "#nile-inline-btf_feature_div",
     "#nile-inline-btf_feature_div [data-csa-c-content-id='nile-inline-btf']"
    ],
    "hide": "element",
-   "what": "\"Looking for specific info?\" AI box"
+   "what": "\"Looking for specific info?\" AI box",
+   "label": "AI question box"
   },
   {
    "id": "amazon-customers-say",
    "group": "buttons",
    "hosts": [
-    "www.amazon.com"
+    "amazon.com",
+    "amazon.co.uk",
+    "amazon.de",
+    "amazon.fr",
+    "amazon.it",
+    "amazon.es",
+    "amazon.ca",
+    "amazon.com.au",
+    "amazon.co.jp",
+    "amazon.in",
+    "amazon.nl",
+    "amazon.se",
+    "amazon.pl",
+    "amazon.sg",
+    "amazon.ae",
+    "amazon.sa",
+    "amazon.com.br",
+    "amazon.com.mx",
+    "amazon.com.tr",
+    "amazon.eg",
+    "amazon.com.be",
+    "amazon.ie",
+    "amazon.co.za"
    ],
    "selectors": [
     "[data-cel-widget='cr-product-insights-detail-page']",
     "[data-cel-widget='cr-reviews-ai-pills']"
    ],
    "hide": "element",
-   "what": "\"Customers say\" AI review summary and its Summarize pills"
+   "what": "\"Customers say\" AI review summary and its Summarize pills",
+   "label": "Customers say (AI)"
   },
   {
    "id": "amazon-price-history",
    "group": "buttons",
    "hosts": [
-    "www.amazon.com"
+    "amazon.com",
+    "amazon.co.uk",
+    "amazon.de",
+    "amazon.fr",
+    "amazon.it",
+    "amazon.es",
+    "amazon.ca",
+    "amazon.com.au",
+    "amazon.co.jp",
+    "amazon.in",
+    "amazon.nl",
+    "amazon.se",
+    "amazon.pl",
+    "amazon.sg",
+    "amazon.ae",
+    "amazon.sa",
+    "amazon.com.br",
+    "amazon.com.mx",
+    "amazon.com.tr",
+    "amazon.eg",
+    "amazon.com.be",
+    "amazon.ie",
+    "amazon.co.za"
    ],
    "selectors": [
     "#rufus-price-ingress-bb",
@@ -536,19 +811,43 @@
     "[data-csa-c-nile-action-id*='price_history']"
    ],
    "hide": "element",
-   "what": "AI \"Price history\" pill"
+   "what": "AI \"Price history\" pill",
+   "label": "AI price history"
   },
   {
    "id": "amazon-search-page",
    "group": "buttons",
    "hosts": [
-    "www.amazon.com"
+    "amazon.com",
+    "amazon.co.uk",
+    "amazon.de",
+    "amazon.fr",
+    "amazon.it",
+    "amazon.es",
+    "amazon.ca",
+    "amazon.com.au",
+    "amazon.co.jp",
+    "amazon.in",
+    "amazon.nl",
+    "amazon.se",
+    "amazon.pl",
+    "amazon.sg",
+    "amazon.ae",
+    "amazon.sa",
+    "amazon.com.br",
+    "amazon.com.mx",
+    "amazon.com.tr",
+    "amazon.eg",
+    "amazon.com.be",
+    "amazon.ie",
+    "amazon.co.za"
    ],
    "selectors": [
     "#ask_feature_div"
    ],
    "hide": "element",
-   "what": "\"Search this page\" link to the AI box"
+   "what": "\"Search this page\" link to the AI box",
+   "label": "Search this page link"
   },
   {
    "id": "x-grok-nav",
@@ -562,7 +861,8 @@
     "a[href=\"/i/grok\"][role=\"link\"]"
    ],
    "hide": "element",
-   "what": "Grok in the left menu"
+   "what": "Grok in the left menu",
+   "label": "Grok menu item"
   },
   {
    "id": "x-grok-actions",
@@ -573,10 +873,12 @@
    ],
    "selectors": [
     "article button[aria-label=\"Grok actions\"]",
-    "button[aria-label=\"Grok actions\"]"
+    "button[aria-label=\"Grok actions\"]",
+    "article button[aria-label*=\"Grok\" i]:not([data-testid*=\"follow\" i])"
    ],
    "hide": "element",
-   "what": "Grok button on a post"
+   "what": "Grok button on a post",
+   "label": "Grok button"
   },
   {
    "id": "x-grok-drawer",
@@ -590,7 +892,8 @@
     "[data-testid=\"GrokDrawerHeader\"]"
    ],
    "hide": "element",
-   "what": "Grok drawer at the bottom of the page"
+   "what": "Grok drawer at the bottom of the page",
+   "label": "Grok drawer"
   },
   {
    "id": "x-grok-image",
@@ -604,7 +907,8 @@
     "button[aria-label=\"Generate image\"]"
    ],
    "hide": "element",
-   "what": "Grok image button in the post box"
+   "what": "Grok image button in the post box",
+   "label": "Grok image button"
   },
   {
    "id": "x-todays-news",
@@ -617,19 +921,99 @@
     "div:has(> div > [data-testid^=\"news_sidebar_article_QWlUcmVuZDo\"])"
    ],
    "hide": "element",
-   "what": "\"Today's News\" AI-generated headlines"
+   "what": "\"Today's News\" AI-generated headlines",
+   "label": "Today's News (AI)"
   },
   {
    "id": "airbnb-ai-search",
    "group": "buttons",
    "hosts": [
-    "www.airbnb.com"
+    "www.airbnb.com",
+    "airbnb.co.uk",
+    "airbnb.de",
+    "airbnb.fr",
+    "airbnb.es",
+    "airbnb.it",
+    "airbnb.ca",
+    "airbnb.com.au",
+    "airbnb.co.in",
+    "airbnb.nl",
+    "airbnb.pt",
+    "airbnb.se",
+    "airbnb.dk",
+    "airbnb.no",
+    "airbnb.fi",
+    "airbnb.pl",
+    "airbnb.ru",
+    "airbnb.jp",
+    "airbnb.co.kr",
+    "airbnb.com.br",
+    "airbnb.com.mx",
+    "airbnb.com.ar",
+    "airbnb.cl",
+    "airbnb.com.co",
+    "airbnb.com.pe",
+    "airbnb.ch",
+    "airbnb.at",
+    "airbnb.ie",
+    "airbnb.be",
+    "airbnb.cz",
+    "airbnb.gr",
+    "airbnb.hu",
+    "airbnb.co.nz",
+    "airbnb.com.sg",
+    "airbnb.com.hk",
+    "airbnb.com.tw",
+    "airbnb.co.id",
+    "airbnb.com.my",
+    "airbnb.co.th",
+    "airbnb.com.tr",
+    "airbnb.com.ua",
+    "airbnb.com.ec",
+    "airbnb.com.py",
+    "airbnb.com.uy",
+    "airbnb.com.ve",
+    "airbnb.co.cr",
+    "airbnb.com.bz",
+    "airbnb.com.gt",
+    "airbnb.com.hn",
+    "airbnb.com.ni",
+    "airbnb.com.pa",
+    "airbnb.com.sv",
+    "airbnb.is",
+    "airbnb.lt",
+    "airbnb.lv",
+    "airbnb.ee",
+    "airbnb.si",
+    "airbnb.sk",
+    "airbnb.bg",
+    "airbnb.ro",
+    "airbnb.hr",
+    "airbnb.rs",
+    "airbnb.com.mt",
+    "airbnb.lu",
+    "airbnb.com.cy",
+    "airbnb.mt",
+    "airbnb.cat",
+    "airbnb.gy",
+    "airbnb.com.ph",
+    "airbnb.com.vn",
+    "airbnb.ae",
+    "airbnb.com.sa",
+    "airbnb.co.za",
+    "airbnb.com.bo",
+    "airbnb.ba",
+    "airbnb.me",
+    "airbnb.mk",
+    "airbnb.al",
+    "airbnb.com.mk"
    ],
    "selectors": [
     "div:has(> div > #unified-search-microphone-prompt)"
    ],
    "hide": "element",
-   "what": "\"New AI search\" bar at the top"
+   "what": "\"New AI search\" bar at the top",
+   "label": "AI search bar"
   },
   {
    "id": "onemind-chat",
@@ -642,23 +1026,47 @@
     "iframe#onemind-iframe"
    ],
    "hide": "element",
-   "what": "AI assistant chat (1mind)"
+   "what": "AI assistant chat (1mind)",
+   "label": "AI assistant chat"
   },
   {
    "id": "amazon-ask-alexa-heading",
    "group": "buttons",
    "hosts": [
-    "www.amazon.com"
+    "amazon.com",
+    "amazon.co.uk",
+    "amazon.de",
+    "amazon.fr",
+    "amazon.it",
+    "amazon.es",
+    "amazon.ca",
+    "amazon.com.au",
+    "amazon.co.jp",
+    "amazon.in",
+    "amazon.nl",
+    "amazon.se",
+    "amazon.pl",
+    "amazon.sg",
+    "amazon.ae",
+    "amazon.sa",
+    "amazon.com.br",
+    "amazon.com.mx",
+    "amazon.com.tr",
+    "amazon.eg",
+    "amazon.com.be",
+    "amazon.ie",
+    "amazon.co.za"
    ],
    "selectors": [
     "#dpx-nice-widget-container"
    ],
    "text": {
     "sel": "h2, h3, h4, h5, h6, span.a-size-base-plus",
-    "re": "^Ask (Alexa|Rufus)$"
+    "re": "^(Ask (Alexa|Rufus)|(Alexa|Rufus) fragen|Pregunta(r)? a (Alexa|Rufus)|Demander à (Alexa|Rufus)|Demandez à (Alexa|Rufus)|Chiedi a (Alexa|Rufus)|Pergunte (à|a|ao) (Alexa|Rufus)|Vraag (het )?(aan )?(Alexa|Rufus)|Zapytaj (Alexę|Rufusa|Alexa|Rufus)|(Alexa|Rufus)に聞く|(Alexa|Rufus)에게 물어보기|(Alexa|Rufus) से पूछें)$"
    },
    "hide": "element",
-   "what": "\"Ask Alexa\" heading and its question pills"
+   "what": "\"Ask Alexa\" heading and its question pills",
+   "label": "Ask Alexa questions"
   },
   {
    "id": "x-grok-promo",
@@ -673,7 +1081,8 @@
     "re": "grok"
    },
    "hide": "element",
-   "what": "Promotions that mention Grok"
+   "what": "Promotions that mention Grok",
+   "label": "Grok promotion"
   },
   {
    "id": "x-grok-links",
@@ -686,7 +1095,8 @@
     "a[href*=\"/i/grok\"]"
    ],
    "hide": "element",
-   "what": "Grok promo link"
+   "what": "Grok promo link",
+   "label": "Grok link"
   },
   {
    "id": "x-todays-news-heading",
@@ -701,7 +1111,21 @@
     "re": "^Today.s News$"
    },
    "hide": "element",
-   "what": "\"Today's News\" heading"
+   "what": "\"Today's News\" heading",
+   "label": "Today's News heading"
+  },
+  {
+   "id": "walmart-sparky-launcher",
+   "group": "buttons",
+   "hosts": [
+    "www.walmart.com"
+   ],
+   "selectors": [
+    ".sparky-fab-wrapper:has(button[data-testid='sparky-fab-bubble'])"
+   ],
+   "hide": "element",
+   "what": "Sparky AI shopping assistant button (floating, bottom right)",
+   "label": "Sparky AI button"
   }
  ],
  "network": [

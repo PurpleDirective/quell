@@ -178,10 +178,22 @@
   // button, the worst case here is that Quell clicks nothing and falls back to
   // hiding. Deliberately narrow: "purposes" and "partners" were removed because
   // "Reject all purposes" and "Disagree to all partners" are real reject labels.
-  // English-only, and that is fine for a fail-safe guard; it is NOT load-bearing
-  // for correctness anywhere (the Quantcast selector it was written for has been
-  // removed instead).
-  const CONFIGURE_RE = /more options|customi[sz]e|manage (?:my )?(?:choices|settings|preferences)/i;
+  // Fail-safe guard, not load-bearing for correctness anywhere (the Quantcast
+  // selector it was written for has been removed instead). 0.7.7 adds the
+  // other target languages (de es fr it pt nl pl ja ko hi) so a localized
+  // "Customize" / "Manage settings" button is skipped too; a skipped control
+  // costs nothing (Quell hides the banner instead of clicking).
+  const CONFIGURE_RE = new RegExp('more options|customi[sz]e|manage (?:my )?(?:choices|settings|preferences)|'
+    + 'weitere optionen|anpassen|einstellungen|verwalten|pr[äa]ferenzen|'
+    + 'm[aá]s opciones|personalizar|configurar|gestionar|administrar|preferencias|ajustes|'
+    + "plus d.options|personnaliser|param[eé]trer|g[eé]rer|pr[eé]f[eé]rences|param[eè]tres|"
+    + 'altre opzioni|personalizza|gestisci|impostazioni|preferenze|'
+    + 'mais op[cç][oõ]es|gerir|gerenciar|prefer[eê]ncias|defini[cç][oõ]es|configura[cç][oõ]es|'
+    + 'meer opties|aanpassen|beheren|instellingen|voorkeuren|'
+    + 'wi[eę]cej opcji|dostosuj|zarz[aą]dzaj|ustawienia|preferencje|'
+    + 'オプション|詳細|カスタマイズ|設定|管理|'
+    + '옵션|더 보기|맞춤|설정|관리|'
+    + 'अधिक विकल्प|अनुकूलित|प्राथमिकताएं|सेटिंग|प्रबंधित', 'i');
 
   // Never click something the SITE has already hidden. A pre-consented CMP
   // commonly leaves its whole banner in the DOM with the reject button still
@@ -529,11 +541,17 @@
   const sweep = () => {
     let n = 0;
     let present = false;
-    if (G) { if (G.state.tripped) return; G.measure(); }
+    if (G && G.state.tripped) return;
+    // The safety measure walks the page (getComputedStyle per node), so it is
+    // taken only once there is a new banner to act on, and before anything is
+    // marked or hidden by this pass (0.7.7: it used to run on every sweep).
+    let measured = false;
+    const measure = () => { if (!measured) { measured = true; if (G) G.measure(); } };
     for (const sel of SEED) {
       for (const el of document.querySelectorAll(sel)) {
         present = true;
         if (el.dataset.quellSeen !== '1') {
+          measure();
           el.dataset.quellSeen = '1';
           n++;
         }
@@ -547,7 +565,7 @@
       for (const el of found) {
         present = true;
         wallSeen = true;
-        if (el.getAttribute(WALL_MARK) !== '1') { el.setAttribute(WALL_MARK, '1'); n++; }
+        if (el.getAttribute(WALL_MARK) !== '1') { measure(); el.setAttribute(WALL_MARK, '1'); n++; }
       }
     }
     // A banner counted on an earlier pass still gates the unlock: switching

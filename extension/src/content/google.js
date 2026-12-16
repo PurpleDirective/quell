@@ -23,12 +23,20 @@
   // Whole AI-block selectors (the part the Phase 2 pipeline keeps fresh).
   // Kept as an array because each one now has to be composed with the PAA
   // guard below at runtime, depending on the user's per-surface settings.
+  // data-attrid="AIOverview" is Google's own name for the block and does not
+  // change with the page language; the aria-label forms are written out for
+  // each language's label (window.Quell.L, 0.7.7).
+  const L = window.Quell.L;
   const OVERVIEW_SEL = [
     'div[data-attrid="AIOverview" i]',
-    'div[aria-label="AI Overview" i]',
     '.M8OgIe',
     '.YzCcne',
-    '[data-hveid] [aria-label*="AI Overview" i]',
+    // English keeps its contains-match (verified live). A translated label only
+    // matches exactly: as a contains-match, "présentation ia" hid an organic
+    // video titled "Présentation IA générative…" (0.7.7 review).
+    ...L.aiOverview.flatMap((l) => (l === 'ai overview'
+      ? [`div[aria-label="${l}" i]`, `[data-hveid] [aria-label*="${l}" i]`]
+      : [`div[aria-label="${l}" i]`, `[data-hveid] [aria-label="${l}" i]`])),
   ];
 
   // The Gemini selectors target upsell chips/promos in Google's own chrome —
@@ -55,7 +63,11 @@
   const PAA_GUARD = PAA_SEL.map((s) => `:not(${s} *)`).join('');
 
   // Text-resilient pass — anchors on the human-readable label, not class names.
-  const LABELS = ['ai overview', 'ai mode', 'generative ai', 'search with ai'];
+  const LABELS = [...L.aiOverview, ...L.aiMode, ...L.aiOther];
+  // Only the English labels (verified live) may match as a prefix ("AI Overview ·
+  // Learn more"); every translated label must be the element's whole text.
+  const EN_PREFIX = new Set(['ai overview', 'ai mode', 'generative ai', 'search with ai']);
+  const labelHit = (txt, l) => txt === l || (EN_PREFIX.has(l) && txt.startsWith(l));
   const BLOCK_SEL = '#rso > div, #center_col > div, [data-hveid], .MjjYud, .ULSxyf, .hlcw0c';
 
   // Live per-surface state, refreshed by applyState(). Read by sweep() and by
@@ -145,15 +157,15 @@
       // legitimate result, not the AI Mode block). Genuine AI-block labels are
       // never inside an <a>.
       if (el.closest('a')) continue;
-      const txt = (el.getAttribute('aria-label') || el.textContent || '').trim().toLowerCase();
+      const txt = L.norm(el.getAttribute('aria-label') || el.textContent);
       if (!txt || txt.length > 40) continue;
-      if (!LABELS.some((l) => txt === l || txt.startsWith(l))) continue;
+      if (!LABELS.some((l) => labelHit(txt, l))) continue;
 
       // Classify BEFORE hiding. Sitting inside a PAA item wins over the label
       // text: Google labels the clicked answer "AI Overview" too, and that
       // label is exactly why the old single switch could not tell them apart.
       const paa = paaContainer(el);
-      const surface = paa ? 'paa' : (txt.startsWith('ai mode') ? 'aiMode' : 'overview');
+      const surface = paa ? 'paa' : (L.aiMode.some((m) => labelHit(txt, m)) ? 'aiMode' : 'overview');
       if (!surfaces[surface]) continue;
 
       let block = el.closest(BLOCK_SEL) || el.parentElement;
@@ -197,11 +209,17 @@
     };
     for (const a of document.querySelectorAll('a[href*="udm=50"]')) {
       if (a.closest(CHROME_SAFE)) continue;
-      if ((a.textContent || '').trim().toLowerCase() !== 'ai mode') continue;
+      // The address (udm=50) is what says this is AI Mode, in any language; the
+      // length cap keeps a long link that merely carries the parameter.
+      if ((a.textContent || '').trim().length > 40) continue;
       take(a.closest('[role="listitem"], [role="tab"], li') || a, 'AI Mode tab');
     }
-    for (const ta of document.querySelectorAll('textarea[aria-label="Ask anything" i]')) {
-      if (ta.closest(CHROME_SAFE)) continue;
+    // The box is found by its label in the page's language, or, on an AI Mode
+    // page (udm=50), as any text box that is not the search box itself.
+    const onAiMode = new URL(location.href).searchParams.get('udm') === '50';
+    for (const ta of document.querySelectorAll('textarea')) {
+      if (ta.closest(CHROME_SAFE + ', [role="dialog"], [aria-modal="true"], form[action*="feedback" i]') || ta.name === 'q') continue;
+      if (!onAiMode && !L.askAnything.includes(L.norm(ta.getAttribute('aria-label')))) continue;
       let box = ta;
       while (box.parentElement && box.parentElement !== document.body && !box.parentElement.matches(CHROME_SAFE)
         && !box.parentElement.querySelector(CHROME_SAFE + ', a h3, #hdtb, [role="navigation"]')) box = box.parentElement;

@@ -1,0 +1,1061 @@
+{
+  "extName": {
+    "message": "AI ओवरव्यू और कुकी पॉप-अप छिपाएं — Quell"
+  },
+  "extDescription": {
+    "message": "Google के AI ओवरव्यू, AI मोड और Bing Copilot को छिपाता है, असली नतीजे बने रहते हैं। कुकी बैनर और पॉप-अप भी रोकता है। मुफ़्त।"
+  },
+  "actionTitle": {
+    "message": "Quell"
+  },
+  "on": {
+    "message": "चालू"
+  },
+  "off": {
+    "message": "बंद"
+  },
+  "close": {
+    "message": "बंद करें"
+  },
+  "cancel": {
+    "message": "रद्द करें"
+  },
+  "save": {
+    "message": "सहेजें"
+  },
+  "allow": {
+    "message": "अनुमति दें"
+  },
+  "turn_on": {
+    "message": "चालू करें"
+  },
+  "not_now": {
+    "message": "अभी नहीं"
+  },
+  "show_it": {
+    "message": "दिखाएं"
+  },
+  "keep_hidden": {
+    "message": "छिपा रहने दें"
+  },
+  "list_sep": {
+    "message": ", "
+  },
+  "master_switch": {
+    "message": "Quell चालू या बंद"
+  },
+  "since": {
+    "message": "इंस्टॉल के बाद से $P1$ छिपाए गए",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "fr_head_both": {
+    "message": "बस एक बात और।"
+  },
+  "fr_head_ready": {
+    "message": "Quell तैयार है।"
+  },
+  "fr_copy_both": {
+    "message": "Quell पहले से खोज, कुकी बैनर और पॉप-अप को शांत कर रहा है। गुमनाम गिनती भेजकर इसे बेहतर बनाने में मदद करें, या इसे बंद रहने दें।"
+  },
+  "fr_copy_ready": {
+    "message": "यह खोज में AI के जवाब छिपाता है। क्या कुकी बैनर और पॉप-अप भी शांत करने हैं?"
+  },
+  "paused_here": {
+    "message": "यहां रोका गया"
+  },
+  "until_time": {
+    "message": "$P1$ तक",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "until_resume": {
+    "message": "दोबारा शुरू करने तक"
+  },
+  "off_head": {
+    "message": "Quell बंद है।"
+  },
+  "off_sub": {
+    "message": "कहीं भी कुछ नहीं छिपाया जा रहा। चालू करने के लिए चांद पर क्लिक करें।"
+  },
+  "on_head": {
+    "message": "Quell चालू है।"
+  },
+  "on_sub": {
+    "message": "Quell चालू है · $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "norun_head": {
+    "message": "Quell इस पेज पर नहीं चलता।"
+  },
+  "norun_sub": {
+    "message": "यहां छिपाने को कुछ नहीं। $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "hid_things_one": {
+    "message": "इस पेज पर $P1$ चीज़ छिपाई गई।",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "hid_things_other": {
+    "message": "इस पेज पर $P1$ चीज़ें छिपाई गईं।",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "nothing_head": {
+    "message": "इस पेज पर छिपाने को कुछ नहीं।"
+  },
+  "access_notice": {
+    "message": "Google और Bing पर काम करने के लिए Quell को आपकी अनुमति चाहिए।"
+  },
+  "fr_intro": {
+    "message": "**कुकी बैनर** “हम कुकी का उपयोग करते हैं” सूचनाएं छिपाता है और आपकी ओर से “सभी अस्वीकार करें” कह सकता है। **पॉप-अप** न्यूज़लेटर बॉक्स, चैट बबल और “ऐप में खोलें” बैनर छिपाता है। इसी अनुमति से Quell दूसरी साइटों पर AI बटन छिपा सकता है और लिंक से ट्रैकिंग हटा सकता है।"
+  },
+  "share_counts": {
+    "message": "Quell को बेहतर बनाने के लिए गुमनाम उपयोग की गिनती साझा करें"
+  },
+  "whats_sent": {
+    "message": "क्या भेजा जाता है"
+  },
+  "sent_body": {
+    "message": "एक रैंडम इंस्टॉल आईडी, Quell का संस्करण और ब्राउज़र, कौन-से स्विच चालू हैं, हर सुविधा ने कितनी चीज़ें छिपाईं, पॉप-अप कितनी बार खुला और बटन कितनी बार दबे, और त्रुटि संदेश। आपके देखे गए पेज, आपकी खोजें या ब्राउज़िंग इतिहास कभी नहीं।"
+  },
+  "fr_note": {
+    "message": "कोई भी बटन ऊपर का आपका चुनाव सहेज लेता है। चालू करने पर ब्राउज़र एक बार सभी साइटों की अनुमति पूछता है; Quell आपके देखे पेज कभी दर्ज नहीं करता।"
+  },
+  "fr_note_upgrade": {
+    "message": "सहेजें से ऊपर का आपका चुनाव बना रहता है। आप इसे कभी भी Quell की सेटिंग में बदल सकते हैं।"
+  },
+  "fr_not_allowed": {
+    "message": "चालू नहीं हुआ: आपके ब्राउज़र ने अनुमति नहीं दी। आप दोबारा कोशिश कर सकते हैं या छोड़ सकते हैं।"
+  },
+  "usage_counts_short": {
+    "message": "उपयोग की गिनती"
+  },
+  "whats_new": {
+    "message": "नया क्या है"
+  },
+  "wn_note": {
+    "message": "सूची की चीज़ें आपके चालू करने तक बंद रहती हैं। इसके लिए ब्राउज़र एक बार सभी साइटों की अनुमति पूछता है।"
+  },
+  "wn_look": {
+    "message": "नया रूप।"
+  },
+  "wn_cp": {
+    "message": "कुकी बैनर और पॉप-अप, साइन-अप और लॉग-इन के संकेत सहित।"
+  },
+  "wn_signup": {
+    "message": "साइन-अप और लॉग-इन के संकेत छिपाए जा सकते हैं।"
+  },
+  "wn_aiweb": {
+    "message": "दूसरी वेबसाइटों पर AI बटन और चैट असिस्टेंट।"
+  },
+  "wn_links": {
+    "message": "लिंक से ट्रैकिंग हटाई गई।"
+  },
+  "wn_name_cookies": {
+    "message": "कुकी बैनर"
+  },
+  "wn_name_popups": {
+    "message": "पॉप-अप"
+  },
+  "wn_name_aiweb": {
+    "message": "वेबसाइटों पर AI"
+  },
+  "wn_name_links": {
+    "message": "लिंक की सफ़ाई"
+  },
+  "wn_sum": {
+    "message": "चालू होगा: $P1$।",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "nr_title": {
+    "message": "$P1$ में नया क्या है",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "nr_fine": {
+    "message": "आपकी सेटिंग हर वेबसाइट पर दिखती हैं।"
+  },
+  "rn_1": {
+    "message": "खोज: Bing News में AI मोड टैब छिपाता है।"
+  },
+  "rn_2": {
+    "message": "पॉप-अप: IMDb का साइन-इन संकेत और Walmart के भाषा पॉप-अप छिपाता है।"
+  },
+  "rn_3": {
+    "message": "वेबसाइटों पर AI: और देशों के Amazon, Kayak और Airbnb, साथ में Walmart का Sparky बटन।"
+  },
+  "rn_4": {
+    "message": "अब 11 भाषाओं में, आपकी खोज की भाषा में AI जवाब पहचानता है और भारी पेजों पर हल्का चलता है।"
+  },
+  "hidden_here_aria": {
+    "message": "इस पेज पर छिपा हुआ"
+  },
+  "peek": {
+    "message": "झलक"
+  },
+  "undo": {
+    "message": "वापस करें"
+  },
+  "hide_again": {
+    "message": "फिर छिपाएं"
+  },
+  "peek_aria": {
+    "message": "$P1$ की झलक",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "undo_aria": {
+    "message": "छिपाना वापस करें: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "hide_again_aria": {
+    "message": "फिर छिपाएं: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "restored_here": {
+    "message": "इस पेज पर वापस दिखाया गया"
+  },
+  "show_fewer": {
+    "message": "कम दिखाएं"
+  },
+  "show_more": {
+    "message": "$P1$ और दिखाएं",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "peek_default": {
+    "message": "पेज पर कुछ सेकंड के लिए दिख रहा है।"
+  },
+  "det_hidden_page": {
+    "message": "इस पेज पर छिपा"
+  },
+  "det_hidden": {
+    "message": "छिपा"
+  },
+  "det_rejected": {
+    "message": "आपके लिए अस्वीकार किया"
+  },
+  "det_engine_hidden": {
+    "message": "$P1$ · छिपा",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "site_more": {
+    "message": "इस साइट के लिए और"
+  },
+  "site_choose": {
+    "message": "सुविधा के अनुसार चुनें"
+  },
+  "site_broken": {
+    "message": "यह साइट खराब दिखती है"
+  },
+  "pause_here": {
+    "message": "यहां रोकें"
+  },
+  "pause_for": {
+    "message": "के लिए"
+  },
+  "pause_hour": {
+    "message": "1 घंटा"
+  },
+  "pause_today": {
+    "message": "आज"
+  },
+  "pause_always": {
+    "message": "हमेशा"
+  },
+  "resume_site": {
+    "message": "इस साइट पर फिर शुरू करें"
+  },
+  "keep_ai_site": {
+    "message": "इस साइट पर AI रखें"
+  },
+  "allow_cookies_here": {
+    "message": "यहां कुकी बैनर की अनुमति दें"
+  },
+  "allow_popups_here": {
+    "message": "यहां पॉप-अप की अनुमति दें"
+  },
+  "feat_aria": {
+    "message": "Quell क्या करता है"
+  },
+  "row_search": {
+    "message": "खोज"
+  },
+  "row_cookies": {
+    "message": "कुकी बैनर"
+  },
+  "row_popups": {
+    "message": "पॉप-अप"
+  },
+  "row_links": {
+    "message": "लिंक से ट्रैकिंग हटाएं"
+  },
+  "row_aiweb": {
+    "message": "वेबसाइटों पर AI"
+  },
+  "status_off": {
+    "message": "Quell बंद है"
+  },
+  "row_off_search": {
+    "message": "खोज में AI के जवाब छिपाता है"
+  },
+  "row_off_cookie": {
+    "message": "कुकी सूचनाएं छिपाता है"
+  },
+  "row_off_popup": {
+    "message": "साइन-अप और चैट पॉप-अप छिपाता है"
+  },
+  "on_search_pages": {
+    "message": "खोज पेजों पर चालू"
+  },
+  "on_other_pages": {
+    "message": "दूसरे पेजों पर चालू"
+  },
+  "watching": {
+    "message": "नज़र रखी जा रही है। यहां छिपाने को कुछ नहीं"
+  },
+  "banners_hid_one": {
+    "message": "$P1$ बैनर छिपाया",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "banners_hid_other": {
+    "message": "$P1$ बैनर छिपाए",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "banners_rejected_one": {
+    "message": "$P1$ बैनर अस्वीकार किया",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "banners_rejected_other": {
+    "message": "$P1$ बैनर अस्वीकार किए",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "hid_here": {
+    "message": "यहां $P1$ छिपाए",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "aiweb_off": {
+    "message": "वेबसाइटों पर AI बटन छिपाता है"
+  },
+  "scripts_blocked_one": {
+    "message": "$P1$ AI स्क्रिप्ट रोकी",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "scripts_blocked_other": {
+    "message": "$P1$ AI स्क्रिप्ट रोकीं",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "aiweb_need_access": {
+    "message": "बटन के लिए सभी साइटों की अनुमति चाहिए"
+  },
+  "links_off": {
+    "message": "लिंक से ट्रैकर हटाता है"
+  },
+  "links_cleaned_one": {
+    "message": "यहां $P1$ लिंक साफ़ किया",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "links_cleaned_other": {
+    "message": "यहां $P1$ लिंक साफ़ किए",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "links_watching": {
+    "message": "नज़र रखी जा रही है। यहां साफ़ करने को कुछ नहीं"
+  },
+  "prompts_closed_one": {
+    "message": "$P1$ साइन-अप संकेत बंद किया",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "prompts_closed_other": {
+    "message": "$P1$ साइन-अप संकेत बंद किए",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "search_options": {
+    "message": "खोज के विकल्प"
+  },
+  "cookie_options": {
+    "message": "कुकी बैनर के विकल्प"
+  },
+  "popup_options": {
+    "message": "पॉप-अप के विकल्प"
+  },
+  "link_options": {
+    "message": "लिंक के विकल्प"
+  },
+  "aiweb_options": {
+    "message": "वेबसाइटों पर AI के विकल्प"
+  },
+  "google_handling": {
+    "message": "Quell Google को कैसे संभालता है"
+  },
+  "mode_hide": {
+    "message": "AI छिपाएं"
+  },
+  "mode_classic": {
+    "message": "क्लासिक नतीजे"
+  },
+  "mode_leave": {
+    "message": "रहने दें"
+  },
+  "hint_cleanweb": {
+    "message": "Google की सादी लिंक सूची, बिल्कुल बिना AI के। सबसे भरोसेमंद विकल्प।"
+  },
+  "hint_leave": {
+    "message": "Quell Google को वैसा ही रहने देता है जैसा Google उसे परोसता है।"
+  },
+  "s_overview": {
+    "message": "नतीजों के ऊपर AI ओवरव्यू"
+  },
+  "s_aimode": {
+    "message": "AI मोड"
+  },
+  "s_paa": {
+    "message": "“लोग यह भी पूछते हैं” में आपके खोले जवाब"
+  },
+  "paa_kept": {
+    "message": "बने रहेंगे। आपने खुद खोले हैं"
+  },
+  "paa_hidden": {
+    "message": "ये भी छिपे"
+  },
+  "s_gemini": {
+    "message": "Gemini के बटन और प्रचार"
+  },
+  "bing_copilot": {
+    "message": "Bing Copilot"
+  },
+  "bing_copilot_d": {
+    "message": "पैनल, बटन और सुझाव"
+  },
+  "other_engines": {
+    "message": "DuckDuckGo, Brave और Yahoo"
+  },
+  "other_engines_d": {
+    "message": "इन तीन साइटों की अनुमति ब्राउज़र से मांगता है"
+  },
+  "mode_source": {
+    "message": "स्रोत पर बंद"
+  },
+  "mode_hide_it": {
+    "message": "छिपाएं"
+  },
+  "reject_label": {
+    "message": "मेरी ओर से “सभी अस्वीकार करें” कहें"
+  },
+  "reject_d": {
+    "message": "सिर्फ़ बैनर छिपाने के बजाय। साइट के सहमति टूल को लोड होने देता है ताकि वह जवाब दे सके।"
+  },
+  "p_news": {
+    "message": "न्यूज़लेटर साइन-अप"
+  },
+  "p_chat": {
+    "message": "चैट विजेट"
+  },
+  "p_app": {
+    "message": "“ऐप में खोलें” बैनर"
+  },
+  "p_signup": {
+    "message": "साइन-अप और लॉग-इन के संकेत"
+  },
+  "link_warn": {
+    "message": "कोई साइट एफ़िलिएट कोड बदले तो चेतावनी दें"
+  },
+  "link_warn_d": {
+    "message": "सिर्फ़ चेतावनी देता है। Quell एफ़िलिएट कोड कभी नहीं बदलता"
+  },
+  "aiweb_access": {
+    "message": "बटन और पैनल छिपाने के लिए सभी साइटों की अनुमति चाहिए"
+  },
+  "aiweb_access_d": {
+    "message": "ब्राउज़र एक बार पूछता है। कुछ भी उपयोग न करे तो Quell इसे लौटा देता है।"
+  },
+  "aiweb_buttons": {
+    "message": "AI बटन और पैनल"
+  },
+  "aiweb_buttons_d": {
+    "message": "डॉक्स और दुकानों जैसी साइटों पर “Ask AI” बटन"
+  },
+  "aiweb_chat": {
+    "message": "AI चैट असिस्टेंट"
+  },
+  "aiweb_chat_d": {
+    "message": "ऐसे चैट विजेट जिनका उत्पाद ही AI एजेंट है"
+  },
+  "aiweb_support": {
+    "message": "AI वाली सपोर्ट चैट"
+  },
+  "aiweb_support_d": {
+    "message": "किसी साइट की सपोर्ट चैट हटा सकता है"
+  },
+  "aiweb_replay": {
+    "message": "AI सत्र रिकॉर्डिंग"
+  },
+  "aiweb_replay_d": {
+    "message": "आपकी विज़िट दोहराने वाले टूल रोकता है"
+  },
+  "settings_aria": {
+    "message": "सेटिंग"
+  },
+  "more_aria": {
+    "message": "और"
+  },
+  "quell_links_aria": {
+    "message": "Quell के लिंक"
+  },
+  "usage_counts": {
+    "message": "गुमनाम उपयोग की गिनती"
+  },
+  "usage_counts_d": {
+    "message": "सिर्फ़ गिनती, Quell को बेहतर बनाने के लिए। आपके देखे पेज कभी नहीं।"
+  },
+  "feedback": {
+    "message": "प्रतिक्रिया"
+  },
+  "privacy": {
+    "message": "निजता"
+  },
+  "by_pd": {
+    "message": "Purple Directive की ओर से"
+  },
+  "rate": {
+    "message": "रेट करें"
+  },
+  "sponsor": {
+    "message": "प्रायोजित करें"
+  },
+  "donate": {
+    "message": "दान करें"
+  },
+  "err_list_full": {
+    "message": "साइटों की वह सूची भर गई है। पहले कोई ऐसी साइट हटाएं जिसकी अब ज़रूरत नहीं।"
+  },
+  "err_save": {
+    "message": "यह बदलाव सहेजा नहीं जा सका। एक मिनट बाद फिर कोशिश करें।"
+  },
+  "info_gave_back_search": {
+    "message": "Quell ने सभी साइटों की अपनी अनुमति लौटा दी। अब यह सिर्फ़ खोज पेजों पर चलता है।"
+  },
+  "info_gave_back_engines": {
+    "message": "Quell ने सभी साइटों की अपनी अनुमति लौटा दी। Google, Bing, DuckDuckGo, Brave और Yahoo की अनुमति बनी रहती है।"
+  },
+  "info_gave_back_engines_off": {
+    "message": "Quell ने सभी साइटों की अपनी अनुमति लौटा दी। DuckDuckGo, Brave और Yahoo उसका उपयोग कर रहे थे — सिर्फ़ इन तीन को अनुमति देने के लिए इन्हें फिर चालू करें।"
+  },
+  "cf_off_t": {
+    "message": "Quell बंद करें?"
+  },
+  "cf_off_b": {
+    "message": "AI के जवाब, कुकी बैनर और पॉप-अप हर साइट पर फिर दिखेंगे, जब तक आप इसे दोबारा चालू न करें।"
+  },
+  "cf_off_yes": {
+    "message": "बंद करें"
+  },
+  "cf_off_no": {
+    "message": "Quell चालू रखें"
+  },
+  "cf_ai_t": {
+    "message": "खोज में AI फिर दिखाएं?"
+  },
+  "cf_ai_b": {
+    "message": "Google, Bing और आपके चालू किए दूसरे सर्च इंजन अपने AI जवाब हमेशा की तरह दिखाएंगे।"
+  },
+  "cf_google_t": {
+    "message": "Google के AI को रहने दें?"
+  },
+  "cf_google_b": {
+    "message": "Google पर AI ओवरव्यू और AI मोड फिर दिखेंगे।"
+  },
+  "cf_overview_t": {
+    "message": "AI ओवरव्यू फिर दिखाएं?"
+  },
+  "cf_aimode_t": {
+    "message": "AI मोड फिर दिखाएं?"
+  },
+  "cf_paa_t": {
+    "message": "“लोग यह भी पूछते हैं” के जवाब फिर दिखाएं?"
+  },
+  "cf_gemini_t": {
+    "message": "Gemini के बटन और प्रचार फिर दिखाएं?"
+  },
+  "cf_surface_one_b": {
+    "message": "Google इसे हमेशा की तरह दिखाएगा। आप इसे कभी भी फिर छिपा सकते हैं।"
+  },
+  "cf_surface_many_b": {
+    "message": "Google इन्हें हमेशा की तरह दिखाएगा। आप इन्हें कभी भी फिर छिपा सकते हैं।"
+  },
+  "cf_bing_t": {
+    "message": "Bing Copilot फिर दिखाएं?"
+  },
+  "cf_bing_b": {
+    "message": "Bing का Copilot पैनल, बटन और सुझाव वापस आ जाएंगे।"
+  },
+  "cf_engine_t": {
+    "message": "इस सर्च इंजन के AI को रहने दें?"
+  },
+  "cf_engine_b": {
+    "message": "इसके AI जवाब फिर दिखेंगे।"
+  },
+  "cf_siteai_t": {
+    "message": "$P1$ पर AI रखें?",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "cf_siteai_b": {
+    "message": "Quell इस साइट के AI जवाबों को नहीं छेड़ेगा। Quell का बाकी सब काम करता रहेगा।"
+  },
+  "cf_siteai_yes": {
+    "message": "यहां AI रखें"
+  },
+  "report_title": {
+    "message": "बताएं कि यह साइट खराब दिखती है?"
+  },
+  "report_intro": {
+    "message": "Quell ठीक यही Purple Directive को भेजेगा, और कुछ नहीं:"
+  },
+  "report_fine1": {
+    "message": "कोई पेज पता नहीं, कोई पेज सामग्री नहीं, कोई पहचानकर्ता नहीं। हर वेब अनुरोध की तरह यह आपके IP पते से हमारे सर्वर तक पहुंचता है; सर्वर इसे न दर्ज करता है, न रखता है।"
+  },
+  "report_fine2": {
+    "message": "अभी ठीक करना है? यहां रोकें या ~~सुविधा के अनुसार चुनें~~ के स्विच इस्तेमाल करें।"
+  },
+  "report_send": {
+    "message": "रिपोर्ट भेजें"
+  },
+  "rep_err_400": {
+    "message": "Quell इस पते की रिपोर्ट नहीं कर सकता — यह सार्वजनिक वेबसाइट जैसा नहीं दिखता।"
+  },
+  "rep_err_429": {
+    "message": "अभी यहां से बहुत ज़्यादा रिपोर्ट आईं। एक मिनट बाद फिर कोशिश करें।"
+  },
+  "rep_err_403": {
+    "message": "Quell की यह प्रति रिपोर्ट नहीं भेज सकती (सिर्फ़ स्टोर वाले संस्करण भेज सकते हैं)।"
+  },
+  "rep_err_unknown": {
+    "message": "अभी भेजा नहीं जा सका। कृपया बाद में फिर कोशिश करें।"
+  },
+  "rep_declined": {
+    "message": "नहीं भेजा — Firefox की अनुमति अस्वीकार हुई।"
+  },
+  "rep_sending": {
+    "message": "भेजा जा रहा है…"
+  },
+  "rep_sent": {
+    "message": "भेज दिया। धन्यवाद — रिपोर्ट साप्ताहिक नियम अपडेट में शामिल होती हैं।"
+  },
+  "aff_notice": {
+    "message": "इस पेज ने अभी अपना एफ़िलिएट कोड बदला है। Quell ने कुछ नहीं बदला।"
+  },
+  "aff_learn_more": {
+    "message": "और जानें"
+  },
+  "aff_dismiss": {
+    "message": "बंद करें"
+  },
+  "welcome_title": {
+    "message": "Quell में आपका स्वागत है"
+  },
+  "welcome_lead": {
+    "message": "यह उन AI जवाबों को छिपाता है जो आपने नहीं मांगे, और बाकी सब कुछ वैसा ही रहने देता है।"
+  },
+  "welcome_access": {
+    "message": "आपके ब्राउज़र ने अभी Quell को Google और Bing पर काम करने नहीं दिया है।"
+  },
+  "welcome_allow": {
+    "message": "Google और Bing पर अनुमति दें"
+  },
+  "welcome_links_h": {
+    "message": "लिंक"
+  },
+  "welcome_search_p": {
+    "message": "Google नतीजों के ऊपर का AI ओवरव्यू, AI मोड, Gemini और Bing Copilot छिपाता है। “लोग यह भी पूछते हैं” में जो जवाब आप खुद खोलते हैं, वे बने रहते हैं। DuckDuckGo, Brave और Yahoo बस एक स्विच दूर हैं।"
+  },
+  "welcome_cookies_p": {
+    "message": "“हम कुकी का उपयोग करते हैं” सूचनाएं छिपाता है, और जहां साइट ऐसा सहमति टूल इस्तेमाल करे जिसे Quell जानता है, वहां आपकी ओर से “सभी अस्वीकार करें” कहता है।"
+  },
+  "welcome_popups_p": {
+    "message": "न्यूज़लेटर साइन-अप बॉक्स, चैट बबल और “ऐप में खोलें” बैनर, और वे “पढ़ना जारी रखने के लिए साइन अप या लॉग इन करें” बॉक्स जो ऐसे पेज को ढकते हैं जिसका टेक्स्ट पहले से मौजूद है।"
+  },
+  "welcome_links_p": {
+    "message": "लिंक से ट्रैकिंग कोड (utm_, fbclid, gclid और ऐसे ही) हटाता है, और Google या Bing के नतीजे को सीधे उसकी साइट पर भेजता है। एफ़िलिएट कोड को कभी नहीं छुआ जाता। एक वैकल्पिक चेतावनी बताती है कि कोई शॉपिंग पेज अपना एफ़िलिएट कोड बदल दे।"
+  },
+  "welcome_fr_h": {
+    "message": "कुकी बैनर, पॉप-अप और लिंक की सफ़ाई चालू करें?"
+  },
+  "welcome_fr_h_upgrade": {
+    "message": "बस एक बात और"
+  },
+  "welcome_fr_p": {
+    "message": "इनके लिए सभी साइटों की अनुमति चाहिए। इसी अनुमति से Quell दूसरी साइटों पर AI बटन छिपा सकता है और लिंक से ट्रैकिंग हटा सकता है। ब्राउज़र एक बार पूछता है। Quell आपके देखे पेज कभी दर्ज नहीं करता, और कुछ उपयोग न करे तो अनुमति लौटा देता है।"
+  },
+  "welcome_note": {
+    "message": "कोई भी बटन ऊपर का आपका चुनाव सहेज लेता है।"
+  },
+  "welcome_note_upgrade": {
+    "message": "सहेजें से ऊपर का आपका चुनाव बना रहता है। आप इसे कभी भी टूलबार के आइकन से बदल सकते हैं।"
+  },
+  "welcome_saved": {
+    "message": "सहेज लिया। इन सबको आप टूलबार के आइकन से बदल सकते हैं।"
+  },
+  "welcome_pin_h": {
+    "message": "Quell को अपने टूलबार पर पिन करें"
+  },
+  "welcome_pin_p": {
+    "message": "पज़ल-पीस वाला मेनू खोलें, फिर अर्धचंद्र को पिन करें। हर स्विच तुरंत काम करता है। कोई साइट गड़बड़ दिखे तो उसी जगह से उस साइट के लिए Quell को रोक दें।"
+  },
+  "welcome_never": {
+    "message": "Quell कभी क्या नहीं करेगा"
+  },
+  "welcome_never_1": {
+    "message": "असली खोज नतीजा छिपाना। हर रिलीज़ इसी पर परखी जाती है।"
+  },
+  "welcome_never_2": {
+    "message": "आपके देखे पेज दर्ज करना। Quell आपके डिवाइस पर चलता है। गुमनाम उपयोग की गिनती तभी भेजी जाती है जब आप अनुमति दें, और उसमें पेज, खोजें या इतिहास कभी नहीं होते।"
+  },
+  "welcome_never_3": {
+    "message": "डेटा बेचना या साझा करना, या Quell को ठीक करने और बेहतर बनाने के अलावा किसी और काम में लेना।"
+  },
+  "welcome_never_4": {
+    "message": "ऐसी अनुमति थामे रखना जिसका वह उपयोग नहीं कर रहा। जब किसी स्विच को सभी साइटों की अनुमति नहीं चाहिए (कुकी बैनर, पॉप-अप, लिंक की सफ़ाई, वेबसाइटों पर AI बटन, और DuckDuckGo, Brave, Yahoo इंजन), तो Quell उसे लौटा देता है।"
+  },
+  "welcome_sync": {
+    "message": "आपकी सेटिंग बुकमार्क की तरह आपके अपने ब्राउज़र खाते से सिंक होती हैं।"
+  },
+  "welcome_sync_opera": {
+    "message": "आपकी सेटिंग इसी ब्राउज़र में सहेजी जाती हैं।"
+  },
+  "welcome_never_fine": {
+    "message": "आपकी अनुमति वाली उपयोग की गिनती के अलावा, Quell सिर्फ़ “यह साइट खराब दिखती है” रिपोर्ट भेजता है जिसे आप खुद भेजना चुनते हैं: सिर्फ़ साइट का डोमेन और Quell का संस्करण, जो भेजने से पहले आपको दिखाया जाता है।"
+  },
+  "welcome_privacy": {
+    "message": "निजता नीति"
+  },
+  "welcome_sponsor": {
+    "message": "GitHub पर प्रायोजित करें"
+  },
+  "welcome_donate": {
+    "message": "कार्ड से दान करें"
+  },
+  "welcome_free": {
+    "message": "मुफ़्त और ओपन सोर्स · Purple Directive"
+  },
+  "lbl_ai_feature": {
+    "message": "AI सुविधा"
+  },
+  "lbl_copilot": {
+    "message": "Copilot"
+  },
+  "lbl_cookie_banner": {
+    "message": "कुकी बैनर"
+  },
+  "lbl_chat_widget": {
+    "message": "चैट विजेट"
+  },
+  "lbl_pop_up": {
+    "message": "पॉप-अप"
+  },
+  "lbl_sign_up_prompt": {
+    "message": "साइन-अप संकेत"
+  },
+  "lbl_ai_answer": {
+    "message": "AI जवाब"
+  },
+  "lbl_search_bar_sparkle": {
+    "message": "खोज बार की चमक"
+  },
+  "lbl_ai_chip": {
+    "message": "AI चिप"
+  },
+  "lbl_ask_tab": {
+    "message": "पूछें टैब"
+  },
+  "lbl_ai_overview": {
+    "message": "AI ओवरव्यू"
+  },
+  "lbl_ai_mode": {
+    "message": "AI मोड"
+  },
+  "lbl_ai_mode_tab": {
+    "message": "AI मोड टैब"
+  },
+  "lbl_ai_mode_follow_up_box": {
+    "message": "AI मोड का फ़ॉलो-अप बॉक्स"
+  },
+  "lbl_people_also_ask_answer": {
+    "message": "“लोग यह भी पूछते हैं” का जवाब"
+  },
+  "lbl_gemini_promo": {
+    "message": "Gemini प्रचार"
+  },
+  "lbl_ai_assist_menu_item": {
+    "message": "मेनू में AI असिस्ट"
+  },
+  "lbl_ai_assistant_link": {
+    "message": "AI असिस्टेंट लिंक"
+  },
+  "lbl_ai_ask_bar": {
+    "message": "AI प्रश्न बार"
+  },
+  "lbl_ai_assistant_chat": {
+    "message": "AI असिस्टेंट चैट"
+  },
+  "lbl_ai_chat_bar": {
+    "message": "AI चैट बार"
+  },
+  "lbl_ai_chatbot_box": {
+    "message": "AI चैटबॉट बॉक्स"
+  },
+  "lbl_ai_gift_assistant": {
+    "message": "AI उपहार असिस्टेंट"
+  },
+  "lbl_ai_price_history": {
+    "message": "AI कीमत इतिहास"
+  },
+  "lbl_ai_question_box": {
+    "message": "AI प्रश्न बॉक्स"
+  },
+  "lbl_ai_question_pills": {
+    "message": "AI प्रश्न सुझाव"
+  },
+  "lbl_ai_search_bar": {
+    "message": "AI खोज बार"
+  },
+  "lbl_ai_summary_button": {
+    "message": "AI सारांश बटन"
+  },
+  "lbl_ai_video_summary": {
+    "message": "AI वीडियो सारांश"
+  },
+  "lbl_agentforce_ai_chat": {
+    "message": "Agentforce AI चैट"
+  },
+  "lbl_ask_ai_button": {
+    "message": "“Ask AI” बटन"
+  },
+  "lbl_ask_ai_buttons": {
+    "message": "“Ask AI” बटन (कई)"
+  },
+  "lbl_ask_alexa_questions": {
+    "message": "Alexa से सवाल"
+  },
+  "lbl_ask_gordon_button": {
+    "message": "“Ask Gordon” बटन"
+  },
+  "lbl_ask_learn_button": {
+    "message": "“Ask Learn” बटन"
+  },
+  "lbl_ask_mongodb_ai_button": {
+    "message": "“Ask MongoDB AI” बटन"
+  },
+  "lbl_ask_youtube_button": {
+    "message": "“Ask YouTube” बटन"
+  },
+  "lbl_ask_youtube_filter": {
+    "message": "“Ask YouTube” फ़िल्टर"
+  },
+  "lbl_ask_assistant_button": {
+    "message": "असिस्टेंट बटन"
+  },
+  "lbl_ask_button": {
+    "message": "“Ask” बटन"
+  },
+  "lbl_ask_button_on_the_player": {
+    "message": "प्लेयर पर “Ask” बटन"
+  },
+  "lbl_ask_questions_section": {
+    "message": "सवाल पूछें सेक्शन"
+  },
+  "lbl_chatbase_ai_chat": {
+    "message": "Chatbase AI चैट"
+  },
+  "lbl_customers_say_ai": {
+    "message": "ग्राहक कहते हैं (AI)"
+  },
+  "lbl_forethought_ai_chat": {
+    "message": "Forethought AI चैट"
+  },
+  "lbl_gorgias_chat": {
+    "message": "Gorgias चैट"
+  },
+  "lbl_grok_button": {
+    "message": "Grok बटन"
+  },
+  "lbl_grok_drawer": {
+    "message": "Grok पैनल"
+  },
+  "lbl_grok_image_button": {
+    "message": "Grok इमेज बटन"
+  },
+  "lbl_grok_link": {
+    "message": "Grok लिंक"
+  },
+  "lbl_grok_menu_item": {
+    "message": "मेनू में Grok"
+  },
+  "lbl_grok_promotion": {
+    "message": "Grok प्रचार"
+  },
+  "lbl_hubspot_chatbot": {
+    "message": "HubSpot चैटबॉट"
+  },
+  "lbl_intercom_ai_chat": {
+    "message": "Intercom AI चैट"
+  },
+  "lbl_landbot_ai_chat": {
+    "message": "Landbot AI चैट"
+  },
+  "lbl_livechat_ai_chat": {
+    "message": "LiveChat AI चैट"
+  },
+  "lbl_meta_ai_link": {
+    "message": "Meta AI लिंक"
+  },
+  "lbl_qualified_ai_chat": {
+    "message": "Qualified AI चैट"
+  },
+  "lbl_rufus_button": {
+    "message": "Rufus बटन"
+  },
+  "lbl_rufus_panel": {
+    "message": "Rufus पैनल"
+  },
+  "lbl_search_this_page_link": {
+    "message": "“इस पेज में खोजें” लिंक"
+  },
+  "lbl_sparky_ai_button": {
+    "message": "Sparky AI बटन"
+  },
+  "lbl_today_s_news_ai": {
+    "message": "आज की खबरें (AI)"
+  },
+  "lbl_today_s_news_heading": {
+    "message": "“आज की खबरें” शीर्षक"
+  },
+  "lbl_top_highlights_ai": {
+    "message": "मुख्य बातें (AI)"
+  },
+  "lbl_yellow_ai_chat": {
+    "message": "Yellow.ai चैट"
+  },
+  "lbl_zendesk_ai_chat": {
+    "message": "Zendesk AI चैट"
+  }
+}

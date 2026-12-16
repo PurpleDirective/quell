@@ -27,7 +27,9 @@
   // on the strength of where Bing puts its chrome. #b_results is the organic
   // boundary; nothing Quell hides may live inside it, and the cheapest way to
   // guarantee that is to never write a Bing selector without the guard.
-  const GUARD = ':not(#b_results *)';
+  // Bing News (/news/search, 0.7.6) has no #b_results: its stories are
+  // .news-card items inside #algocore, so that is the boundary there.
+  const GUARD = ':not(#b_results *):not(#algocore *)';
   const BASE_SEL = [
     '#b_sydConvCont',
     '.b_sydConvVisible',
@@ -48,6 +50,15 @@
     // A tab read by its words (Bing News: an "AI MODE" tab); see markTabs().
     '[data-quell-bing-tab="1"]',
   ].map((s) => s + GUARD);
+  // On Bing News only the header tab goes. Stories may sit outside #algocore
+  // (strips, the rail, content added on scroll), and a story about Copilot
+  // links to copilot.microsoft.com, so the broad selectors never run there.
+  const NEWS_SEL = [
+    '#b_header .b_scopebar a[href*="/copilotsearch" i]',
+    '#b_header [data-quell-bing-tab="1"]',
+  ].map((s) => s + GUARD);
+  const IS_NEWS = /^\/news\//i.test(location.pathname);
+  if (IS_NEWS) BASE_SEL.splice(0, BASE_SEL.length, ...NEWS_SEL);
 
   function blockSelectors() {
     return BASE_SEL;
@@ -65,8 +76,8 @@
   // nothing shifts.
   function markTabs() {
     for (const a of document.querySelectorAll('#b_header a, #b_header [role="tab"], .b_scopebar a, nav a, [role="tablist"] > *')) {
-      if (a.closest('#b_results') || a.hasAttribute('data-quell-bing-tab')) continue;
-      if (!/^\s*AI\s*Mode\s*$/i.test(a.textContent || '')) continue;
+      if (a.closest('#b_results, #algocore') || a.hasAttribute('data-quell-bing-tab')) continue;
+      if (!window.Quell.L.aiMode.includes(window.Quell.L.norm(a.textContent))) continue;
       const li = a.parentElement && a.parentElement.tagName === 'LI' && a.parentElement.children.length === 1 ? a.parentElement : null;
       (li || a).setAttribute('data-quell-bing-tab', '1');
     }
@@ -87,7 +98,7 @@
     const E = window.QuellSettings.emptied;
     E.recheckCollapsed('bing', (n) => n.dataset.quellSeen === '1');
     for (const el of document.querySelectorAll(sel)) {
-      const w = E.emptyAncestor(el, { safe: '#b_results, #b_content, #b_header form, #sb_form' });
+      const w = E.emptyAncestor(el, { safe: '#b_results, #algocore, #b_content, #b_header form, #sb_form' });
       if (w) E.collapse(w, 'Copilot', 'bing');
     }
     window.Quell.report(hidden);

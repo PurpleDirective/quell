@@ -68,9 +68,20 @@ await gpage.reload();
 await gpage.waitForTimeout(1000);
 
 // The toolbar popup, exactly as it opens over the Google tab (360 x 560).
-async function popupShot(act) {
+async function popupShot(act, lang) {
   const p = await ctx.newPage();
   await p.setViewportSize({ width: 360, height: 560 });
+  if (lang) {
+    // The popup in another language: Chrome picks _locales from the browser's UI
+    // language, which headless Chromium cannot switch per page, so getMessage reads
+    // the real _locales/<lang>/messages.json the way Chrome does (English fallback).
+    const msgs = (l) => { try { return JSON.parse(readFileSync(path.join(EXT, '_locales', l, 'messages.json'), 'utf8')); } catch (_) { return {}; } };
+    await p.addInitScript({ content: readFileSync(path.join(HERE, '..', 'tools', 'popup-preview', 'i18n-fake.js'), 'utf8') });
+    await p.addInitScript(([l, own, en]) => {
+      const f = window.__makeFakeI18n(l, (x) => (x === l ? own : en));
+      chrome.i18n.getMessage = f.getMessage; chrome.i18n.getUILanguage = f.getUILanguage;
+    }, [lang, msgs(lang), msgs('en')]);
+  }
   await p.addInitScript(() => {
     const orig = chrome.tabs.query.bind(chrome.tabs);
     chrome.tabs.query = async (q) => {
@@ -99,7 +110,15 @@ await gpage.reload();
 await gpage.waitForTimeout(800);
 const popPaused = await popupShot();
 await set(base);
+await gpage.reload();
+await gpage.waitForTimeout(1000);
+// The same popup over the same Google tab, in four of its eleven languages.
+const LANGS = [['de', 'Deutsch'], ['es', 'Español'], ['ja', '日本語'], ['fr', 'Français']];
+const popLangs = [];
+for (const [l, name] of LANGS) popLangs.push({ ...(await popupShot(null, l)), name });
 await gpage.close();
+// (A YouTube before/after image was tried for 0.7.7: the local fixture is a bare
+// placeholder page, not store quality. Add one only from a real styled page.)
 
 // The welcome page's first-run card, with the three features above it.
 await set({ ...base, firstRunDone: false, analytics: 'unset' });
@@ -193,9 +212,18 @@ await render('screenshot-2-1280x800.png', 1280, 800, shell(CAPCSS + `
 await render('screenshot-3-1280x800.png', 1280, 800, shell(CAPCSS + `
   .wel { position:absolute; left:210px; top:180px; width:860px; }
 `, `
-  ${caption('Cookie banners and pop-ups, quietly gone.', 'Off until you turn them on. Quell asks your browser once, and gives the access back when both are off.')}
+  ${caption('Cookie banners and pop-ups, quietly gone.', 'Off until you turn them on. Quell asks your browser once, and gives the access back when nothing needs it.')}
   ${MK}
   <div class="wel"><div class="frame" style="background:#0F1822"><img src="${img(welcome.b64)}" alt=""></div></div>
+`));
+
+// 4 — the popup in four of its eleven languages.
+await render('screenshot-4-1280x800.png', 1280, 800, shell(CAPCSS + `
+  .pops { position:absolute; left:0; right:0; top:180px; display:flex; justify-content:center; gap:28px; }
+`, `
+  ${caption('In your language.', 'Eleven languages, including German, Spanish, Japanese and French.')}
+  ${MK}
+  <div class="pops">${popLangs.map((s) => `<div><div class="label">${s.name}</div>${popup(s, 270)}</div>`).join('')}</div>
 `));
 
 // Small promo tile and marquee: the moon and one line.

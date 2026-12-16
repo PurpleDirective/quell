@@ -83,9 +83,11 @@
       + 'box-shadow:0 4px 18px rgba(30,20,60,.18);padding:12px 14px;max-width:300px;display:flex;gap:10px;align-items:flex-start';
     const text = document.createElement('div');
     const p = document.createElement('div');
-    p.textContent = 'This page just changed its affiliate code. Quell did not change anything.';
+    // Runs in the page, on its own: the browser's own message lookup, English if it has none.
+    const msg = (k, en) => { try { return chrome.i18n.getMessage(k) || en; } catch (_) { return en; } };
+    p.textContent = msg('aff_notice', 'This page just changed its affiliate code. Quell did not change anything.');
     const a = document.createElement('a');
-    a.textContent = 'Learn more';
+    a.textContent = msg('aff_learn_more', 'Learn more');
     a.href = 'https://purpledirective.com/quell';
     a.target = '_blank';
     a.rel = 'noopener noreferrer';
@@ -93,7 +95,7 @@
     text.append(p, a);
     const x = document.createElement('button');
     x.type = 'button';
-    x.setAttribute('aria-label', 'Dismiss');
+    x.setAttribute('aria-label', msg('aff_dismiss', 'Dismiss'));
     x.textContent = '×';
     x.style.cssText = 'all:unset;cursor:pointer;font-size:18px;line-height:1;color:#6b6585;padding:0 2px';
     x.addEventListener('click', () => host.remove());

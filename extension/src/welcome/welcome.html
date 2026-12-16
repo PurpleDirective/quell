@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-i18n-title="welcome_title">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -24,80 +24,81 @@
             <path d="M89.3 31.41A36 36 0 1 0 89.3 96.59A34 34 0 0 1 89.3 31.41Z" fill="none" stroke="rgba(255,255,255,.55)" stroke-width=".7"/></g>
         </svg>
       </div>
-      <h1>Quell is on.</h1>
-      <p class="lead">It hides the AI answers you didn’t ask for and leaves everything else alone.</p>
+      <h1 data-i18n="on_head"></h1>
+      <p class="lead" data-i18n="welcome_lead"></p>
     </header>
 
     <div class="card notice" id="accessNotice" hidden>
-      <span>Your browser hasn’t let Quell work on Google and Bing yet.</span>
-      <button type="button" class="btn" id="grantBase">Allow on Google and Bing</button>
+      <span data-i18n="welcome_access"></span>
+      <button type="button" class="btn" id="grantBase" data-i18n="welcome_allow"></button>
     </div>
 
-    <ul class="card fcs" aria-label="What Quell does">
+    <ul class="card fcs" data-i18n-attr="aria-label:feat_aria">
       <li class="fc">
-        <h2>Search <span class="chip on">On</span></h2>
-        <p>Hides the AI Overview above Google results, AI Mode, Gemini and Bing Copilot. Answers you open yourself in “People also ask” stay. DuckDuckGo, Brave and Yahoo are one switch away.</p>
+        <h2><span data-i18n="row_search"></span> <span class="chip on" data-i18n="on"></span></h2>
+        <p data-i18n="welcome_search_p"></p>
       </li>
       <li class="fc">
-        <h2>Cookie banners <span class="chip" id="chipCookies">Off</span></h2>
-        <p>Hides “we use cookies” notices, and says “reject all” for you where the site uses a consent tool Quell knows.</p>
+        <h2><span data-i18n="row_cookies"></span> <span class="chip" id="chipCookies" data-i18n="off"></span></h2>
+        <p data-i18n="welcome_cookies_p"></p>
       </li>
       <li class="fc">
-        <h2>Pop-ups <span class="chip" id="chipPopups">Off</span></h2>
-        <p>Newsletter sign-up boxes, chat bubbles and “open in app” banners, and the “sign up or log in to keep reading” boxes that cover a page whose text is already there.</p>
+        <h2><span data-i18n="row_popups"></span> <span class="chip" id="chipPopups" data-i18n="off"></span></h2>
+        <p data-i18n="welcome_popups_p"></p>
       </li>
       <li class="fc">
-        <h2>Links <span class="chip" id="chipLinks">Off</span></h2>
-        <p>Takes tracking codes (utm_, fbclid, gclid and the like) off links, and sends a Google or Bing result straight to its site. Affiliate codes are never touched. An optional warning tells you if a shopping page swaps its affiliate code.</p>
+        <h2><span data-i18n="welcome_links_h"></span> <span class="chip" id="chipLinks" data-i18n="off"></span></h2>
+        <p data-i18n="welcome_links_p"></p>
       </li>
     </ul>
 
     <div class="duo">
       <section class="card pad" id="firstRun" aria-labelledby="frH">
-        <h2 id="frH" data-fr-upgrade="One more thing">Turn on cookie banners, pop-ups and link cleaning?</h2>
-        <p id="frP" data-fr-ask-only>They need access to all sites. The same access lets Quell hide AI buttons and clean tracking from links on other sites. Your browser asks once. Quell never records the pages you visit, and gives the access back when nothing uses it.</p>
+        <h2 id="frH" data-i18n="welcome_fr_h" data-fr-upgrade-i18n="welcome_fr_h_upgrade"></h2>
+        <p id="frP" data-fr-ask-only data-i18n="welcome_fr_p"></p>
         <div class="ana">
-          <label class="ck"><input type="checkbox" data-fr="analytics" /><span>Share anonymous usage counts to help improve Quell</span></label>
-          <button type="button" class="lk" data-fr="sentBtn" aria-expanded="false" aria-controls="frSent">What’s sent</button>
-          <p class="sentp" id="frSent" hidden>A random install ID, Quell version and browser, which switches are on, how many items each feature hid, popup opens and button clicks, and error messages. Never the pages you visit, your searches or your browsing history.</p>
+          <label class="ck"><input type="checkbox" data-fr="analytics" /><span data-i18n="share_counts"></span></label>
+          <button type="button" class="lk" data-fr="sentBtn" aria-expanded="false" aria-controls="frSent" data-i18n="whats_sent"></button>
+          <p class="sentp" id="frSent" hidden data-i18n="sent_body"></p>
         </div>
         <div class="btns" data-fr-ask>
-          <button type="button" class="btn pri" data-fr="turn">Turn both on</button>
-          <button type="button" class="btn" data-fr="skip">Not now</button>
+          <button type="button" class="btn pri" data-fr="turn" data-i18n="turn_on"></button>
+          <button type="button" class="btn" data-fr="skip" data-i18n="not_now"></button>
         </div>
         <div class="btns" data-fr-done hidden>
-          <button type="button" class="btn pri" data-fr="done">Save</button>
+          <button type="button" class="btn pri" data-fr="done" data-i18n="save"></button>
         </div>
-        <p class="fine" data-fr="note" data-fr-upgrade="Save keeps your choice above. You can change it any time from the toolbar icon." role="status" aria-live="polite">Either button saves your choice above.</p>
+        <p class="fine" data-fr="note" data-i18n="welcome_note" data-fr-upgrade-i18n="welcome_note_upgrade" role="status" aria-live="polite"></p>
       </section>
       <section class="card pad" aria-labelledby="pinH">
-        <h2 id="pinH">Pin Quell to your toolbar</h2>
+        <h2 id="pinH" data-i18n="welcome_pin_h"></h2>
         <div class="tb" aria-hidden="true"><span class="url">example.com</span>
           <span class="cr"><svg width="22" height="22" viewBox="26 20 80 88"><path d="M89.3 31.41A36 36 0 1 0 89.3 96.59A34 34 0 0 1 89.3 31.41Z" fill="currentColor"/></svg></span></div>
-        <p>Open the puzzle-piece menu, then pin the crescent. Every switch works straight away. If a site looks wrong, pause Quell for that site from the same place.</p>
+        <p data-i18n="welcome_pin_p"></p>
       </section>
     </div>
 
     <section class="never" aria-labelledby="nvb">
-      <button type="button" class="nvb" id="nvb" aria-expanded="false" aria-controls="neverBody">What Quell will never do <svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="nvb" id="nvb" aria-expanded="false" aria-controls="neverBody"><span data-i18n="welcome_never"></span> <svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div id="neverBody" hidden>
         <ul>
-          <li>Hide a real search result. Every release is tested against that.</li>
-          <li>Record the pages you visit. Quell works on your device. Anonymous usage counts are sent only if you allow them, and never include pages, searches or history.</li>
-          <li>Sell or share data, or use it for anything but fixing and improving Quell.</li>
-          <li>Hold on to access it isn’t using. Turn Cookie banners and Pop-ups both off and Quell gives its all-sites access back.</li>
+          <li data-i18n="welcome_never_1"></li>
+          <li data-i18n="welcome_never_2"></li>
+          <li data-i18n="welcome_never_3"></li>
+          <li data-i18n="welcome_never_4"></li>
         </ul>
-        <p class="fine"><span id="syncNote">Your settings sync through your own browser account, like bookmarks do.</span> Apart from usage counts you allow, the one thing Quell sends is a “this site looks broken” report you choose to send: just the site’s domain and Quell’s version, shown to you before it goes.</p>
+        <p class="fine"><span id="syncNote" data-i18n="welcome_sync"></span> <span data-i18n="welcome_never_fine"></span></p>
       </div>
     </section>
 
     <footer class="ft">
-      <a id="privacy" href="https://purpledirective.com/quell/privacy/" target="_blank" rel="noopener">Privacy policy</a>
-      <a id="sponsor" href="https://github.com/sponsors/TyrianMurex" target="_blank" rel="noopener">Sponsor on GitHub</a>
-      <a id="donate" href="https://donate.stripe.com/8x29AT6aX4FP3ay9sp3gk0G" target="_blank" rel="noopener">Donate by card</a>
-      <span>Free and open source · Purple Directive</span>
+      <a id="privacy" href="https://purpledirective.com/quell/privacy/" target="_blank" rel="noopener" data-i18n="welcome_privacy"></a>
+      <a id="sponsor" href="https://github.com/sponsors/TyrianMurex" target="_blank" rel="noopener" data-i18n="welcome_sponsor"></a>
+      <a id="donate" href="https://donate.stripe.com/8x29AT6aX4FP3ay9sp3gk0G" target="_blank" rel="noopener" data-i18n="welcome_donate"></a>
+      <span data-i18n="welcome_free"></span>
     </footer>
   </main>
+  <script src="../shared/i18n.js"></script>
   <script src="../shared/settings.js"></script>
   <script src="../shared/config.js"></script>
   <script src="../shared/browser.js"></script>

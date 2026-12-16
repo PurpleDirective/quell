@@ -15,8 +15,10 @@
 //   - A login the user asked for is left alone: a click on a sign-in / sign-up
 //     control, or an address that is a login or account page, switches this off
 //     for what appears next. The page's own header Sign in button is never
-//     touched: nothing inside header / nav / banner is ever a candidate, and
-//     only layers that are fixed over the page can be.
+//     touched. Nothing inside header / nav / banner is a candidate for the
+//     general scan; the only exceptions are nudges(): a small self-showing
+//     sign-in callout anchored there (generic shape, or a NUDGE_SITE entry),
+//     which never includes the header's own Sign in link.
 //   - Cosmetic only, like the rest of the layer. Nothing is sent anywhere.
 //
 // HOW IT FINDS ONE
@@ -47,6 +49,16 @@
     { host: /(^|\.)washingtonpost\.com$/, sel: ['div[id^="softwall-"]'] },
   ];
   const siteSel = SITE.filter((s) => s.host.test(location.hostname)).flatMap((s) => s.sel);
+  // Per-site header callouts, read on the live page. These sit inside the
+  // page's own header, so they go through nudges() (which may look there), not
+  // the SITE list (which never does). IMDb (2026-12-14): the "Sign in / New
+  // customer? Create account" callout and its Amazon account-link variant
+  // ("signed in as <name> from Amazon", whose button is not "Sign in") share
+  // the one container, so the container is the rule, not the button text.
+  const NUDGE_SITE = [
+    { host: /(^|\.)imdb\.com$/, sel: ['.navbar__coachmark'] },
+  ];
+  const nudgeSel = NUDGE_SITE.filter((s) => s.host.test(location.hostname)).flatMap((s) => s.sel);
 
   const MARK = 'data-quell-prompt';       // set on a prompt (or its dim layer) Quell hid
   const KEEP = 'data-quell-prompt-keep';  // set on a layer that is the user's own
@@ -61,11 +73,50 @@
   const USER_WINDOW_MS = 10000;
   const DIALOG_SEL = '[role="dialog"], [role="alertdialog"], [aria-modal="true"], dialog[open]';
   const CONTENT_SEL = 'main, article, [role="main"]';
-  const PROMPT_RE = /\b(sign[\s-]?up|sign[\s-]?in|log[\s-]?in|log into|create (?:a |an |your )?(?:free )?account|continue with (?:google|apple|facebook|email|phone)|join (?:now|free|for free|today)|register (?:now|for free)|already have an account)\b/i;
+  const PROMPT_EN_RE = /\b(sign[\s-]?up|sign[\s-]?in|log[\s-]?in|log into|create (?:a |an |your )?(?:free )?account|continue with (?:google|apple|facebook|email|phone)|join (?:now|free|for free|today)|register (?:now|for free)|already have an account)\b/i;
+  // The same asks in en de es fr it pt nl pl ja ko hi. Sign-in and "continue
+  // with" asks are clear; the register / sign-up ones are shared with newsletter
+  // sign-ups ("s'inscrire à la newsletter", "Newsletter anmelden"), which belong
+  // to the newsletter switch, so those count only when the text is not about a
+  // newsletter. The Latin-script words need a word start and end.
+  const PROMPT_INTL_RE = new RegExp('(?:^|[^\\p{L}])(?:'
+    + 'einloggen|melde dich an|melden sie sich an|konto erstellen|mit (?:google|apple|facebook|e-mail) fortfahren|weiter mit (?:google|apple|facebook|e-mail)|bereits ein konto|'
+    + 'iniciar sesi[oó]n|inicia sesi[oó]n|crear (?:una )?cuenta|continuar con (?:google|apple|facebook|correo)|ya tienes una cuenta|'
+    + "se connecter|connectez-vous|cr[eé]er un compte|continuer avec (?:google|apple|facebook|e-mail|l.e-mail)|vous avez d[eé]j[aà] un compte|"
+    + 'accedi|crea (?:un )?account|continua con (?:google|apple|facebook|email)|hai gi[aà] un account|'
+    + 'fa[cç]a login|fazer login|iniciar sess[aã]o|inicie sess[aã]o|entr(?:ar|e) na (?:sua )?conta|entr(?:ar|e) com (?:google|apple|facebook|e-mail)|criar (?:uma )?conta|continuar com (?:google|apple|facebook|e-mail)|j[aá] tem uma conta|'
+    + 'inloggen|account aanmaken|doorgaan met (?:google|apple|facebook|e-mail)|heb je al een account|'
+    + 'zaloguj si[eę]|za[łl]ó[żz] konto|kontynuuj z (?:google|apple|facebook|e-mail)|masz ju[żz] konto'
+    + ')(?![\\p{L}])|ログイン|サインイン|アカウント(?:を)?作成|(?:Google|Apple|Facebook|メール)で続ける|すでにアカウントをお持ち|'
+    + '로그인|계정 만들기|(?:Google|Apple|Facebook|이메일)(?:으)?로 계속|이미 계정이 있|'
+    + 'लॉग इन|साइन इन|खाता बनाएं|पहले से खाता है', 'iu');
+  const PROMPT_REGISTER_RE = new RegExp('(?:^|[^\\p{L}])(?:'
+    + 'registrieren|anmelden|jetzt beitreten|kostenlos registrieren|'
+    // Bare "únete" / "rejoindre" also mean joining a meeting or a group: only
+    // their sign-up forms count (0.7.7 review).
+    + 'reg[ií]strate|registrarse|[uú]nete gratis|[uú]nete a (?:nosotros|la comunidad)|'
+    + "s.inscrire|inscrivez-vous|rejoignez-nous|"
+    + 'registrati|iscriviti|'
+    + 'cadastre-se|cadastrar|inscreva-se|registe-se|'
+    + 'registreren|aanmelden|'
+    + 'zarejestruj si[eę]'
+    + ')(?![\\p{L}])|新規登録|会員登録|회원가입|가입하기|साइन अप', 'iu');
+  const NEWSLETTERISH_RE = /newsletter|nieuwsbrief|infolettre|bolet[ií]n|biuletyn|メルマガ|ニュースレター|뉴스레터|न्यूज़लेटर/i;
+  const PROMPT_RE = {
+    test: (t) => PROMPT_EN_RE.test(t) || PROMPT_INTL_RE.test(t) || (PROMPT_REGISTER_RE.test(t) && !NEWSLETTERISH_RE.test(t)),
+  };
   // A page that IS a login or account page, by address.
-  const LOGIN_PATH_RE = /(^|[/_.-])(log-?in|sign-?in|sign-?up|signup|register|registration|auth|oauth|sso|account|accounts|checkout|session|password)([/_.?-]|$)/i;
+  // Words in the other target languages' addresses (romanized or accented; the
+  // address is decoded first), so a localized login or checkout page is still
+  // recognised as one.
+  const LOGIN_PATH_RE = /(^|[/_.-])(log-?in|sign-?in|sign-?up|signup|register|registration|auth|oauth|sso|account|accounts|checkout|session|password|anmelden|anmeldung|einloggen|registrieren|konto|kasse|warenkorb|passwort|iniciar-?sesi[oó]n|acceso|acceder|registro|registrarse|cuenta|carrito|pago|contrase[nñ]a|connexion|inscription|compte|panier|paiement|commande|mot-?de-?passe|accedi|accesso|registrati|registrazione|carrello|cassa|pagamento|entrar|cadastro|cadastrar|conta|carrinho|pagamento|senha|inloggen|aanmelden|registreren|winkelwagen|afrekenen|wachtwoord|zaloguj|logowanie|rejestracja|koszyk|zamowienie|zam[óo]wienie|has[łl]o|ログイン|会員登録|カート|로그인|회원가입|장바구니|결제|लॉगिन)([/_.?-]|$)/iu;
   // A click on a control like these is the user asking for a login.
   const ASKED_RE = /\b(log ?in|sign ?in|sign ?up|register|join|create (?:an? )?account|my account|account)\b/i;
+  // A click on a control with these words (en excluded above) in the other languages: the user asked.
+  const ASKED_INTL_RE = /(?:^|[^\p{L}])(?:anmeld|einlogg|registrier|konto|iniciar sesi|inicia sesi|registr|acceder|cuenta|connect|inscri|compte|accedi|accesso|iscriviti|account|entrar|login|cadastr|inscreva|conta|inlog|aanmeld|registreer|zaloguj|zarejestruj|logowanie|rejestr|konto)|ログイン|登録|アカウント|サインイン|会員|로그인|가입|계정|회원|लॉग|साइन|खाता|रजिस्टर/iu;
+  // Close / dismiss controls by label in the other target languages.
+  const CLOSE_INTL = '[aria-label*="schlie" i], [aria-label*="cerrar" i], [aria-label*="fermer" i], [aria-label*="chiud" i], '
+    + '[aria-label*="fechar" i], [aria-label*="sluit" i], [aria-label*="zamknij" i], [aria-label*="閉じる"], [aria-label*="닫"], [aria-label*="बंद"]';
   const ASK_WINDOW_MS = 20000;
   const SCAN_EVERY_MS = 1200;
   const SCAN_CAP = 8000; // elements looked at per scan
@@ -107,14 +158,15 @@
     const t = e.target && e.target.closest ? e.target.closest('a, button, [role="button"], [role="link"], summary, input[type="submit"]') : null;
     if (!t) return;
     const label = (t.textContent || '') + ' ' + (t.getAttribute('aria-label') || '') + ' ' + (t.getAttribute('title') || '') + ' ' + (t.getAttribute('href') || '');
-    if (ASKED_RE.test(label.slice(0, 300))) lastAsk = Date.now();
+    if (ASKED_RE.test(label.slice(0, 300)) || ASKED_INTL_RE.test(label.slice(0, 300))) lastAsk = Date.now();
   };
   const onKey = (e) => { if (e.key === 'Enter') onAsk(e); };
   const onUser = (e) => { if (e.isTrusted) lastUser = Date.now(); };
   const askedRecently = () => Date.now() - lastAsk < ASK_WINDOW_MS;
 
+  const safeDecode = (p) => { try { return decodeURIComponent(p); } catch (_) { return p; } };
   // The address says the user is on a login or account page.
-  const onLoginPage = () => LOGIN_PATH_RE.test(location.pathname) || /[?&](login|signin|auth)=/i.test(location.search);
+  const onLoginPage = () => LOGIN_PATH_RE.test(safeDecode(location.pathname)) || /[?&](login|signin|auth)=/i.test(location.search);
 
   // The page behind the prompt has content of its own, or this is a login page
   // the user went to and the prompt is the page.
@@ -313,15 +365,38 @@
   // look like that and nothing else (one Sign in button, a create-account line, a
   // close control, small, anchored), it must not have been opened by the user,
   // and the header's own Sign in link is never touched.
+  // The callout's words (IMDb shows it in its page language; translations are
+  // from IMDb's own sign-in labels and not re-read live).
+  const SIGNIN_W = 'sign in|anmelden|iniciar sesi[oó]n|se connecter|accedi|entrar|iniciar sess[aã]o|inloggen|zaloguj si[eę]|ログイン|로그인|साइन इन';
+  const CREATE_W = 'create (?:an )?account|konto erstellen|crear (?:una )?cuenta|cr[eé]er un compte|crea (?:un )?account|criar (?:uma )?conta|account aanmaken|utw[óo]rz konto|アカウントを作成|계정 만들기|खाता बनाएं|new customer|neukunde|cliente nuevo|nouveau client|nuovo cliente|novo cliente|nieuwe klant|nowy klient|新規のお客様|신규 고객';
+  const NUDGE_TEXT_RE = new RegExp(SIGNIN_W + '|' + CREATE_W + '|signed in as', 'i');
+  const NUDGE_CREATE_RE = new RegExp(CREATE_W, 'i');
+  const NUDGE_BUTTON_RE = new RegExp('^\\s*(?:' + SIGNIN_W + ')(?: (?:or|oder|o|ou|of|lub|もしくは|또는|या) (?:' + CREATE_W.split('|').slice(0, 9).join('|') + '))?\\s*$', 'i');
   function nudges() {
     let n = 0, looked = 0;
+    // Known per-site callouts: matched by their container; every other guard
+    // (shown, has a close control, not the user's own, no login asked for)
+    // still applies, and the header's own Sign in link is never inside them.
+    for (const layer of nudgeSel.length ? document.querySelectorAll(nudgeSel.join(',')) : []) {
+      if (layer.hasAttribute(MARK) || layer.closest('[' + MARK + ']') || kept.has(layer) || layer.hasAttribute(KEEP)) continue;
+      if (!shown(layer) && ![...layer.querySelectorAll('*')].some((d) => shown(d))) continue;
+      if (!layer.querySelector('[aria-label*="close" i], [aria-label*="dismiss" i], ' + CLOSE_INTL)) continue;
+      // Only a sign-in nudge: a feature tip in the same container stays.
+      if (!NUDGE_TEXT_RE.test(layer.textContent || '')) continue;
+      if (layer.querySelector(NAV_INNER) || layer.querySelector('main, article, h1, [role="main"]')) continue;
+      if (G && G.protects(layer)) continue;
+      if (!firstSeen.has(layer)) firstSeen.set(layer, Date.now());
+      if (askedRecently() || openedByUser(layer, firstSeen.get(layer))) { kept.add(layer); layer.setAttribute(KEEP, '1'); continue; }
+      hide(layer);
+      n++;
+    }
     for (const el of document.body.querySelectorAll('div, aside, section')) {
       if (++looked > SCAN_CAP) break;
       if (el.hasAttribute(MARK) || el.closest('[' + MARK + ']') || kept.has(el) || el.hasAttribute(KEEP)) continue;
       const t = el.textContent || '';
-      if (t.length > 300 || !/create (an )?account|new customer/i.test(t)) continue;
-      if (![...el.querySelectorAll('a, button')].some((b) => /^\s*sign in( or create( an)? account)?\s*$/i.test(b.textContent || ''))) continue;
-      const hasClose = !!el.querySelector('[aria-label*="close" i], [aria-label*="dismiss" i], [class*="close" i], [class*="dismiss" i]')
+      if (t.length > 300 || !NUDGE_CREATE_RE.test(t)) continue;
+      if (![...el.querySelectorAll('a, button')].some((b) => NUDGE_BUTTON_RE.test(b.textContent || ''))) continue;
+      const hasClose = !!el.querySelector('[aria-label*="close" i], [aria-label*="dismiss" i], [class*="close" i], [class*="dismiss" i], ' + CLOSE_INTL)
         || [...el.querySelectorAll('button, [role="button"]')].some((b) => /^[×✕✖xX]$/.test((b.textContent || '').trim()));
       if (!hasClose) continue;
       // The anchored layer: this element or one of the three around it.

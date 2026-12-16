@@ -5,6 +5,11 @@
 const S = globalThis.QuellSettings;
 const CFG = globalThis.QUELL_CONFIG || {};
 const $ = (id) => document.getElementById(id);
+// Every word the popup shows comes from _locales through this one helper
+// (src/shared/i18n.js): t(key, subs), tp(key, n) for plurals, I.num / I.time.
+const I = globalThis.QuellI18n;
+const t = (key, subs) => I.t(key, subs);
+const tp = (key, n, subs) => I.tp(key, n, subs);
 
 const hasChrome = typeof chrome !== 'undefined' && !!chrome.runtime;
 const IS_FIREFOX = hasChrome && typeof chrome.runtime.getURL === 'function'
@@ -40,9 +45,10 @@ const REPORT_DATA = ['browsingActivity', 'technicalAndInteraction'];
 const ENGINE_MODES = ['ddgMode', 'braveMode', 'yahooMode'];
 const SURFACE_IDS = { sOverview: 'hideOverview', sAiMode: 'hideAiMode', sPaa: 'hidePaa', sGemini: 'hideGemini' };
 const POPUP_IDS = { pNews: 'hideNewsletters', pChat: 'hideChat', pApp: 'hideAppBanners', pSignup: 'hideSignupPrompts' };
-const SURFACE_NAMES = {
-  hideOverview: 'the AI Overview', hideAiMode: 'AI Mode',
-  hidePaa: 'answers you open in “People also ask”', hideGemini: 'Gemini buttons and promos',
+// The question that asks before a surface comes back, one whole sentence each
+// (a name cannot be slotted into a sentence in every language).
+const SURFACE_TITLE_KEYS = {
+  hideOverview: 'cf_overview_t', hideAiMode: 'cf_aimode_t', hidePaa: 'cf_paa_t', hideGemini: 'cf_gemini_t',
 };
 // The two that are more than one thing take "them" in the question's second line.
 const SURFACE_PLURAL = { hidePaa: true, hideGemini: true };
@@ -57,6 +63,10 @@ const store = {
 let current = { ...S.DEFAULTS };
 let host = null;     // active tab's hostname, when Quell can see it
 let tabId = null;
+// The tab is a browser page no extension may touch (new tab, settings, about:,
+// another extension). Only a known non-web address counts: a web page whose
+// address Quell cannot read still gets the rows.
+let browserPage = false;
 
 // ---------------------------------------------------------------- helpers --
 // A plain-language line about access Quell just gave back (or could not keep).
@@ -93,15 +103,15 @@ async function save(patch) {
     return true;
   } catch (e) {
     showError(e && e.name === 'ListFullError'
-      ? 'That list of sites is full. Remove a site you no longer need first.'
-      : 'Couldn’t save that change. Try again in a minute.');
+      ? t('err_list_full')
+      : t('err_save'));
     return false;
   }
 }
 
 // Resolves true when the user confirms. A native <dialog>: Esc and Cancel
 // both mean "no", focus returns to the control afterwards.
-function ask({ title, body, yes = 'Show it', no = 'Keep hidden' }) {
+function ask({ title, body, yes = t('show_it'), no = t('keep_hidden') }) {
   const dlg = $('confirmDlg');
   $('confirmT').textContent = title;
   $('confirmB').textContent = body;
@@ -166,6 +176,12 @@ async function enginesOn(s) {
 // ----------------------------------------------------------------- render --
 async function refreshTab() {
   tab = await loadTab();
+  // The page reports what it hid a moment after a change; the lifetime total
+  // moves with it, so read it again rather than show the value from before.
+  try {
+    const { totalBlocked } = await chrome.storage.local.get({ totalBlocked: current.totalBlocked || 0 });
+    current.totalBlocked = totalBlocked;
+  } catch (_) { /* page view or no storage: keep what we have */ }
   renderHero(current); renderItems(current); renderRows(current);
 }
 const T = (name) => { try { globalThis.QuellFirstRun?.track(name); } catch (_) { /* ignore */ } };
@@ -175,6 +191,21 @@ const ICONS = {
   cookie: '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="9.5" r="1.2" fill="currentColor"/><circle cx="14.5" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="14.5" r="1.2" fill="currentColor"/><circle cx="9.5" cy="15" r="1.2" fill="currentColor"/>',
   popup: '<rect x="3.5" y="5" width="17" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5h8M8 14h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
 };
+// The page script names what it hid in English ("AI Overview", a rule's short
+// label); the popup shows it in the browser's language. A label with no
+// translation (a new rule not yet in _locales) is shown as it came.
+const slug = (x) => String(x).toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+function itemLabel(label) {
+  const key = 'lbl_' + slug(label);
+  const m = t(key);
+  return m === key ? label : m;
+}
+const DETAIL_KEYS = { 'Hidden on this page': 'det_hidden_page', 'Hidden': 'det_hidden', 'Rejected for you': 'det_rejected' };
+function itemDetail(d) {
+  const e = /^(Google|Bing|DuckDuckGo|Brave|Yahoo) · hidden$/.exec(d || '');
+  if (e) return t('det_engine_hidden', [e[1]]);
+  return DETAIL_KEYS[d] ? t(DETAIL_KEYS[d]) : d;
+}
 const iconFor = (it) => it.kind === 'cookie' ? ICONS.cookie : it.kind === 'popup' ? (it.label === 'Chat widget' ? ICONS.chat : ICONS.popup)
   : /gemini/i.test(it.label) ? ICONS.chat : ICONS.search;
 
@@ -238,7 +269,7 @@ const pausedHere = (s) => {
   const k = host ? pauseKeys(s) : [];
   return k.length > 0 && k.every((key) => (s[key] || []).includes(host));
 };
-const timeWord = (ms) => new Date(ms).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+const timeWord = (ms) => I.time(ms);
 
 function firstRunOn(s) { return !s.firstRunDone; }
 // An updated user sees "What's new" once: first run is done, and the newest card answered is older than this.
@@ -249,20 +280,20 @@ function whatsNewPlan(s) {
   const cp = !(s.cookieEnabled && s.popupsEnabled);
   const ai = !(s.aiWebOn && s.aiWebAccess);
   const links = !s.linksEnabled;
-  const lines = ['A new look.'];
-  if (cp) lines.push('Cookie banners and pop-ups, including sign-up and log-in prompts.');
-  else if (s.popupsEnabled && s.hideSignupPrompts !== false) lines.push('Sign-up and log-in prompts can be hidden.');
-  if (ai) lines.push('AI buttons and chat assistants on other websites.');
-  if (links) lines.push('Tracking removed from links.');
+  const lines = [t('wn_look')];
+  if (cp) lines.push(t('wn_cp'));
+  else if (s.popupsEnabled && s.hideSignupPrompts !== false) lines.push(t('wn_signup'));
+  if (ai) lines.push(t('wn_aiweb'));
+  if (links) lines.push(t('wn_links'));
   const names = [];
-  if (cp) names.push('cookie banners', 'pop-ups');
-  if (ai) names.push('AI on websites');
-  if (links) names.push('link cleaning');
+  if (cp) names.push(t('wn_name_cookies'), t('wn_name_popups'));
+  if (ai) names.push(t('wn_name_aiweb'));
+  if (links) names.push(t('wn_name_links'));
   const patch = {};
   if (cp) { patch.cookieEnabled = true; patch.popupsEnabled = true; }
   if (ai) { patch.aiWebOn = true; patch.aiWebAccess = true; }
   if (links) patch.linksEnabled = true;
-  return { lines, patch, sum: names.length ? 'Turns on: ' + names.join(', ') + '.' : '' };
+  return { lines, patch, sum: names.length ? t('wn_sum', [names.join(t('list_sep'))]) : '' };
 }
 function whatsNewOn(s) { return !!s.firstRunDone && verLess(s.whatsNewSeen, WHATS_NEW); }
 
@@ -270,7 +301,13 @@ function renderHero(s) {
   const app = $('app');
   const paused = !!host && s.enabled && isPaused(s);
   const first = firstRunOn(s);
-  const n = Math.max(tab.items.length, tab.session) + (tab.netBlocked || 0);
+  // The headline counts what the list below shows (still hidden) plus the AI
+  // scripts the AI row reports blocked. The toolbar count is only a fallback for
+  // a page that cannot answer: it resets on full loads only, so on a site that
+  // changes pages without reloading (YouTube) or after an off/on, it keeps
+  // counting the same things again and would disagree with the list (0.7.6).
+  const listed = tab.items.filter((i) => !i.kept).length;
+  const n = (tab.reachable ? listed : Math.max(listed, tab.session)) + (tab.netBlocked || 0);
   const total = Number(s.totalBlocked || 0);
   const wn = !first && whatsNewOn(s);
   const state = first ? 'first-run' : wn ? 'whats-new' : paused ? 'paused' : !s.enabled ? 'off' : !host ? 'no-run' : 'normal';
@@ -279,33 +316,53 @@ function renderHero(s) {
   $('enabled').checked = !!s.enabled;
   const h = $('pageStatus'), sub = $('subLine'), copy = $('heroCopy');
   copy.hidden = true; sub.hidden = false;
-  const since = `${total.toLocaleString()} hidden since you installed it`;
+  const since = t('since', [I.num(total)]);
   if (first) {
     const both = !!(s.cookieEnabled && s.popupsEnabled);
-    h.textContent = both ? 'One more thing.' : 'Quell is ready.';
+    h.textContent = both ? t('fr_head_both') : t('fr_head_ready');
     sub.hidden = true; copy.hidden = false;
-    copy.textContent = both ? 'Quell is already quieting search, cookie banners and pop-ups. Help improve it with anonymous counts, or leave that off.'
-      : 'It hides AI answers in search. Want it to quiet cookie banners and pop-ups too?';
+    copy.textContent = both ? t('fr_copy_both') : t('fr_copy_ready');
   } else if (paused) {
-    h.textContent = `Paused on ${host.replace(/^www\./, '')}`;
+    h.textContent = t('paused_here');
     const until = s.sitePauses?.[host]?.until;
-    sub.textContent = until > 0 ? `Until ${timeWord(until)}` : 'Until you resume';
+    sub.textContent = `${host.replace(/^www\./, '')} · ${until > 0 ? t('until_time', [timeWord(until)]) : t('until_resume')}`;
   } else if (!s.enabled) {
-    h.textContent = 'Quell is off.';
-    sub.textContent = 'Nothing is hidden anywhere. Click the moon to turn it on.';
+    h.textContent = t('off_head');
+    sub.textContent = t('off_sub');
   } else if (PAGE_VIEW) {
-    h.textContent = 'Quell is on.';
+    h.textContent = t('on_head');
     sub.textContent = since;
   } else if (!host) {
-    h.textContent = 'Quell doesn’t run on this page.';
-    sub.textContent = `Nothing to hide here. ${since}`;
+    h.textContent = t('norun_head');
+    sub.textContent = t('norun_sub', [since]);
   } else {
-    h.textContent = n > 0 ? `Hid ${n} ${n === 1 ? 'thing' : 'things'} on this page.` : 'Nothing to hide on this page.';
-    sub.textContent = `Quell is on · ${since}`;
+    h.textContent = n > 0 ? tp('hid_things', n) : t('nothing_head');
+    sub.textContent = t('on_sub', [since]);
   }
-  if (wn) { h.textContent = 'Quell is on.'; sub.hidden = true; }
-  $('featCard').hidden = first || wn;
-  $('mainCard').hidden = first || wn;
+  if (wn) { h.textContent = t('on_head'); sub.hidden = true; }
+  // A page Quell cannot run on gets the release notes instead of the rows (Tyrian 12-15).
+  // Notes written for another version are never shown: the rows stay instead.
+  const noRun = state === 'no-run' && !PAGE_VIEW && browserPage && notesCurrent();
+  if (noRun) renderNoRunNews();
+  $('noRunNews').hidden = !noRun;
+  $('featCard').hidden = first || wn || noRun;
+  $('mainCard').hidden = first || wn || noRun;
+}
+// What changed in this version, shown on pages Quell cannot run on.
+// Update with every version (pipeline/bump.sh prints the reminder); a test
+// fails when `version` and the manifest disagree.
+const RELEASE_NOTES = {
+  version: '0.7.7',
+  // Message keys (_locales), one per line of the notes.
+  lines: ['rn_1', 'rn_2', 'rn_3', 'rn_4'],
+};
+const manifestVersion = () => (hasChrome && chrome.runtime.getManifest?.().version) || '';
+const notesCurrent = () => manifestVersion() === RELEASE_NOTES.version;
+function renderNoRunNews() {
+  $('nrT').textContent = t('nr_title', [RELEASE_NOTES.version]);
+  const ul = $('nrList');
+  if (ul.childElementCount) return;
+  for (const line of RELEASE_NOTES.lines) { const li = document.createElement('li'); li.textContent = t(line); ul.appendChild(li); }
 }
 
 function renderItems(s) {
@@ -323,24 +380,29 @@ function renderItems(s) {
     li.dataset.id = it.id;
     li.innerHTML = '<div class="line"><span class="ii"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"></svg></span>'
       + '<span class="il"><b></b><small aria-live="polite"></small></span>'
-      + '<span class="acts"><button type="button" class="ghost" data-peek>Peek</button><button type="button" class="ghost" data-undo>Undo</button></span></div>'
+      + '<span class="acts"><button type="button" class="ghost" data-peek></button><button type="button" class="ghost" data-undo></button></span></div>'
       + '<p class="ex" hidden></p>';
     li.querySelector('svg').innerHTML = iconFor(it);
-    li.querySelector('b').textContent = it.label;
-    li.querySelector('small').textContent = it.kept ? 'Restored on this page'
-      : it.rejected ? it.detail : it.detail;
+    const name = itemLabel(it.label);
+    li.querySelector('b').textContent = name;
+    li.querySelector('b').title = name;
+    const sub = li.querySelector('small');
+    sub.textContent = it.kept ? t('restored_here') : itemDetail(it.detail);
+    sub.title = sub.textContent;
     const peek = li.querySelector('[data-peek]'), undo = li.querySelector('[data-undo]');
-    peek.setAttribute('aria-label', `Peek at ${it.label}`);
-    undo.setAttribute('aria-label', (it.kept ? 'Hide again: ' : 'Undo hiding: ') + it.label);
+    peek.textContent = t('peek');
+    undo.textContent = it.kept ? t('hide_again') : t('undo');
+    peek.setAttribute('aria-label', t('peek_aria', [name]));
+    undo.setAttribute('aria-label', t(it.kept ? 'hide_again_aria' : 'undo_aria', [name]));
     peek.setAttribute('aria-pressed', 'false');
-    if (it.kept) { undo.textContent = 'Hide again'; peek.disabled = true; }
+    if (it.kept) peek.disabled = true;
     peek.addEventListener('click', () => onPeek(it, li, peek));
     undo.addEventListener('click', () => onUndo(it, !it.kept));
     list.append(li);
   }
   const more = $('itemsMore');
   more.hidden = items.length <= SHOWN_ITEMS;
-  more.textContent = itemsExpanded ? 'Show fewer' : `Show ${items.length - SHOWN_ITEMS} more`;
+  more.textContent = itemsExpanded ? t('show_fewer') : t('show_more', [I.num(items.length - SHOWN_ITEMS)]);
   more.setAttribute('aria-expanded', String(itemsExpanded));
 }
 
@@ -361,13 +423,13 @@ async function onPeek(it, li, btn) {
   if (sub.dataset.base === undefined) sub.dataset.base = sub.textContent;
   const close = () => {
     btn.setAttribute('aria-pressed', 'false');
-    sub.textContent = sub.dataset.base; sub.classList.remove('peeking'); sub.removeAttribute('title');
+    sub.textContent = sub.dataset.base; sub.classList.remove('peeking'); sub.title = sub.dataset.base;
     ex.hidden = true;
   };
   clearTimeout(peekTimers.get(it.id));
   if (!on) { close(); return; }
   T('peek');
-  const text = r.excerpt || 'Showing on the page for a few seconds.';
+  const text = r.excerpt || t('peek_default');
   sub.textContent = text; sub.title = text; sub.classList.add('peeking');
   peekTimers.set(it.id, setTimeout(close, 6000));
 }
@@ -382,52 +444,70 @@ async function onUndo(it, on) {
 // One short line under each feature.
 function rowStatus(kind, s, paused) {
   const on = kind === 'search' ? s.aiEnabled : kind === 'cookie' ? s.cookieEnabled : s.popupsEnabled;
-  if (!s.enabled) return 'Quell is off';
-  if (!on) return 'Off';
-  if (paused) return 'Paused here';
+  if (!s.enabled) return t('status_off');
+  // Off: say what turning it on does (the Off is already on the right).
+  if (!on) return t({ search: 'row_off_search', cookie: 'row_off_cookie', popup: 'row_off_popup' }[kind]);
+  if (paused) return t('paused_here');
   const mine = tab.items.filter((i) => i.kind === kind && !i.kept);
-  const nowhere = { search: 'On for search pages', cookie: 'On for other pages', popup: 'On for other pages' }[kind];
+  const nowhere = t(kind === 'search' ? 'on_search_pages' : 'on_other_pages');
   if (!host || !tab.reachable || !tab.active.includes(kind)) return nowhere;
-  if (!mine.length) return 'Watching. Nothing to hide here';
+  if (!mine.length) return t('watching');
   if (kind === 'cookie') {
     const rej = mine.some((i) => i.rejected);
-    return `${rej ? 'Rejected' : 'Hid'} ${mine.length} ${mine.length === 1 ? 'banner' : 'banners'}`;
+    return tp(rej ? 'banners_rejected' : 'banners_hid', mine.length);
   }
-  return `Hid ${mine.length} here`;
+  return t('hid_here', [I.num(mine.length)]);
 }
 // AI on websites: page-level hides come from the tab's own list; network
 // blocks are counted per tab (declarativeNetRequest.getMatchedRules, see netBlockedFor).
 function aiWebStatus(s, paused) {
-  if (!s.enabled) return 'Quell is off';
-  if (!s.aiWebOn) return 'Off';
-  if (paused) return 'Paused here';
+  if (!s.enabled) return t('status_off');
+  if (!s.aiWebOn) return t('aiweb_off');
+  if (paused) return t('paused_here');
   const hid = tab.items.filter((i) => i.kind === 'ai-web' && !i.kept).length;
   const blocked = tab.netBlocked || 0;
   if (hid || blocked) {
-    return [hid ? `Hid ${hid} here` : '', blocked ? `Blocked ${blocked} AI ${blocked === 1 ? 'script' : 'scripts'}` : ''].filter(Boolean).join(' · ');
+    return [hid ? t('hid_here', [I.num(hid)]) : '', blocked ? tp('scripts_blocked', blocked) : ''].filter(Boolean).join(' · ');
   }
-  if (!s.aiWebAccess && (s.aiWebButtons || s.aiWebChat)) return 'Buttons need all-sites access';
-  return !host || !tab.reachable ? 'On for other pages' : 'Watching. Nothing to hide here';
+  if (!s.aiWebAccess && (s.aiWebButtons || s.aiWebChat)) return t('aiweb_need_access');
+  return !host || !tab.reachable ? t('on_other_pages') : t('watching');
 }
 // The Links row and the sign-up prompt line (0.7.4), kept apart from rowStatus.
 function renderLinkRows(s, paused) {
   const prompts = tab.items.filter((i) => i.kind === 'popup' && i.label === 'Sign-up prompt' && !i.kept).length;
-  $('pSignupD').textContent = prompts ? `Closed ${prompts} sign-up ${prompts === 1 ? 'prompt' : 'prompts'}` : '';
-  let line = 'Asks your browser for all-sites access';
-  if (!s.enabled) line = 'Quell is off';
+  $('pSignupD').textContent = prompts ? tp('prompts_closed', prompts) : '';
+  let line = t('links_off');
+  if (!s.enabled) line = t('status_off');
   else if (s.linksEnabled) {
-    if (!host || tab.links === null) line = 'On for other pages';
-    else line = tab.links ? `Cleaned ${tab.links} ${tab.links === 1 ? 'link' : 'links'} here` : 'Watching. Nothing to clean here';
+    if (!host || tab.links === null) line = t('on_other_pages');
+    else line = tab.links ? tp('links_cleaned', tab.links) : t('links_watching');
   }
-  $('linksD').textContent = line;
+  setStatus('linksD', line);
 }
+// The five feature switches. While Quell is off, every row reads Off, and a
+// screen reader must hear the same: the switch shows unchecked and cannot be
+// changed, but nothing is written, so each keeps its saved choice and comes
+// back with the moon. The On/Off word is text in the row, not CSS content.
+const FEATURE_SWITCHES = [['aiEnabled', 'aiEnabled'], ['cookies', 'cookieEnabled'], ['popups', 'popupsEnabled'], ['links', 'linksEnabled'], ['aiWeb', 'aiWebOn']];
+function renderFeatureSwitches(s) {
+  for (const [id, key] of FEATURE_SWITCHES) {
+    const el = $(id);
+    const on = !!s.enabled && !!s[key];
+    el.checked = on;
+    el.disabled = !s.enabled;
+    el.closest('.rs').querySelector('.fstate').textContent = on ? t('on') : t('off');
+  }
+}
+// A status line is one line with an ellipsis, so the whole of it is also its title.
+function setStatus(id, text) { const el = $(id); el.textContent = text; el.title = text; }
 function renderRows(s) {
   const paused = !!host && s.enabled && isPaused(s);
-  $('gSearchD').textContent = rowStatus('search', s, paused && AI_HOST_RE.test(host) );
-  $('cookiesD').textContent = rowStatus('cookie', s, paused);
-  $('popupsD').textContent = rowStatus('popup', s, paused);
-  $('aiWebD').textContent = aiWebStatus(s, paused);
+  setStatus('gSearchD', rowStatus('search', s, paused && AI_HOST_RE.test(host) ));
+  setStatus('cookiesD', rowStatus('cookie', s, paused));
+  setStatus('popupsD', rowStatus('popup', s, paused));
+  setStatus('aiWebD', aiWebStatus(s, paused));
   renderLinkRows(s, paused);
+  renderFeatureSwitches(s);
 }
 
 async function renderAccess() {
@@ -462,14 +542,13 @@ function setExpander(btn, body, open, usable) {
 
 function renderSearch(s, engines) {
   $('aiEnabled').checked = !!s.aiEnabled;
-  setExpander($('searchExpand'), $('searchBody'), expanded.search, !!s.aiEnabled);
+  setExpander($('searchExpand'), $('searchBody'), expanded.search, !!s.enabled && !!s.aiEnabled);
   for (const r of document.querySelectorAll('input[name="gmode"]')) r.checked = r.value === s.googleMode;
-  $('gmodeHint').textContent = s.googleMode === 'cleanweb'
-    ? 'Google’s plain list of links, no AI at all. The most reliable option.'
-    : s.googleMode === 'off' ? 'Quell leaves Google as Google serves it.' : '';
+  $('gmodeHint').textContent = s.googleMode === 'cleanweb' ? t('hint_cleanweb')
+    : s.googleMode === 'off' ? t('hint_leave') : '';
   $('surfaces').hidden = !(s.enabled && s.aiEnabled && s.googleMode === 'hide');
   for (const [id, key] of Object.entries(SURFACE_IDS)) $(id).checked = !!s[key];
-  $('sPaaD').textContent = s.hidePaa ? 'Hidden too' : 'Kept. You asked for these';
+  $('sPaaD').textContent = t(s.hidePaa ? 'paa_hidden' : 'paa_kept');
   $('bing').checked = !!s.bingEnabled;
   $('engines').checked = engines;
   $('engineModes').hidden = !(s.enabled && s.aiEnabled && engines);
@@ -478,7 +557,7 @@ function renderSearch(s, engines) {
 
 function renderCookies(s) {
   $('cookies').checked = !!s.cookieEnabled;
-  setExpander($('cookieExpand'), $('cookieBody'), expanded.cookie, !!s.cookieEnabled);
+  setExpander($('cookieExpand'), $('cookieBody'), expanded.cookie, !!s.enabled && !!s.cookieEnabled);
   $('cookieReject').checked = !!s.cookieReject;
   // The reject row only means anything while the cookie layer is on.
   $('rejectRow').hidden = !(s.enabled && s.cookieEnabled);
@@ -486,20 +565,20 @@ function renderCookies(s) {
 
 function renderAiWeb(s) {
   $('aiWeb').checked = !!s.aiWebOn;
-  setExpander($('aiWebExpand'), $('aiWebBody'), expanded.aiweb, !!s.aiWebOn);
+  setExpander($('aiWebExpand'), $('aiWebBody'), expanded.aiweb, !!s.enabled && !!s.aiWebOn);
   for (const k of ['aiWebButtons', 'aiWebChat', 'aiWebSupport', 'aiWebReplay']) $(k).checked = !!s[k];
   $('aiWebAccessRow').hidden = !!s.aiWebAccess;
 }
 
 function renderPopups(s) {
   $('popups').checked = !!s.popupsEnabled;
-  setExpander($('popupExpand'), $('popupBody'), expanded.popup, !!s.popupsEnabled);
+  setExpander($('popupExpand'), $('popupBody'), expanded.popup, !!s.enabled && !!s.popupsEnabled);
   for (const [id, key] of Object.entries(POPUP_IDS)) $(id).checked = !!s[key];
 }
 
 function renderLinkGroup(s) {
   $('links').checked = !!s.linksEnabled;
-  setExpander($('linkExpand'), $('linkBody'), expanded.link, !!s.linksEnabled);
+  setExpander($('linkExpand'), $('linkBody'), expanded.link, !!s.enabled && !!s.linksEnabled);
   $('linkWarn').checked = !!s.linksWarnAffiliate;
 }
 
@@ -508,6 +587,7 @@ function renderSite(s) {
   if (!host || firstRunOn(s)) { card.hidden = true; return; }
   card.hidden = false;
   $('siteHost').textContent = host;
+  $('siteHost').title = host;
   const keys = pauseKeys(s);
   const paused = isPaused(s);
   // Pause here: only where there is something to pause, and not while Quell is off.
@@ -572,9 +652,7 @@ async function render() {
   if (wnShow) $('wnAna').hidden = s.analytics !== 'unset';
   const wnPlan = whatsNewPlan(s);
   if (wnShow) {
-    // The card covers every change since the user's last answer: name the version they now run.
-    const ver = hasChrome && chrome.runtime?.getManifest ? chrome.runtime.getManifest().version : '';
-    if (ver) $('wnT').textContent = `What’s new in Quell ${ver}`;
+    // Title stays "What’s new": the card lists 0.7.4's features whatever the running version is.
     const ul = $('wnList');
     ul.textContent = '';
     $('wnSum').textContent = wnPlan.sum;
@@ -622,23 +700,23 @@ async function confirmThen(question, patch) {
 onToggle('enabled', (on) => on
   ? save({ enabled: true })
   : confirmThen({
-      title: 'Turn Quell off?',
-      body: 'AI answers, cookie banners and pop-ups will all show again, on every site, until you turn it back on.',
-      yes: 'Turn off', no: 'Keep Quell on',
+      title: t('cf_off_t'),
+      body: t('cf_off_b'),
+      yes: t('cf_off_yes'), no: t('cf_off_no'),
     }, { enabled: false }));
 
 onToggle('aiEnabled', (on) => on
   ? save({ aiEnabled: true })
   : confirmThen({
-      title: 'Show AI in search again?',
-      body: 'Google, Bing and any other engine you switched on will show their AI answers the way they normally do.',
+      title: t('cf_ai_t'),
+      body: t('cf_ai_b'),
     }, { aiEnabled: false }));
 
 for (const r of document.querySelectorAll('input[name="gmode"]')) {
   r.addEventListener('change', async () => {
     const prev = current.googleMode;
     const ok = r.value === 'off'
-      ? await confirmThen({ title: 'Leave Google’s AI alone?', body: 'AI Overviews and AI Mode will show on Google again.' }, { googleMode: 'off' })
+      ? await confirmThen({ title: t('cf_google_t'), body: t('cf_google_b') }, { googleMode: 'off' })
       : await save({ googleMode: r.value });
     if (!ok) for (const x of document.querySelectorAll('input[name="gmode"]')) x.checked = x.value === prev;
     await render();
@@ -648,19 +726,19 @@ for (const r of document.querySelectorAll('input[name="gmode"]')) {
 for (const [id, key] of Object.entries(SURFACE_IDS)) {
   onToggle(id, (hide) => hide
     ? save({ [key]: true })
-    : confirmThen({ title: `Show ${SURFACE_NAMES[key]} again?`, body: SURFACE_PLURAL[key] ? 'Google will show them as usual. You can hide them again any time.' : 'Google will show it as usual. You can hide it again any time.' }, { [key]: false }));
+    : confirmThen({ title: t(SURFACE_TITLE_KEYS[key]), body: t(SURFACE_PLURAL[key] ? 'cf_surface_many_b' : 'cf_surface_one_b') }, { [key]: false }));
 }
 
 onToggle('bing', (hide) => hide
   ? save({ bingEnabled: true })
-  : confirmThen({ title: 'Show Bing Copilot again?', body: 'Bing’s Copilot panel, buttons and suggestions will come back.' }, { bingEnabled: false }));
+  : confirmThen({ title: t('cf_bing_t'), body: t('cf_bing_b') }, { bingEnabled: false }));
 
 for (const key of ENGINE_MODES) {
   $(key).addEventListener('change', async (e) => {
     const prev = current[key];
     const v = e.target.value;
     const ok = v === 'off'
-      ? await confirmThen({ title: 'Leave this engine’s AI alone?', body: 'Its AI answers will show again.' }, { [key]: v })
+      ? await confirmThen({ title: t('cf_engine_t'), body: t('cf_engine_b') }, { [key]: v })
       : await save({ [key]: v });
     if (!ok) e.target.value = prev;
     await render();
@@ -715,17 +793,17 @@ async function releaseAllSitesIfUnused() {
     return;
   }
   if (!keepEngines || await chrome.permissions.contains({ origins: ENGINE_ORIGINS }).catch(() => false)) {
-    showInfo('Quell gave back its access to all sites. It only runs on search pages now.');
+    showInfo(t('info_gave_back_search'));
     return;
   }
   const back = !GRANT_IN_TAB
     && await chrome.permissions.request({ origins: ENGINE_ORIGINS }).catch(() => false);
   if (back) {
-    showInfo('Quell gave back its access to all sites. It keeps access to Google, Bing, DuckDuckGo, Brave and Yahoo.');
+    showInfo(t('info_gave_back_engines'));
     return;
   }
   await save({ enginesEnabled: false });
-  showInfo('Quell gave back its access to all sites. DuckDuckGo, Brave and Yahoo were using it — switch them on again to allow just those three.');
+  showInfo(t('info_gave_back_engines_off'));
 }
 
 // Cookie banners and Pop-ups both need all-sites access to run on the pages
@@ -786,9 +864,9 @@ function siteList(id, key, confirmOn) {
   });
 }
 siteList('siteAi', 'aiAllowlist', () => ({
-  title: `Keep AI on ${host}?`,
-  body: 'Quell will leave this site’s AI answers alone. Everything else Quell does keeps working.',
-  yes: 'Keep AI here', no: 'Cancel',
+  title: t('cf_siteai_t', [host]),
+  body: t('cf_siteai_b'),
+  yes: t('cf_siteai_yes'), no: t('cancel'),
 }));
 siteList('siteAllow', 'cookieAllowlist');
 siteList('sitePop', 'popupAllowlist');
@@ -911,7 +989,7 @@ function openReport(h) {
   $('reportStatus').textContent = '';
   $('reportSend').disabled = false;
   $('reportSend').hidden = false;
-  $('reportCancel').textContent = 'Cancel';
+  $('reportCancel').textContent = t('cancel');
   if (typeof dlg.showModal === 'function') dlg.showModal();
 }
 
@@ -931,10 +1009,10 @@ async function sendReport(h) {
 
 // What each refusal means, in words — "try again later" is only true for some.
 function reportError(status) {
-  if (status === 400) return 'Quell can’t report this address — it doesn’t look like a public website.';
-  if (status === 429) return 'Too many reports from here just now. Please try again in a minute.';
-  if (status === 403) return 'This copy of Quell can’t send reports (only store versions can).';
-  return 'Couldn’t send it just now. Please try again later.';
+  if (status === 400) return t('rep_err_400');
+  if (status === 429) return t('rep_err_429');
+  if (status === 403) return t('rep_err_403');
+  return t('rep_err_unknown');
 }
 
 $('reportBtn').addEventListener('click', () => { closeMenu(); if (reportable(host)) openReport(host); });
@@ -949,26 +1027,29 @@ $('reportSend').addEventListener('click', async () => {
     if (!has) {
       if (GRANT_IN_TAB) { openPageView({ report: h }); return; }
       const ok = await chrome.permissions.request({ data_collection: REPORT_DATA }).catch(() => false);
-      if (!ok) { $('reportStatus').textContent = 'Not sent — Firefox permission was declined.'; return; }
+      if (!ok) { $('reportStatus').textContent = t('rep_declined'); return; }
     }
   }
   $('reportSend').disabled = true;
-  $('reportStatus').textContent = 'Sending…';
+  $('reportStatus').textContent = t('rep_sending');
   try {
     await sendReport(h);
-    $('reportStatus').textContent = 'Sent. Thank you — reports go into the weekly rule update.';
+    $('reportStatus').textContent = t('rep_sent');
     $('reportSend').hidden = true;
-    $('reportCancel').textContent = 'Close';
+    $('reportCancel').textContent = t('close');
   } catch (e) {
     $('reportStatus').textContent = reportError(e && e.status);
     // A 400 or 403 will not change on a retry; only offer Send again when it might work.
-    if (e && (e.status === 400 || e.status === 403)) { $('reportSend').hidden = true; $('reportCancel').textContent = 'Close'; }
+    if (e && (e.status === 400 || e.status === 403)) { $('reportSend').hidden = true; $('reportCancel').textContent = t('close'); }
     else $('reportSend').disabled = false;
   }
 });
 
 // ------------------------------------------------------------------- boot --
 (async () => {
+  I.apply();
+  // Footer and settings links are one line with an ellipsis: the whole word is their title.
+  for (const a of document.querySelectorAll('.ft a, .links a')) a.title = a.textContent;
   renderLinks();
   await S.sweepPauses().catch(() => {});
   T('popup_open');
@@ -980,6 +1061,10 @@ $('reportSend').addEventListener('click', async () => {
     const tab = await currentTab();
     tabId = tab?.id ?? null;
     host = hostOf(tab?.url) || await hostFromPage(tabId);
+    // Quell's own pages (the popup opened in a tab) still show the rows.
+    const own = hasChrome && chrome.runtime.getURL ? chrome.runtime.getURL('') : null;
+    browserPage = !host && typeof tab?.url === 'string' && /^[a-z][a-z0-9+.-]*:/i.test(tab.url)
+      && !/^https?:/i.test(tab.url) && !(own && tab.url.startsWith(own));
   }
   // A grant the last popup asked for, and closed before it could save.
   await globalThis.QuellGrant?.settle().catch(() => {});

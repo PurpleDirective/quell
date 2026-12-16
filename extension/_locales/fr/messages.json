@@ -1,0 +1,1061 @@
+{
+  "extName": {
+    "message": "Masquer Aperçus IA et pop-ups cookies — Quell"
+  },
+  "extDescription": {
+    "message": "Masque les Aperçus IA de Google, le Mode IA et Bing Copilot, sans toucher aux vrais résultats. Bloque cookies et pop-ups. Gratuit."
+  },
+  "actionTitle": {
+    "message": "Quell"
+  },
+  "on": {
+    "message": "Activé"
+  },
+  "off": {
+    "message": "Désactivé"
+  },
+  "close": {
+    "message": "Fermer"
+  },
+  "cancel": {
+    "message": "Annuler"
+  },
+  "save": {
+    "message": "Enregistrer"
+  },
+  "allow": {
+    "message": "Autoriser"
+  },
+  "turn_on": {
+    "message": "Activer"
+  },
+  "not_now": {
+    "message": "Plus tard"
+  },
+  "show_it": {
+    "message": "Afficher"
+  },
+  "keep_hidden": {
+    "message": "Garder masqué"
+  },
+  "list_sep": {
+    "message": ", "
+  },
+  "master_switch": {
+    "message": "Quell activé ou désactivé"
+  },
+  "since": {
+    "message": "$P1$ masqués depuis l’installation",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "fr_head_both": {
+    "message": "Une dernière chose."
+  },
+  "fr_head_ready": {
+    "message": "Quell est prêt."
+  },
+  "fr_copy_both": {
+    "message": "Quell calme déjà la recherche, les bandeaux de cookies et les pop-ups. Aidez-le à progresser avec des compteurs anonymes, ou laissez cette option désactivée."
+  },
+  "fr_copy_ready": {
+    "message": "Il masque les réponses IA dans la recherche. Voulez-vous aussi calmer les bandeaux de cookies et les pop-ups ?"
+  },
+  "paused_here": {
+    "message": "En pause ici"
+  },
+  "until_time": {
+    "message": "jusqu’à $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "until_resume": {
+    "message": "jusqu’à la reprise"
+  },
+  "off_head": {
+    "message": "Quell est désactivé."
+  },
+  "off_sub": {
+    "message": "Rien n’est masqué nulle part. Cliquez sur la lune pour l’activer."
+  },
+  "on_head": {
+    "message": "Quell est activé."
+  },
+  "on_sub": {
+    "message": "Quell est activé · $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "norun_head": {
+    "message": "Quell ne fonctionne pas sur cette page."
+  },
+  "norun_sub": {
+    "message": "Rien à masquer ici. $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "hid_things_one": {
+    "message": "$P1$ élément masqué sur cette page.",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "hid_things_other": {
+    "message": "$P1$ éléments masqués sur cette page.",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "nothing_head": {
+    "message": "Rien à masquer sur cette page."
+  },
+  "access_notice": {
+    "message": "Quell a besoin de votre accord pour fonctionner sur Google et Bing."
+  },
+  "fr_intro": {
+    "message": "**Bandeaux de cookies** masque les avis « nous utilisons des cookies » et peut dire « tout refuser » à votre place. **Pop-ups** masque les fenêtres de newsletter, les bulles de chat et les bandeaux « ouvrir dans l’appli ». Le même accès permet à Quell de masquer les boutons IA et de nettoyer le suivi des liens sur d’autres sites."
+  },
+  "share_counts": {
+    "message": "Partager des compteurs d’usage anonymes pour aider à améliorer Quell"
+  },
+  "whats_sent": {
+    "message": "Ce qui est envoyé"
+  },
+  "sent_body": {
+    "message": "Un identifiant d’installation aléatoire, la version de Quell et le navigateur, les options activées, le nombre d’éléments masqués par chaque fonction, les ouvertures de la fenêtre et les clics sur les boutons, et les messages d’erreur. Jamais les pages que vous visitez, vos recherches ni votre historique."
+  },
+  "fr_note": {
+    "message": "Chaque bouton enregistre votre choix ci-dessus. L’activation demande une fois à votre navigateur l’accès à tous les sites ; Quell n’enregistre jamais les pages que vous visitez."
+  },
+  "fr_note_upgrade": {
+    "message": "Enregistrer conserve votre choix ci-dessus. Vous pouvez le modifier à tout moment dans les réglages de Quell."
+  },
+  "fr_not_allowed": {
+    "message": "Non activé : votre navigateur ne l’a pas autorisé. Vous pouvez réessayer ou passer."
+  },
+  "usage_counts_short": {
+    "message": "Compteurs d’usage"
+  },
+  "whats_new": {
+    "message": "Nouveautés"
+  },
+  "wn_note": {
+    "message": "Ce qui est listé reste désactivé tant que vous ne l’activez pas. Votre navigateur demande une fois l’accès à tous les sites."
+  },
+  "wn_look": {
+    "message": "Un nouveau look."
+  },
+  "wn_cp": {
+    "message": "Bandeaux de cookies et pop-ups, y compris les invites d’inscription et de connexion."
+  },
+  "wn_signup": {
+    "message": "Les invites d’inscription et de connexion peuvent être masquées."
+  },
+  "wn_aiweb": {
+    "message": "Boutons IA et assistants de chat sur d’autres sites web."
+  },
+  "wn_links": {
+    "message": "Suivi retiré des liens."
+  },
+  "wn_name_cookies": {
+    "message": "bandeaux de cookies"
+  },
+  "wn_name_popups": {
+    "message": "pop-ups"
+  },
+  "wn_name_aiweb": {
+    "message": "IA sur les sites web"
+  },
+  "wn_name_links": {
+    "message": "nettoyage des liens"
+  },
+  "wn_sum": {
+    "message": "Active : $P1$.",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "nr_title": {
+    "message": "Nouveautés de la version $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "nr_fine": {
+    "message": "Vos réglages s’appliquent sur tous les sites web."
+  },
+  "rn_1": {
+    "message": "Recherche : masque l’onglet Mode IA dans Bing Actualités."
+  },
+  "rn_2": {
+    "message": "Pop-ups : masque l’invite de connexion d’IMDb et les pop-ups de langue de Walmart."
+  },
+  "rn_3": {
+    "message": "IA sur les sites web : plus de sites par pays d’Amazon, Kayak et Airbnb, et le bouton Sparky de Walmart."
+  },
+  "rn_4": {
+    "message": "Désormais en 11 langues, repère les réponses IA dans la langue de votre recherche et pèse moins sur les pages chargées."
+  },
+  "hidden_here_aria": {
+    "message": "Masqué sur cette page"
+  },
+  "peek": {
+    "message": "Aperçu"
+  },
+  "undo": {
+    "message": "Annuler"
+  },
+  "hide_again": {
+    "message": "Masquer de nouveau"
+  },
+  "peek_aria": {
+    "message": "Aperçu de $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "undo_aria": {
+    "message": "Annuler le masquage : $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "hide_again_aria": {
+    "message": "Masquer de nouveau : $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "restored_here": {
+    "message": "Rétabli sur cette page"
+  },
+  "show_fewer": {
+    "message": "Afficher moins"
+  },
+  "show_more": {
+    "message": "Afficher $P1$ de plus",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "peek_default": {
+    "message": "Affiché sur la page pendant quelques secondes."
+  },
+  "det_hidden_page": {
+    "message": "Masqué sur cette page"
+  },
+  "det_hidden": {
+    "message": "Masqué"
+  },
+  "det_rejected": {
+    "message": "Refusé pour vous"
+  },
+  "det_engine_hidden": {
+    "message": "$P1$ · masqué",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "site_more": {
+    "message": "Plus pour ce site"
+  },
+  "site_choose": {
+    "message": "Choisir par fonction"
+  },
+  "site_broken": {
+    "message": "Ce site semble cassé"
+  },
+  "pause_here": {
+    "message": "Pause ici"
+  },
+  "pause_for": {
+    "message": "pour"
+  },
+  "pause_hour": {
+    "message": "1 heure"
+  },
+  "pause_today": {
+    "message": "Aujourd’hui"
+  },
+  "pause_always": {
+    "message": "Toujours"
+  },
+  "resume_site": {
+    "message": "Reprendre sur ce site"
+  },
+  "keep_ai_site": {
+    "message": "Garder l’IA sur ce site"
+  },
+  "allow_cookies_here": {
+    "message": "Autoriser les bandeaux de cookies ici"
+  },
+  "allow_popups_here": {
+    "message": "Autoriser les pop-ups ici"
+  },
+  "feat_aria": {
+    "message": "Ce que fait Quell"
+  },
+  "row_search": {
+    "message": "Recherche"
+  },
+  "row_cookies": {
+    "message": "Bandeaux de cookies"
+  },
+  "row_popups": {
+    "message": "Pop-ups"
+  },
+  "row_links": {
+    "message": "Retirer le suivi des liens"
+  },
+  "row_aiweb": {
+    "message": "IA sur les sites web"
+  },
+  "status_off": {
+    "message": "Quell est désactivé"
+  },
+  "row_off_search": {
+    "message": "Masque les réponses IA dans la recherche"
+  },
+  "row_off_cookie": {
+    "message": "Masque les avis de cookies"
+  },
+  "row_off_popup": {
+    "message": "Masque les pop-ups d’inscription et de chat"
+  },
+  "on_search_pages": {
+    "message": "Actif sur les pages de recherche"
+  },
+  "on_other_pages": {
+    "message": "Actif sur les autres pages"
+  },
+  "watching": {
+    "message": "À l’affût. Rien à masquer ici"
+  },
+  "banners_hid_one": {
+    "message": "$P1$ bandeau masqué",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "banners_hid_other": {
+    "message": "$P1$ bandeaux masqués",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "banners_rejected_one": {
+    "message": "$P1$ bandeau refusé",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "banners_rejected_other": {
+    "message": "$P1$ bandeaux refusés",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "hid_here": {
+    "message": "$P1$ masqués ici",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "aiweb_off": {
+    "message": "Masque les boutons IA sur les sites web"
+  },
+  "scripts_blocked_one": {
+    "message": "$P1$ script IA bloqué",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "scripts_blocked_other": {
+    "message": "$P1$ scripts IA bloqués",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "aiweb_need_access": {
+    "message": "Les boutons demandent l’accès à tous les sites"
+  },
+  "links_off": {
+    "message": "Retire les traceurs des liens"
+  },
+  "links_cleaned_one": {
+    "message": "$P1$ lien nettoyé ici",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "links_cleaned_other": {
+    "message": "$P1$ liens nettoyés ici",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "links_watching": {
+    "message": "À l’affût. Rien à nettoyer ici"
+  },
+  "prompts_closed_one": {
+    "message": "$P1$ invite d’inscription fermée",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "prompts_closed_other": {
+    "message": "$P1$ invites d’inscription fermées",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "search_options": {
+    "message": "Options de recherche"
+  },
+  "cookie_options": {
+    "message": "Options des bandeaux de cookies"
+  },
+  "popup_options": {
+    "message": "Options des pop-ups"
+  },
+  "link_options": {
+    "message": "Options des liens"
+  },
+  "aiweb_options": {
+    "message": "Options de l’IA sur les sites web"
+  },
+  "google_handling": {
+    "message": "Comment Quell traite Google"
+  },
+  "mode_hide": {
+    "message": "Masquer l’IA"
+  },
+  "mode_classic": {
+    "message": "Résultats classiques"
+  },
+  "mode_leave": {
+    "message": "Laisser"
+  },
+  "hint_cleanweb": {
+    "message": "La liste de liens simple de Google, sans aucune IA. L’option la plus fiable."
+  },
+  "hint_leave": {
+    "message": "Quell laisse Google tel que Google le sert."
+  },
+  "s_overview": {
+    "message": "Aperçu IA au-dessus des résultats"
+  },
+  "s_aimode": {
+    "message": "Mode IA"
+  },
+  "s_paa": {
+    "message": "Réponses ouvertes dans « Autres questions posées »"
+  },
+  "paa_kept": {
+    "message": "Conservées. Vous les avez demandées"
+  },
+  "paa_hidden": {
+    "message": "Masquées aussi"
+  },
+  "s_gemini": {
+    "message": "Boutons et promos Gemini"
+  },
+  "bing_copilot": {
+    "message": "Bing Copilot"
+  },
+  "bing_copilot_d": {
+    "message": "Panneau, boutons et suggestions"
+  },
+  "other_engines": {
+    "message": "DuckDuckGo, Brave et Yahoo"
+  },
+  "other_engines_d": {
+    "message": "Demande à votre navigateur l’accès à ces trois sites"
+  },
+  "mode_source": {
+    "message": "Désactivé à la source"
+  },
+  "mode_hide_it": {
+    "message": "Masquer"
+  },
+  "reject_label": {
+    "message": "Dire « tout refuser » pour moi"
+  },
+  "reject_d": {
+    "message": "Au lieu de simplement masquer le bandeau. Laisse l’outil de consentement du site se charger pour qu’il réponde."
+  },
+  "p_news": {
+    "message": "Inscriptions à la newsletter"
+  },
+  "p_chat": {
+    "message": "Widgets de chat"
+  },
+  "p_app": {
+    "message": "Bandeaux « ouvrir dans l’appli »"
+  },
+  "p_signup": {
+    "message": "Invites d’inscription et de connexion"
+  },
+  "link_warn": {
+    "message": "M’avertir si un site change un code d’affiliation"
+  },
+  "link_warn_d": {
+    "message": "Avertit seulement. Quell ne modifie jamais un code d’affiliation"
+  },
+  "aiweb_access": {
+    "message": "Masquer les boutons et panneaux demande l’accès à tous les sites"
+  },
+  "aiweb_access_d": {
+    "message": "Votre navigateur demande une fois. Quell le rend quand plus rien ne l’utilise."
+  },
+  "aiweb_buttons": {
+    "message": "Boutons et panneaux IA"
+  },
+  "aiweb_buttons_d": {
+    "message": "Boutons « Ask AI » sur des sites comme les docs et les boutiques"
+  },
+  "aiweb_chat": {
+    "message": "Assistants de chat IA"
+  },
+  "aiweb_chat_d": {
+    "message": "Widgets de chat dont le produit est l’agent IA"
+  },
+  "aiweb_support": {
+    "message": "Chats d’assistance avec IA"
+  },
+  "aiweb_support_d": {
+    "message": "Peut retirer le chat d’assistance d’un site"
+  },
+  "aiweb_replay": {
+    "message": "Enregistrement de session par IA"
+  },
+  "aiweb_replay_d": {
+    "message": "Bloque les outils qui rejouent votre visite"
+  },
+  "settings_aria": {
+    "message": "Réglages"
+  },
+  "more_aria": {
+    "message": "Plus"
+  },
+  "quell_links_aria": {
+    "message": "Liens Quell"
+  },
+  "usage_counts": {
+    "message": "Compteurs d’usage anonymes"
+  },
+  "usage_counts_d": {
+    "message": "Des compteurs seulement, pour améliorer Quell. Jamais les pages que vous visitez."
+  },
+  "feedback": {
+    "message": "Avis"
+  },
+  "privacy": {
+    "message": "Confidentialité"
+  },
+  "by_pd": {
+    "message": "par Purple Directive"
+  },
+  "rate": {
+    "message": "Noter"
+  },
+  "sponsor": {
+    "message": "Soutenir"
+  },
+  "donate": {
+    "message": "Faire un don"
+  },
+  "err_list_full": {
+    "message": "Cette liste de sites est pleine. Retirez d’abord un site dont vous n’avez plus besoin."
+  },
+  "err_save": {
+    "message": "Impossible d’enregistrer ce changement. Réessayez dans une minute."
+  },
+  "info_gave_back_search": {
+    "message": "Quell a rendu son accès à tous les sites. Il ne fonctionne plus que sur les pages de recherche."
+  },
+  "info_gave_back_engines": {
+    "message": "Quell a rendu son accès à tous les sites. Il garde l’accès à Google, Bing, DuckDuckGo, Brave et Yahoo."
+  },
+  "info_gave_back_engines_off": {
+    "message": "Quell a rendu son accès à tous les sites. DuckDuckGo, Brave et Yahoo l’utilisaient — réactivez-les pour autoriser seulement ces trois-là."
+  },
+  "cf_off_t": {
+    "message": "Désactiver Quell ?"
+  },
+  "cf_off_b": {
+    "message": "Les réponses IA, les bandeaux de cookies et les pop-ups réapparaîtront partout, sur tous les sites, jusqu’à la réactivation."
+  },
+  "cf_off_yes": {
+    "message": "Désactiver"
+  },
+  "cf_off_no": {
+    "message": "Garder Quell activé"
+  },
+  "cf_ai_t": {
+    "message": "Réafficher l’IA dans la recherche ?"
+  },
+  "cf_ai_b": {
+    "message": "Google, Bing et tout autre moteur que vous avez activé afficheront leurs réponses IA comme d’habitude."
+  },
+  "cf_google_t": {
+    "message": "Laisser l’IA de Google tranquille ?"
+  },
+  "cf_google_b": {
+    "message": "Les Aperçus IA et le Mode IA réapparaîtront sur Google."
+  },
+  "cf_overview_t": {
+    "message": "Réafficher l’Aperçu IA ?"
+  },
+  "cf_aimode_t": {
+    "message": "Réafficher le Mode IA ?"
+  },
+  "cf_paa_t": {
+    "message": "Réafficher les réponses de « Autres questions posées » ?"
+  },
+  "cf_gemini_t": {
+    "message": "Réafficher les boutons et promos Gemini ?"
+  },
+  "cf_surface_one_b": {
+    "message": "Google l’affichera comme d’habitude. Vous pourrez le masquer de nouveau à tout moment."
+  },
+  "cf_surface_many_b": {
+    "message": "Google les affichera comme d’habitude. Vous pourrez les masquer de nouveau à tout moment."
+  },
+  "cf_bing_t": {
+    "message": "Réafficher Bing Copilot ?"
+  },
+  "cf_bing_b": {
+    "message": "Le panneau Copilot de Bing, ses boutons et ses suggestions reviendront."
+  },
+  "cf_engine_t": {
+    "message": "Laisser l’IA de ce moteur tranquille ?"
+  },
+  "cf_engine_b": {
+    "message": "Ses réponses IA réapparaîtront."
+  },
+  "cf_siteai_t": {
+    "message": "Garder l’IA sur $P1$ ?",
+    "placeholders": {
+      "p1": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "cf_siteai_b": {
+    "message": "Quell laissera tranquilles les réponses IA de ce site. Tout le reste de ce que fait Quell continue de fonctionner."
+  },
+  "cf_siteai_yes": {
+    "message": "Garder l’IA ici"
+  },
+  "report_title": {
+    "message": "Signaler que ce site semble cassé ?"
+  },
+  "report_intro": {
+    "message": "Quell enverra exactement ceci à Purple Directive, et rien d’autre :"
+  },
+  "report_fine1": {
+    "message": "Ni adresse de page, ni contenu de page, ni identifiant. Comme toute requête web, elle atteint notre serveur depuis votre adresse IP ; le serveur ne la consigne ni ne la conserve."
+  },
+  "report_fine2": {
+    "message": "Besoin d’une solution immédiate ? Utilisez Pause ici, ou les options sous ~~Choisir par fonction~~."
+  },
+  "report_send": {
+    "message": "Envoyer le signalement"
+  },
+  "rep_err_400": {
+    "message": "Quell ne peut pas signaler cette adresse — elle ne ressemble pas à un site web public."
+  },
+  "rep_err_429": {
+    "message": "Trop de signalements depuis ici à l’instant. Réessayez dans une minute."
+  },
+  "rep_err_403": {
+    "message": "Cette copie de Quell ne peut pas envoyer de signalements (seules les versions des boutiques le peuvent)."
+  },
+  "rep_err_unknown": {
+    "message": "Envoi impossible pour le moment. Réessayez plus tard."
+  },
+  "rep_declined": {
+    "message": "Non envoyé — l’autorisation Firefox a été refusée."
+  },
+  "rep_sending": {
+    "message": "Envoi…"
+  },
+  "rep_sent": {
+    "message": "Envoyé. Merci — les signalements alimentent la mise à jour hebdomadaire des règles."
+  },
+  "aff_notice": {
+    "message": "Cette page vient de changer son code d’affiliation. Quell n’a rien modifié."
+  },
+  "aff_learn_more": {
+    "message": "En savoir plus"
+  },
+  "aff_dismiss": {
+    "message": "Fermer"
+  },
+  "welcome_title": {
+    "message": "Bienvenue dans Quell"
+  },
+  "welcome_lead": {
+    "message": "Il masque les réponses IA que vous n’avez pas demandées et laisse tout le reste tranquille."
+  },
+  "welcome_access": {
+    "message": "Votre navigateur n’a pas encore autorisé Quell à fonctionner sur Google et Bing."
+  },
+  "welcome_allow": {
+    "message": "Autoriser sur Google et Bing"
+  },
+  "welcome_links_h": {
+    "message": "Liens"
+  },
+  "welcome_search_p": {
+    "message": "Masque l’Aperçu IA au-dessus des résultats Google, le Mode IA, Gemini et Bing Copilot. Les réponses que vous ouvrez vous-même dans « Autres questions posées » restent. DuckDuckGo, Brave et Yahoo sont à un interrupteur près."
+  },
+  "welcome_cookies_p": {
+    "message": "Masque les avis « nous utilisons des cookies » et dit « tout refuser » à votre place quand le site utilise un outil de consentement que Quell connaît."
+  },
+  "welcome_popups_p": {
+    "message": "Fenêtres d’inscription à la newsletter, bulles de chat et bandeaux « ouvrir dans l’appli », ainsi que les fenêtres « inscrivez-vous ou connectez-vous pour continuer à lire » qui recouvrent une page dont le texte est déjà là."
+  },
+  "welcome_links_p": {
+    "message": "Retire les codes de suivi (utm_, fbclid, gclid et similaires) des liens et envoie un résultat Google ou Bing directement vers son site. Les codes d’affiliation ne sont jamais touchés. Un avertissement facultatif vous prévient si une page d’achat change son code d’affiliation."
+  },
+  "welcome_fr_h": {
+    "message": "Activer les bandeaux de cookies, les pop-ups et le nettoyage des liens ?"
+  },
+  "welcome_fr_h_upgrade": {
+    "message": "Une dernière chose"
+  },
+  "welcome_fr_p": {
+    "message": "Ils demandent l’accès à tous les sites. Le même accès permet à Quell de masquer les boutons IA et de nettoyer le suivi des liens sur d’autres sites. Votre navigateur demande une fois. Quell n’enregistre jamais les pages que vous visitez et rend l’accès quand plus rien ne l’utilise."
+  },
+  "welcome_note": {
+    "message": "Chaque bouton enregistre votre choix ci-dessus."
+  },
+  "welcome_note_upgrade": {
+    "message": "Enregistrer conserve votre choix ci-dessus. Vous pouvez le modifier à tout moment depuis l’icône de la barre d’outils."
+  },
+  "welcome_saved": {
+    "message": "Enregistré. Vous pouvez tout modifier depuis l’icône de la barre d’outils."
+  },
+  "welcome_pin_h": {
+    "message": "Épinglez Quell à votre barre d’outils"
+  },
+  "welcome_pin_p": {
+    "message": "Ouvrez le menu en forme de puzzle, puis épinglez le croissant. Chaque option fonctionne tout de suite. Si un site s’affiche mal, mettez Quell en pause pour ce site depuis le même endroit."
+  },
+  "welcome_never": {
+    "message": "Ce que Quell ne fera jamais"
+  },
+  "welcome_never_1": {
+    "message": "Masquer un vrai résultat de recherche. Chaque version est testée sur ce point."
+  },
+  "welcome_never_2": {
+    "message": "Enregistrer les pages que vous visitez. Quell fonctionne sur votre appareil. Les compteurs d’usage anonymes ne sont envoyés que si vous les autorisez, et n’incluent jamais de pages, de recherches ni d’historique."
+  },
+  "welcome_never_3": {
+    "message": "Vendre ou partager des données, ou les utiliser pour autre chose que corriger et améliorer Quell."
+  },
+  "welcome_never_4": {
+    "message": "Garder un accès qu’il n’utilise pas. Quand plus aucune option n’a besoin de l’accès à tous les sites (bandeaux de cookies, pop-ups, nettoyage des liens, boutons IA sur les sites web et moteurs DuckDuckGo, Brave et Yahoo), Quell le rend."
+  },
+  "welcome_sync": {
+    "message": "Vos réglages se synchronisent via votre propre compte de navigateur, comme les favoris."
+  },
+  "welcome_sync_opera": {
+    "message": "Vos réglages sont enregistrés dans ce navigateur."
+  },
+  "welcome_never_fine": {
+    "message": "En dehors des compteurs d’usage que vous autorisez, la seule chose que Quell envoie est un signalement « ce site semble cassé » que vous choisissez d’envoyer : uniquement le domaine du site et la version de Quell, affichés avant l’envoi."
+  },
+  "welcome_privacy": {
+    "message": "Politique de confidentialité"
+  },
+  "welcome_sponsor": {
+    "message": "Soutenir sur GitHub"
+  },
+  "welcome_donate": {
+    "message": "Faire un don par carte"
+  },
+  "welcome_free": {
+    "message": "Gratuit et open source · Purple Directive"
+  },
+  "lbl_ai_feature": {
+    "message": "Fonction IA"
+  },
+  "lbl_copilot": {
+    "message": "Copilot"
+  },
+  "lbl_cookie_banner": {
+    "message": "Bandeau de cookies"
+  },
+  "lbl_chat_widget": {
+    "message": "Widget de chat"
+  },
+  "lbl_pop_up": {
+    "message": "Pop-up"
+  },
+  "lbl_sign_up_prompt": {
+    "message": "Invite d’inscription"
+  },
+  "lbl_ai_answer": {
+    "message": "Réponse IA"
+  },
+  "lbl_search_bar_sparkle": {
+    "message": "Étincelle de la barre de recherche"
+  },
+  "lbl_ai_chip": {
+    "message": "Puce IA"
+  },
+  "lbl_ask_tab": {
+    "message": "Onglet Poser une question"
+  },
+  "lbl_ai_overview": {
+    "message": "Aperçu IA"
+  },
+  "lbl_ai_mode": {
+    "message": "Mode IA"
+  },
+  "lbl_ai_mode_tab": {
+    "message": "Onglet Mode IA"
+  },
+  "lbl_ai_mode_follow_up_box": {
+    "message": "Champ de suivi du Mode IA"
+  },
+  "lbl_people_also_ask_answer": {
+    "message": "Réponse « Autres questions posées »"
+  },
+  "lbl_gemini_promo": {
+    "message": "Promo Gemini"
+  },
+  "lbl_ai_assist_menu_item": {
+    "message": "Assistant IA dans le menu"
+  },
+  "lbl_ai_assistant_link": {
+    "message": "Lien vers l’assistant IA"
+  },
+  "lbl_ai_ask_bar": {
+    "message": "Barre de questions IA"
+  },
+  "lbl_ai_assistant_chat": {
+    "message": "Chat de l’assistant IA"
+  },
+  "lbl_ai_chat_bar": {
+    "message": "Barre de chat IA"
+  },
+  "lbl_ai_chatbot_box": {
+    "message": "Zone de chatbot IA"
+  },
+  "lbl_ai_gift_assistant": {
+    "message": "Assistant cadeaux IA"
+  },
+  "lbl_ai_price_history": {
+    "message": "Historique des prix IA"
+  },
+  "lbl_ai_question_box": {
+    "message": "Zone de question IA"
+  },
+  "lbl_ai_question_pills": {
+    "message": "Suggestions de questions IA"
+  },
+  "lbl_ai_search_bar": {
+    "message": "Barre de recherche IA"
+  },
+  "lbl_ai_summary_button": {
+    "message": "Bouton de résumé IA"
+  },
+  "lbl_ai_video_summary": {
+    "message": "Résumé vidéo IA"
+  },
+  "lbl_agentforce_ai_chat": {
+    "message": "Chat IA Agentforce"
+  },
+  "lbl_ask_ai_button": {
+    "message": "Bouton « Ask AI »"
+  },
+  "lbl_ask_ai_buttons": {
+    "message": "Boutons « Ask AI »"
+  },
+  "lbl_ask_alexa_questions": {
+    "message": "Questions à Alexa"
+  },
+  "lbl_ask_gordon_button": {
+    "message": "Bouton « Ask Gordon »"
+  },
+  "lbl_ask_learn_button": {
+    "message": "Bouton « Ask Learn »"
+  },
+  "lbl_ask_mongodb_ai_button": {
+    "message": "Bouton « Ask MongoDB AI »"
+  },
+  "lbl_ask_youtube_button": {
+    "message": "Bouton « Ask YouTube »"
+  },
+  "lbl_ask_youtube_filter": {
+    "message": "Filtre « Ask YouTube »"
+  },
+  "lbl_ask_assistant_button": {
+    "message": "Bouton de l’assistant"
+  },
+  "lbl_ask_button": {
+    "message": "Bouton « Ask »"
+  },
+  "lbl_ask_button_on_the_player": {
+    "message": "Bouton « Ask » du lecteur"
+  },
+  "lbl_ask_questions_section": {
+    "message": "Section Poser des questions"
+  },
+  "lbl_chatbase_ai_chat": {
+    "message": "Chat IA Chatbase"
+  },
+  "lbl_customers_say_ai": {
+    "message": "Les clients disent (IA)"
+  },
+  "lbl_forethought_ai_chat": {
+    "message": "Chat IA Forethought"
+  },
+  "lbl_gorgias_chat": {
+    "message": "Chat Gorgias"
+  },
+  "lbl_grok_button": {
+    "message": "Bouton Grok"
+  },
+  "lbl_grok_drawer": {
+    "message": "Panneau Grok"
+  },
+  "lbl_grok_image_button": {
+    "message": "Bouton image Grok"
+  },
+  "lbl_grok_link": {
+    "message": "Lien Grok"
+  },
+  "lbl_grok_menu_item": {
+    "message": "Grok dans le menu"
+  },
+  "lbl_grok_promotion": {
+    "message": "Promo Grok"
+  },
+  "lbl_hubspot_chatbot": {
+    "message": "Chatbot HubSpot"
+  },
+  "lbl_intercom_ai_chat": {
+    "message": "Chat IA Intercom"
+  },
+  "lbl_landbot_ai_chat": {
+    "message": "Chat IA Landbot"
+  },
+  "lbl_livechat_ai_chat": {
+    "message": "Chat IA LiveChat"
+  },
+  "lbl_meta_ai_link": {
+    "message": "Lien Meta AI"
+  },
+  "lbl_qualified_ai_chat": {
+    "message": "Chat IA Qualified"
+  },
+  "lbl_rufus_button": {
+    "message": "Bouton Rufus"
+  },
+  "lbl_rufus_panel": {
+    "message": "Panneau Rufus"
+  },
+  "lbl_search_this_page_link": {
+    "message": "Lien « Rechercher dans cette page »"
+  },
+  "lbl_sparky_ai_button": {
+    "message": "Bouton IA Sparky"
+  },
+  "lbl_today_s_news_ai": {
+    "message": "Actualités du jour (IA)"
+  },
+  "lbl_today_s_news_heading": {
+    "message": "Titre « Actualités du jour »"
+  },
+  "lbl_top_highlights_ai": {
+    "message": "Points forts (IA)"
+  },
+  "lbl_yellow_ai_chat": {
+    "message": "Chat Yellow.ai"
+  },
+  "lbl_zendesk_ai_chat": {
+    "message": "Chat IA Zendesk"
+  }
+}

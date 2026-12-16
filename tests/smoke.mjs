@@ -8,6 +8,7 @@ import { chromium } from 'playwright';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { installI18n } from './i18n-shim.mjs';
 const EDGE_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36 Edg/124.0.0.0";
 const OPERA_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36 OPR/110.0.0.0";
 
@@ -323,7 +324,7 @@ async function getContext() {
     if (!c) continue;
     let w = c.serviceWorkers()[0];
     if (!w) w = await c.waitForEvent('serviceworker', { timeout: 15000 }).catch(() => null);
-    if (w) return { ctx: c, sw: w };
+    if (w) { await installI18n(c); return { ctx: c, sw: w }; }
     await c.close();
   }
   throw new Error('could not load the extension in Chromium');
@@ -572,6 +573,41 @@ console.log('Bing (Copilot search entry points + chips):');
     .catch(() => {});
   ok(await vis('b_sydConvCont'), 'Search group switch off releases Bing Copilot (live)');
   await sw.evaluate(() => QuellSettings.set({ aiEnabled: true }));
+  await page.close();
+}
+
+// --- Bing News (0.7.6): the AI Mode tab goes; stories stay -----------------
+// Live 2026-12-14: /news/search has no #b_results. The "AI Mode" tab is
+// li#b-scopeListItem-copilotsearch in the header scope bar; stories are
+// .news-card items inside #algocore, the boundary there. A story about
+// Copilot that links to copilot.microsoft.com is a result, never a target.
+console.log('Bing News:');
+{
+  const NEWS = `<!doctype html><html><body>
+<header id="b_header"><nav class="b_scopebar"><ul>
+  <li id="li-all"><a href="/search?q=copilot">All</a></li>
+  <li id="b-scopeListItem-copilotsearch"><a id="news-aimode" href="/copilotsearch?q=copilot&amp;FORM=CSSCOP">AI Mode</a></li>
+  <li id="li-news"><a href="/news/search?q=copilot">News</a></li>
+</ul></nav></header>
+<div class="news_core_mainline"><div id="contentid"><main class="main"><div id="algocore">
+  <div class="news-card" id="story-copilot" aria-label="Copilot gets a new look">
+    <a id="story-copilot-a" href="https://copilot.microsoft.com/">Copilot gets a new look</a></div>
+  <div class="news-card" id="story-link"><a href="/copilotsearch?q=story">Why Bing's AI Mode matters</a></div>
+  <div class="news-card" id="story-plain"><a href="https://example.com/n">Weather this week</a></div>
+</div></main></div></div>
+<aside id="news-rail"><div class="news-card" id="rail-story" aria-label="Copilot update"><a id="rail-copilot-a" href="https://copilot.microsoft.com/">Copilot update</a></div></aside></body></html>`;
+  const page = await ctx.newPage();
+  await page.route('https://www.bing.com/news/search**', (r) => r.fulfill({ contentType: 'text/html', body: NEWS }));
+  await page.goto('https://www.bing.com/news/search?q=copilot');
+  const vis = (id) => page.evaluate((i) => document.getElementById(i).getClientRects().length > 0, id);
+  await page.waitForFunction(() => document.getElementById('news-aimode').getClientRects().length === 0, null, { timeout: 4000 })
+    .catch(() => {});
+  ok(!(await vis('news-aimode')), 'Bing News: AI Mode tab hidden');
+  ok(await vis('li-all') && await vis('li-news'), 'Bing News: the other tabs stay');
+  ok(await vis('story-copilot') && await vis('story-copilot-a'), 'Bing News: a story linking to copilot.microsoft.com NOT hidden');
+  ok(await vis('story-link'), 'Bing News: a story linking to /copilotsearch NOT hidden (#algocore guard)');
+  ok(await vis('story-plain'), 'Bing News: unrelated story untouched');
+  ok(await vis('rail-story') && await vis('rail-copilot-a'), 'Bing News: a Copilot story OUTSIDE #algocore stays (only the header tab goes on News)');
   await page.close();
 }
 
@@ -1036,7 +1072,9 @@ await sw.evaluate(() => QuellSettings.set({ firstRunDone: true, whatsNewSeen: '0
   // Master off reads as off, in words.
   await sw.evaluate(() => QuellSettings.set({ enabled: false }));
   await page.reload();
-  await page.waitForTimeout(200);
+  // Wait for the render, not a fixed delay: the popup also loads its messages
+  // (0.7.7), and a slow CI runner had not drawn it after 200 ms.
+  await page.waitForFunction(() => /off/i.test(document.getElementById('pageStatus')?.textContent || ''), null, { timeout: 5000 }).catch(() => {});
   ok(/off/i.test(await page.evaluate(() => document.getElementById('pageStatus').textContent)),
     'status line says Quell is off when the master switch is off');
   await sw.evaluate(() => QuellSettings.set({ enabled: true }));
@@ -1235,7 +1273,13 @@ console.log('Manifest — required host set is frozen:');
   // and disables the extension for the whole installed base on update.
   const strays = [...required].filter((h) => !/^\*:\/\/(www\.google\.[a-z.]+|cn\.bing\.com|www\.bing\.com)\//.test(h));
   ok(strays.length === 0, `no required host outside Google/Bing search (${strays.slice(0, 3).join(', ') || 'none'})`);
-  ok(required.size === 192, `required host count unchanged from 0.4.2 (${required.size})`);
+  // Chrome's install-time warning is per host, not per path: 0.7.6 added
+  // *://www.bing.com/news/search* (Bing News), which is the same host as
+  // *://www.bing.com/search* and so asks for nothing new. Count hosts.
+  const hosts = new Set([...required].map((h) => h.replace(/^\*:\/\/([^/]+)\/.*$/, '$1')));
+  ok(hosts.size === 192, `required host count unchanged from 0.4.2 (${hosts.size})`);
+  // Pinned too, so a new path on an existing host is a deliberate test edit.
+  ok(required.size === 193, `required match patterns as of 0.7.6 (${required.size})`);
 
   const opt = new Set(m.optional_host_permissions || []);
   for (const o of ['*://duckduckgo.com/*', '*://search.brave.com/*', '*://search.yahoo.com/*']) {
@@ -1784,6 +1828,7 @@ console.log('Popup — engines switch (intent path / off path):');
       const u = new URL(r.request().url());
       if (u.pathname.endsWith('popup.js')) return r.fulfill({ contentType: 'text/javascript', body: js });
       if (u.pathname.endsWith('/shared/settings.js')) return r.fulfill({ contentType: 'text/javascript', body: SETTINGS_SRC });
+      if (u.pathname.endsWith('/shared/i18n.js')) return r.fulfill({ contentType: 'text/javascript', body: readFileSync(path.join(EXT, 'src/shared/i18n.js'), 'utf8') });
       if (u.pathname.endsWith('/shared/report-host.js')) return r.fulfill({ contentType: 'text/javascript', body: readFileSync(path.join(EXT, 'src/shared/report-host.js'), 'utf8') });
       if (u.pathname.endsWith('/shared/config.js')) return r.fulfill({ contentType: 'text/javascript', body: readFileSync(path.join(EXT, 'src/shared/config.js'), 'utf8') });
       if (u.pathname.endsWith('/shared/browser.js')) return r.fulfill({ contentType: 'text/javascript', body: readFileSync(path.join(EXT, 'src/shared/browser.js'), 'utf8') });
@@ -1935,6 +1980,7 @@ console.log('Popup — all-sites access is given back when Cookie banners and Po
       const u = new URL(r.request().url());
       if (u.pathname.endsWith('popup.js')) return r.fulfill({ contentType: 'text/javascript', body: js });
       if (u.pathname.endsWith('/shared/settings.js')) return r.fulfill({ contentType: 'text/javascript', body: SETTINGS_SRC });
+      if (u.pathname.endsWith('/shared/i18n.js')) return r.fulfill({ contentType: 'text/javascript', body: readFileSync(path.join(EXT, 'src/shared/i18n.js'), 'utf8') });
       if (u.pathname.endsWith('/shared/report-host.js')) return r.fulfill({ contentType: 'text/javascript', body: readFileSync(path.join(EXT, 'src/shared/report-host.js'), 'utf8') });
       if (u.pathname.endsWith('/shared/config.js')) return r.fulfill({ contentType: 'text/javascript', body: readFileSync(path.join(EXT, 'src/shared/config.js'), 'utf8') });
       if (u.pathname.endsWith('/shared/browser.js')) return r.fulfill({ contentType: 'text/javascript', body: readFileSync(path.join(EXT, 'src/shared/browser.js'), 'utf8') });
@@ -2804,7 +2850,7 @@ console.log('Popup — confirm before AI comes back, site card, breakage report:
     window.__calls = [];
     window.__state = { local: { firstRunDone: true, whatsNewSeen: '0.7.4', ...${JSON.stringify(local)} }, session: { 'tab:7': 4 } };
     window.chrome = {
-      runtime: { id: 'fake', getManifest: () => ({ version: '0.6.0', content_scripts: [] }),
+      runtime: { id: 'fake', getManifest: () => ({ version: window.__ver || '0.6.0', content_scripts: [] }),
         getURL: (p) => ${JSON.stringify(firefox ? 'moz-extension://fake/' : 'chrome-extension://fake/')} + p },
       storage: {
         local: { get: async (d) => ({ ...d, ...window.__state.local }),
@@ -2822,14 +2868,16 @@ console.log('Popup — confirm before AI comes back, site card, breakage report:
     };`;
   const reports = [];
   let endpointStatus = 204;
-  const openPopup = async (local, tabUrl = 'https://www.google.com/search?q=widgets', { ua, where = null, width, firefox = false, cfgSrc } = {}) => {
+  const openPopup = async (local, tabUrl = 'https://www.google.com/search?q=widgets', { ua, where = null, width, firefox = false, cfgSrc, ver } = {}) => {
     const pg = await ctx.newPage();
+    if (ver) await pg.addInitScript({ content: `window.__ver = ${JSON.stringify(ver)};` });
     if (ua) await pg.addInitScript({ content: `Object.defineProperty(navigator, 'userAgent', { get: () => ${JSON.stringify(ua)} });` });
     await pg.route('http://popup.test/**', (r) => {
       const u = new URL(r.request().url());
       if (u.pathname.endsWith('popup.js')) return r.fulfill({ contentType: 'text/javascript', body: js });
       if (u.pathname.endsWith('popup.css')) return r.fulfill({ contentType: 'text/css', body: css });
       if (u.pathname.endsWith('/shared/settings.js')) return r.fulfill({ contentType: 'text/javascript', body: SETTINGS_SRC });
+      if (u.pathname.endsWith('/shared/i18n.js')) return r.fulfill({ contentType: 'text/javascript', body: readFileSync(path.join(EXT, 'src/shared/i18n.js'), 'utf8') });
       if (u.pathname.endsWith('/shared/report-host.js')) return r.fulfill({ contentType: 'text/javascript', body: readFileSync(path.join(EXT, 'src/shared/report-host.js'), 'utf8') });
       if (u.pathname.endsWith('/shared/config.js')) return r.fulfill({ contentType: 'text/javascript', body: cfgSrc || cfg });
       if (u.pathname.endsWith('/shared/browser.js')) return r.fulfill({ contentType: 'text/javascript', body: readFileSync(path.join(EXT, 'src/shared/browser.js'), 'utf8') });
@@ -2937,7 +2985,24 @@ console.log('Popup — confirm before AI comes back, site card, breakage report:
     ok(/doesn’t run on this page/.test(await none.evaluate(() => document.getElementById('pageStatus').textContent)),
       'no tab address and no answer: "Quell doesn’t run on this page."');
     ok(await none.evaluate(() => document.getElementById('siteCard').hidden), '...and no This-site card');
+    ok(await none.evaluate(() => !document.getElementById('mainCard').hidden && document.getElementById('noRunNews').hidden),
+      '...but with no address at all it may be a web page: the settings rows stay');
     await none.close();
+    // A browser page (new tab, settings): the rows give way to the release notes.
+    const realVer = JSON.parse(readFileSync(path.join(EXT, 'manifest.json'), 'utf8')).version;
+    const notesVer = (js.match(/RELEASE_NOTES = \{\s*version: '([^']+)'/) || [])[1];
+    ok(notesVer === realVer, `RELEASE_NOTES.version (${notesVer}) matches the manifest (${realVer}): update the notes with every version`);
+    const nt = await openPopup({}, 'chrome://newtab/', { ver: realVer });
+    ok(await nt.evaluate((v) => document.getElementById('mainCard').hidden && !document.getElementById('noRunNews').hidden
+      && document.getElementById('nrT').textContent === `What’s new in ${v}`
+      && document.querySelectorAll('#nrList li').length > 0, realVer),
+      'a browser page: the settings rows give way to "What’s new in <version>" with its list');
+    await nt.close();
+    // Notes written for another version are never shown there: the rows stay.
+    const old = await openPopup({}, 'chrome://newtab/', { ver: '9.9.9' });
+    ok(await old.evaluate(() => !document.getElementById('mainCard').hidden && document.getElementById('noRunNews').hidden),
+      'notes for a different version than the one running: the settings rows stay');
+    await old.close();
     // An answer that is not a hostname is not believed.
     for (const junk of ['', 'not a host', 42, 'user@evil.example', 'a.example/path?x=1', 'a.example:99']) {
       const j = await openPopup({}, null, { where: junk });
@@ -3337,6 +3402,57 @@ console.log('Quell off — a copy cut off from the extension stands down:');
   ok(!(await banner(p3)), 'a page sending the hand-over signal to a working copy changes nothing');
   await p3.close();
 
+  // 0.7.7: the "is my extension gone" check is not a permanent timer. A hidden
+  // tab holds none; it is looked at when the tab comes back into view, and a
+  // visible tab polls only while it is visible.
+  {
+    const hid = await ctx.newPage();
+    await hid.addInitScript({ content: `window.__ivs=0;const si=window.setInterval;window.setInterval=function(f,ms,...a){window.__ivs++;return si(f,ms,...a);};
+      window.__hid=true;Object.defineProperty(document,'hidden',{configurable:true,get:()=>window.__hid});` });
+    await hid.route('http://cmp-fixture.test/**', (r) => r.fulfill({ contentType: 'text/html', body: CMP_FIXTURE }));
+    await hid.goto('http://cmp-fixture.test/');
+    await hid.addScriptTag({ content: copy('__extA') });
+    await hid.waitForTimeout(400);
+    ok(await hid.evaluate(() => window.__ivs) === 0, 'a hidden tab runs no interval for the extension-gone check');
+    await hid.evaluate(() => { delete window.__extA.runtime.id; });
+    await hid.waitForTimeout(3500);
+    ok(!(await banner(hid)), '...and a hidden tab whose extension is gone is not polled (it waits for the tab to return)');
+    await hid.evaluate(() => { window.__hid = false; document.dispatchEvent(new Event('visibilitychange')); });
+    await until(hid, true);
+    ok(await banner(hid), '...it stands down at once when the tab comes back into view');
+    await hid.close();
+  }
+
+  // 0.7.7: cookies.js looks for a banner before it measures the page. On a page
+  // with none, however much it mutates, the guard's page walk (getComputedStyle
+  // per node) does not run; with a banner it still does, once, before hiding.
+  {
+    const body = Array.from({ length: 400 }, (_, i) => `<p>Paragraph ${i} of page text.</p>`).join('');
+    const run = async (banner) => {
+      const pg = await ctx.newPage();
+      await pg.addInitScript({ content: `window.__gcs=0;const o=window.getComputedStyle.bind(window);window.getComputedStyle=function(...a){window.__gcs++;return o(...a);};` });
+      await pg.route('http://measure.test/**', (r) => r.fulfill({ contentType: 'text/html',
+        body: `<!doctype html><html><body><main>${body}</main>${banner ? '<div id="onetrust-banner-sdk">cookies</div>' : ''}</body></html>` }));
+      await pg.goto('http://measure.test/');
+      await pg.addScriptTag({ content: copy('__extA') });
+      await pg.waitForTimeout(300);
+      const base = await pg.evaluate(() => window.__gcs);
+      await pg.evaluate(async () => {
+        for (let i = 0; i < 20; i++) { const p = document.createElement('p'); p.textContent = 'live ' + i; document.querySelector('main').appendChild(p); await new Promise((r) => setTimeout(r, 30)); }
+      });
+      await pg.waitForTimeout(200);
+      const after = await pg.evaluate(() => window.__gcs);
+      const hidden = banner ? !(await pg.evaluate(() => document.getElementById('onetrust-banner-sdk').getClientRects().length > 0)) : true;
+      await pg.close();
+      return { base, grown: after - base, hidden };
+    };
+    const none = await run(false);
+    ok(none.grown < 50, `no banner on the page: 20 mutations cost ${none.grown} getComputedStyle calls (no page walk per sweep)`);
+    const withB = await run(true);
+    ok(withB.hidden && withB.base > 0, `a banner present: it is hidden and the guard still measured before hiding (${withB.base} calls)`);
+    ok(withB.grown < 50, `...and later mutations do not re-measure (${withB.grown} calls)`);
+  }
+
   // The other two scripts Quell puts into pages on a grant stand down the same way.
   const shownIn = (pg, x) => pg.evaluate((i) => document.getElementById(i).getClientRects().length > 0, x);
   const untilIn = (pg, x, want) => pg.waitForFunction(([i, w]) => (document.getElementById(i).getClientRects().length > 0) === w,
@@ -3481,6 +3597,14 @@ console.log('Popup (Moonlit) — height, hidden list, Peek and Undo, first run, 
     const p = await openReal({ scheme });
     ok(/Hid 2 things on this page\./.test(await p.evaluate(() => document.getElementById('pageStatus').textContent)),
       `${scheme}: the headline counts what was hidden on this page`);
+    if (scheme === 'dark') {
+      // 0.7.6: the toolbar count piles up on pages that never fully reload (YouTube)
+      // and after off/on; the headline must still agree with the list.
+      await p.evaluate(async () => { const all = await chrome.storage.session.get(null); const up = {}; for (const k of Object.keys(all)) if (k.startsWith('tab:')) up[k] = 9; await chrome.storage.session.set(up); });
+      await p.reload(); await p.waitForTimeout(900);
+      ok(/Hid 2 things on this page\./.test(await p.evaluate(() => document.getElementById('pageStatus').textContent)) && await p.evaluate(() => document.querySelectorAll('.item').length) === 2,
+        'a piled-up toolbar count does not make the headline disagree with the list');
+    }
     const f = await fits(p);
     ok(f.bodyW === 360 && f.bodyH <= 560 && f.w <= 360 && f.mainOver <= 0,
       `${scheme}: the default popup is 360 x ${f.bodyH} (max 560), nothing scrolls (page ${f.w}x${f.h}, main overflow ${f.mainOver})`);
@@ -3677,7 +3801,7 @@ console.log('Popup (Moonlit) — height, hidden list, Peek and Undo, first run, 
     await p.click('#pauseBtn');
     await p.waitForTimeout(500);
     ok(JSON.stringify((await sw.evaluate(() => QuellSettings.get({ aiAllowlist: [] }))).aiAllowlist) === '["www.google.com"]', 'Pause here (Always) puts the site in the same allowlist "Keep AI on this site" uses');
-    ok(/Paused on google\.com/.test(await p.evaluate(() => document.getElementById('pageStatus').textContent)) && await p.evaluate(() => document.getElementById('app').dataset.state) === 'paused', 'the popup reads paused');
+    ok(/Paused here/.test(await p.evaluate(() => document.getElementById('pageStatus').textContent)) && /google\.com · until you resume/.test(await p.evaluate(() => document.getElementById('subLine').textContent)) && await p.evaluate(() => document.getElementById('app').dataset.state) === 'paused', 'the popup reads paused');
     await g.waitForFunction(() => getComputedStyle(document.getElementById('ai-block')).display !== 'none', null, { timeout: 10000 }).catch(() => {});
     ok(await shownG('ai-block') && await organicAll(), 'the page is as Google serves it while paused');
     ok(await p.evaluate(() => window.__tracked.some((m) => m.name === 'pause')), 'pause is tracked');
@@ -3813,6 +3937,29 @@ console.log('Pop-ups: in-flow header controls are kept (WebMD):');
   ok(await shown('webmd-signin') && await shown('webmd-main'), 'WebMD: header Log in link and the page content stay');
   ok(!(await shown('webmd-real-modal')), 'WebMD: a real fixed newsletter box with the same class is still hidden');
   ok(await pg.evaluate(() => document.querySelector('#webmd-subscribe button').getBoundingClientRect().width > 0), 'WebMD: the Subscribe button keeps its size (no collapse)');
+  await pg.close();
+}
+
+// --- 0.7.6: Walmart header callouts, in Spanish and English ------------------------
+console.log('Pop-ups: Walmart header callouts (any page language):');
+{
+  const FIXD = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures');
+  const popSrc = SETTINGS_SRC + '\n' + readFileSync(path.join(EXT, 'src/content/popups.js'), 'utf8');
+  const stub = `window.__state={popupsEnabled:true};window.__cbs=[];window.__sent=[];
+    window.chrome={storage:{local:{get:async(d)=>({...d,...window.__state})},onChanged:{addListener:(f)=>window.__cbs.push(f)}},
+      runtime:{sendMessage:async(m)=>{ if(m.type==='blocked'){window.__sent.push(m);return;} if(m.type==='popupRules') return {generic:[],site:[]}; }}};`;
+  const pg = await ctx.newPage();
+  await pg.route('http://www.walmart.com/**', (r) => r.fulfill({ contentType: 'text/html', body: readFileSync(path.join(FIXD, 'walmart-header.html'), 'utf8') }));
+  await pg.addInitScript({ content: stub + '\n' + popSrc });
+  await pg.goto('http://www.walmart.com/');
+  await pg.waitForTimeout(1200);
+  const shown = (id) => pg.evaluate((i) => { const e = document.getElementById(i); return !!e && e.getClientRects().length > 0 && getComputedStyle(e).display !== 'none'; }, id);
+  ok(!(await shown('callout-es')), 'Walmart: the Spanish callout ("Cerrar …" close button) is hidden');
+  ok(!(await shown('callout-en')), 'Walmart: the English callout ("Close …" close button) is hidden');
+  ok(await shown('menu-layer'), 'Walmart: a layer with links (a real menu) stays');
+  ok(await shown('menu-roles'), 'Walmart: a buttons-only menu with menu roles stays');
+  ok(await shown('menu-buttons'), 'Walmart: a layer with more than its one close button stays');
+  ok(await shown('lang-btn') && await shown('main'), 'Walmart: the language button and the page stay');
   await pg.close();
 }
 
@@ -3960,6 +4107,7 @@ console.log('Links (real browser, local server):');
     headless: true, channel: 'chromium',
     args: [`--disable-extensions-except=${copy}`, `--load-extension=${copy}`, '--host-resolver-rules=MAP *.amazon.com 127.0.0.1, MAP www.google.com 127.0.0.1, MAP shop.test 127.0.0.1', '--ignore-certificate-errors'],
   });
+  await installI18n(lc);
   const lsw = lc.serviceWorkers()[0] || await lc.waitForEvent('serviceworker', { timeout: 15000 });
   const set = (p) => lsw.evaluate((x) => QuellSettings.set(x), p);
 
@@ -4082,7 +4230,7 @@ console.log('Popup: sign-up prompts switch and the Links group:');
       const f = (n, t) => r.fulfill({ contentType: t, body: readFileSync(path.join(EXT, n), 'utf8') });
       if (u.pathname.endsWith('popup.js')) return r.fulfill({ contentType: 'text/javascript', body: js });
       if (u.pathname.endsWith('popup.css')) return r.fulfill({ contentType: 'text/css', body: css });
-      for (const n of ['settings', 'report-host', 'config', 'browser', 'grant']) if (u.pathname.endsWith(`/shared/${n}.js`)) return f(`src/shared/${n}.js`, 'text/javascript');
+      for (const n of ['settings', 'i18n', 'report-host', 'config', 'browser', 'grant']) if (u.pathname.endsWith(`/shared/${n}.js`)) return f(`src/shared/${n}.js`, 'text/javascript');
       return r.fulfill({ contentType: 'text/html', body: html });
     });
     await pg.addInitScript({ content: fake(o) });

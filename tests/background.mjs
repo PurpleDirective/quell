@@ -440,6 +440,19 @@ for (const [label, storage] of [
     'and disables the cookie network rules');
 }
 {
+  // AI on websites holds the same access: revoking it switches that off too,
+  // so its popup row does not keep reading "on" (0.7.6).
+  const h = boot({ granted: ['<all_urls>'], storage: { aiWebOn: true, aiWebAccess: true }, sync: {}, tabs: [] });
+  await h.chrome.runtime.onStartup.fire();
+  await settle();
+  h.reset();
+  h.state.grant([]);
+  await h.chrome.permissions.onRemoved.fire({ origins: ['<all_urls>'] });
+  await settle();
+  ok(h.of('storage.local.set').some((o) => o.aiWebAccess === false),
+    'revoking <all_urls> switches AI-on-websites access off as well');
+}
+{
   // A removal event that leaves <all_urls> in place touches neither switch.
   const h = boot({ granted: ['<all_urls>'], storage: { cookieEnabled: true }, sync: {}, tabs: [] });
   await h.chrome.runtime.onStartup.fire();
@@ -899,8 +912,11 @@ console.log('Background — usage counts:');
   await h.chrome.runtime.onMessage.fire({ type: 'quell:track', name: 'firstrun_done' }, welcome);
   await h.chrome.runtime.onMessage.fire({ type: 'blocked', count: 3, feature: 'cookies' }, { tab: { id: 1 } });
   await h.chrome.runtime.onMessage.fire({ type: 'blocked', count: 2 }, { tab: { id: 1 } });
+  await h.chrome.runtime.onMessage.fire({ type: 'blocked', count: 4, feature: 'aiweb' }, { tab: { id: 1 } });
   await settle(); await settle();
   const b = counted(h);
+  ok(b && !('aiweb' in b.hides) && b.hides.ai === 2, 'on: AI-on-websites hides are not filed under search (no aiweb key, ai unchanged)');
+  ok(h.local.totalBlocked === 9, 'on: AI-on-websites hides still count toward the lifetime total');
   ok(b && b.events.popup_open === 1 && !b.events.undo && !b.events.peek, 'on: Quell\'s own popup is counted; another extension and a content script on a web page are not');
   ok(b && b.events.firstrun_skip === 1, 'on: the welcome tab (an extension page in a tab) is counted');
   ok(b && b.events.firstrun_done === 1, 'on: the upgrade card\'s Save (firstrun_done) is a known event');
