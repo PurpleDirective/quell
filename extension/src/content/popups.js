@@ -363,7 +363,10 @@
   // the app" button stays), never content, never a bar with no way to dismiss it.
   // (JavaScript's \b only knows ASCII letters, so the words with accents use
   // "not preceded / followed by a letter" instead.)
-  const APPBAR_RE = /(?:^|[^\p{L}])(?:app|apps|appli\p{L}*|aplicaci[oó]n|aplicativo|aplikacj\p{L}*)(?![\p{L}])|アプリ|앱|ऐप/iu;
+  // "application" is an English word too ("Applications are open", "continue your
+  // application"): the French/Italian forms count only with an article or
+  // possessive in front, never bare (0.7.7 review).
+  const APPBAR_RE = /(?:^|[^\p{L}])(?:app|apps|appli|aplicaci[oó]n|aplicativo|aplikacj\p{L}*|(?:l['’]|notre\s|votre\s|cette\s)application|(?:l['’]|nostra\s|questa\s)applicazione)(?![\p{L}])|アプリ|앱|ऐप/iu;
   const APP_VERB = new RegExp('\\b(?:get|save|open|use|download|install|continue|try)\\b|(?:^|[^\\p{L}])(?:'
     + '[öo]ffnen|laden|herunterladen|installieren|nutzen|verwenden|holen|'
     + 'abrir|descargar?|usar?|instalar?|obt[eé]n|continuar|ouvrir|t[eé]l[eé]charger|installer|utiliser|obtenir|continuer|'

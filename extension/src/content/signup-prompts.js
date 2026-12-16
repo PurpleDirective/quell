@@ -84,7 +84,7 @@
     + 'iniciar sesi[oó]n|inicia sesi[oó]n|crear (?:una )?cuenta|continuar con (?:google|apple|facebook|correo)|ya tienes una cuenta|'
     + "se connecter|connectez-vous|cr[eé]er un compte|continuer avec (?:google|apple|facebook|e-mail|l.e-mail)|vous avez d[eé]j[aà] un compte|"
     + 'accedi|crea (?:un )?account|continua con (?:google|apple|facebook|email)|hai gi[aà] un account|'
-    + 'fa[cç]a login|fazer login|iniciar sess[aã]o|inicie sess[aã]o|entrar|criar (?:uma )?conta|continuar com (?:google|apple|facebook|e-mail)|j[aá] tem uma conta|'
+    + 'fa[cç]a login|fazer login|iniciar sess[aã]o|inicie sess[aã]o|entr(?:ar|e) na (?:sua )?conta|entr(?:ar|e) com (?:google|apple|facebook|e-mail)|criar (?:uma )?conta|continuar com (?:google|apple|facebook|e-mail)|j[aá] tem uma conta|'
     + 'inloggen|account aanmaken|doorgaan met (?:google|apple|facebook|e-mail)|heb je al een account|'
     + 'zaloguj si[eę]|za[łl]ó[żz] konto|kontynuuj z (?:google|apple|facebook|e-mail)|masz ju[żz] konto'
     + ')(?![\\p{L}])|ログイン|サインイン|アカウント(?:を)?作成|(?:Google|Apple|Facebook|メール)で続ける|すでにアカウントをお持ち|'
@@ -92,8 +92,10 @@
     + 'लॉग इन|साइन इन|खाता बनाएं|पहले से खाता है', 'iu');
   const PROMPT_REGISTER_RE = new RegExp('(?:^|[^\\p{L}])(?:'
     + 'registrieren|anmelden|jetzt beitreten|kostenlos registrieren|'
-    + 'reg[ií]strate|registrarse|[uú]nete|'
-    + "s.inscrire|inscrivez-vous|rejoindre|"
+    // Bare "únete" / "rejoindre" also mean joining a meeting or a group: only
+    // their sign-up forms count (0.7.7 review).
+    + 'reg[ií]strate|registrarse|[uú]nete gratis|[uú]nete a (?:nosotros|la comunidad)|'
+    + "s.inscrire|inscrivez-vous|rejoignez-nous|"
     + 'registrati|iscriviti|'
     + 'cadastre-se|cadastrar|inscreva-se|registe-se|'
     + 'registreren|aanmelden|'

@@ -47,7 +47,11 @@
   // header or article, never one that still holds other content). A separator
   // that sat beside it ("or", a bar, a slash) goes too, so none is left dangling.
   // "or" / "and" in the page's language (en de es fr it pt nl pl ja ko hi).
-  const SEP = /^(or|and|oder|und|o|y|ou|et|e|of|en|lub|albo|i|oraz|または|あるいは|と|또는|및|그리고|या|और|\||\/|·|•|-|–|—)$/i;
+  // One- and two-letter words ("o", "y", "i", "en", "of"…) count only as a bare,
+  // lower-case text node: as an element ("EN" language label, an "i" info marker)
+  // they are page content, not a separator (0.7.7 review).
+  const SEP = /^(or|and|oder|und|lub|albo|oraz|または|あるいは|또는|및|그리고|या|और|\||\/|·|•|-|–|—)$/i;
+  const SEP_SHORT = /^(o|y|ou|et|e|of|en|i|と)$/;
   const OWNER = 'aiweb';
   function hideSeparator(el, what) {
     const E = S.emptied;
@@ -55,7 +59,7 @@
       let sib = el[dir + 'Sibling'];
       while (sib && sib.nodeType === 3 && !sib.nodeValue.trim()) sib = sib[dir + 'Sibling'];
       if (!sib) continue;
-      if (sib.nodeType === 3 && SEP.test(sib.nodeValue.trim())) {
+      if (sib.nodeType === 3 && (SEP.test(sib.nodeValue.trim()) || SEP_SHORT.test(sib.nodeValue.trim()))) {
         const span = document.createElement('span');
         sib.parentNode.replaceChild(span, sib);
         span.appendChild(sib);

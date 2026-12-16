@@ -174,8 +174,8 @@ window.Quell.L = window.Quell.L || {
   // own blog/help pages (checked 2026-12-15); the rest are not re-read on live pages.
   aiOverview: [
     'ai overview', 'übersicht mit ki', 'ki-übersicht', 'vista creada con ia', 'descripción general creada por ia',
-    'aperçu ia', 'présentation ia', 'panoramica ia', 'panoramica ai', 'visão geral criada por ia',
-    'visão geral de ia', 'vista geral de ia', 'vista geral criada por ia', 'ai-overzicht', 'przegląd od ai', 'ai による概要', 'ai の概要', 'ai 개요',
+    'aperçu ia', 'panoramica ia', 'visão geral criada por ia',
+    'vista geral criada por ia', 'ai-overzicht', 'przegląd od ai', 'ai による概要', 'ai 개요',
     'एआई से खास जानकारी', 'एआई ओवरव्यू',
   ],
   // The AI Mode surface (tab, heading, Bing News tab).

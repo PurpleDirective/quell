@@ -31,7 +31,9 @@
       // "Search Assist" is ALSO the nav toggle link's text, so the label alone
       // is too generic — require the answer testid to co-occur in the block,
       // the same guard shape google.js uses for People-also-ask.
-      labelRequires: '[data-testid*="duckassist"]',
+      // The answer card's own testid, exactly: a duckassist trigger inside another
+      // card (a Wikipedia box) must not take that card (0.7.7 review).
+      labelRequires: '[data-testid="duckassist-answer-content"]',
       block: 'li[data-layout], .react-results--main > li',
       // The organic boundary is the organic RESULT, not the results list —
       // DDG renders its AI card as a sibling <li> inside the same
@@ -46,6 +48,9 @@
       // Duck.ai (a duck.ai address or ia=chat) and the Search Assist toggle
       // (an assist= parameter).
       chipHref: /duck\.ai|[?&]ia=chat|[?&]assist=/i,
+      // A vertical tab (Images, Videos, News…) can carry the user's own assist=
+      // setting in its link; it is never the AI chip (0.7.7 review).
+      chipNotHref: /[?&]ia=(?:images|videos|news|maps|shopping|places)\b/i,
       // Web results only. `/?q=…&ia=chat` is Duck.ai — a chat the user opened
       // on purpose — and ia=images/videos/news are other verticals; none of
       // them are a place to be rewriting the URL.
@@ -263,7 +268,9 @@
     if (cfg.chipText) {
       for (const a of document.querySelectorAll('a, button, [role="tab"]')) {
         if (isOrganic(a) || a.dataset.quellHidden === '1' || a.closest('[data-quell-hidden="1"]')) continue;
-        const chip = cfg.chipText.test((a.textContent || '').trim()) || (cfg.chipHref && cfg.chipHref.test(a.getAttribute('href') || ''));
+        const href = a.getAttribute('href') || '';
+        const chip = cfg.chipText.test((a.textContent || '').trim())
+          || (cfg.chipHref && cfg.chipHref.test(href) && !(cfg.chipNotHref && cfg.chipNotHref.test(href)));
         if (!chip || a.getBoundingClientRect().top + scrollY > 260) continue;
         const tabEl = a.closest('li, [role="tab"]') || a;
         tabEl.style.setProperty('display', 'none', 'important');

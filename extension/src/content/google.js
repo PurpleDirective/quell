@@ -31,7 +31,12 @@
     'div[data-attrid="AIOverview" i]',
     '.M8OgIe',
     '.YzCcne',
-    ...L.aiOverview.flatMap((l) => [`div[aria-label="${l}" i]`, `[data-hveid] [aria-label*="${l}" i]`]),
+    // English keeps its contains-match (verified live). A translated label only
+    // matches exactly: as a contains-match, "présentation ia" hid an organic
+    // video titled "Présentation IA générative…" (0.7.7 review).
+    ...L.aiOverview.flatMap((l) => (l === 'ai overview'
+      ? [`div[aria-label="${l}" i]`, `[data-hveid] [aria-label*="${l}" i]`]
+      : [`div[aria-label="${l}" i]`, `[data-hveid] [aria-label="${l}" i]`])),
   ];
 
   // The Gemini selectors target upsell chips/promos in Google's own chrome —
@@ -59,6 +64,10 @@
 
   // Text-resilient pass — anchors on the human-readable label, not class names.
   const LABELS = [...L.aiOverview, ...L.aiMode, ...L.aiOther];
+  // Only the English labels (verified live) may match as a prefix ("AI Overview ·
+  // Learn more"); every translated label must be the element's whole text.
+  const EN_PREFIX = new Set(['ai overview', 'ai mode', 'generative ai', 'search with ai']);
+  const labelHit = (txt, l) => txt === l || (EN_PREFIX.has(l) && txt.startsWith(l));
   const BLOCK_SEL = '#rso > div, #center_col > div, [data-hveid], .MjjYud, .ULSxyf, .hlcw0c';
 
   // Live per-surface state, refreshed by applyState(). Read by sweep() and by
@@ -150,13 +159,13 @@
       if (el.closest('a')) continue;
       const txt = L.norm(el.getAttribute('aria-label') || el.textContent);
       if (!txt || txt.length > 40) continue;
-      if (!LABELS.some((l) => txt === l || txt.startsWith(l))) continue;
+      if (!LABELS.some((l) => labelHit(txt, l))) continue;
 
       // Classify BEFORE hiding. Sitting inside a PAA item wins over the label
       // text: Google labels the clicked answer "AI Overview" too, and that
       // label is exactly why the old single switch could not tell them apart.
       const paa = paaContainer(el);
-      const surface = paa ? 'paa' : (L.aiMode.some((m) => txt.startsWith(m)) ? 'aiMode' : 'overview');
+      const surface = paa ? 'paa' : (L.aiMode.some((m) => labelHit(txt, m)) ? 'aiMode' : 'overview');
       if (!surfaces[surface]) continue;
 
       let block = el.closest(BLOCK_SEL) || el.parentElement;

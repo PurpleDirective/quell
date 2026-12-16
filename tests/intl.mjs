@@ -123,6 +123,22 @@ console.log('Google in each language: AI hidden, organic never hidden:');
     ok(await vis(pg, 'ask'), 'an unrelated text box on a results page is not hidden');
     await pg.close();
   }
+  // Organic traps (0.7.7 review): a translated label inside an organic result's
+  // aria-label, or starting an organic non-link heading, must not hide it.
+  for (const [code, word] of [['fr', 'Aperçu IA'], ['de', 'Übersicht mit KI'], ['it', 'Panoramica IA']]) {
+    await set({ enabled: true });
+    const trap = `<!doctype html><html><head><meta charset="utf-8"><title>q</title></head><body>
+      <div id="rcnt"><div id="center_col"><div id="rso">
+        <div class="MjjYud" id="t1" data-hveid="11"><a href="https://example.com/v" aria-label="${esc(word)} générative en 10 minutes"><h3>Vidéo</h3></a></div>
+        <div class="MjjYud" id="t2" data-hveid="12"><div role="heading" aria-level="3">${esc(word)} : les bases</div><a href="https://example.com/b"><h3>Guide</h3></a></div>
+      </div></div></div></body></html>`;
+    const pg = await ctx.newPage();
+    await pg.route('https://www.google.com/search**', (r) => r.fulfill({ contentType: 'text/html', body: trap }));
+    await pg.goto('https://www.google.com/search?q=ia', { waitUntil: 'domcontentloaded' });
+    await pg.waitForTimeout(1200);
+    ok(await vis(pg, 't1') && await vis(pg, 't2'), `${code}: organic results whose aria-label or heading merely contains "${word}" stay`);
+    await pg.close();
+  }
   await set({ enabled: true });
 }
 
@@ -192,6 +208,24 @@ console.log('Pop-ups in each language: sign-in, cart and checkout kept; newslett
     await pg.goto('http://de.test/');
     await pg.waitForTimeout(1800);
     ok(await vis(pg, 'de-login') && !(await vis(pg, 'de-news')) && await vis(pg, 'pw'), 'de: "Anmelden" alone is a sign-in and stays; "Newsletter anmelden" is a newsletter and goes; a password form stays');
+    await pg.close();
+  }
+  // English "application" is not an app (0.7.7 review): announcement and resume bars stay.
+  {
+    const pg = await ctx.newPage();
+    await pg.setViewportSize({ width: 1100, height: 800 });
+    const html = `<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0">
+      <div id="b1" style="width:100%;height:56px;display:flex;justify-content:space-between;background:#eee"><span>Applications for the 2027 program are now open. Apply by March 1.</span><button aria-label="Close">×</button></div>
+      <div id="b2" style="width:100%;height:56px;display:flex;justify-content:space-between;background:#eee"><span>Continue your application where you left off.</span><button aria-label="Close">×</button></div>
+      <div id="b3" style="width:100%;height:56px;display:flex;justify-content:space-between;background:#eee"><span>Ouvrir l’application</span><button aria-label="Fermer">×</button></div>
+      <div id="page"><p>Placeholder page text.</p></div></body></html>`;
+    await pg.route('http://uni.test/**', (r) => r.fulfill({ contentType: 'text/html', body: html }));
+    // Same switches as the per-language block above, so the pop-ups layer is live.
+    await pg.addInitScript({ content: stub({ enabled: true, popupsEnabled: true, hideNewsletters: true, hideChat: true, hideAppBanners: true }, `if(m.type==='popupRules') return {generic:['#none'],site:[]};`) + '\n' + POPUPS });
+    await pg.goto('http://uni.test/');
+    await pg.waitForTimeout(1800);
+    ok(await vis(pg, 'b1') && await vis(pg, 'b2'), 'en: "Applications are open" and "continue your application" bars stay');
+    ok(!(await vis(pg, 'b3')), 'fr: "Ouvrir l’application" is still an app bar and goes');
     await pg.close();
   }
 }
