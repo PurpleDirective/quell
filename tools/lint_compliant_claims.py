@@ -46,9 +46,9 @@ it reads as an unqualified product claim:
 DOCUMENTED GAP (precision over recall — a merge-blocking lint must not cry wolf):
 a bare "we are compliant" with NO standard token and NO intensifier on the line is
 deliberately NOT flagged — it collides with legitimate UI states ("All compliant",
-a delegation log that "is compliant" once signed). Every one of the 3 historical
-incidents was a "<standard> Compliant" claim, all of which ARE caught. Reviewers
-still catch the rare standardless case; new patterns can be added here.
+a delegation log that "is compliant" once signed). Real overclaims have taken the
+"<standard> Compliant" shape, which IS caught. Reviewers still catch the rare
+standardless case; new patterns can be added here.
 
 USAGE
 -----
@@ -74,14 +74,13 @@ import sys
 # Scope: which files count as "regulated customer-facing surfaces"            #
 # --------------------------------------------------------------------------- #
 
-# Rendered/marketing surfaces. NOTE: internal compliance docs (*.md under
-# compliance/, validation/, audits/) are intentionally OUT of scope — they
-# legitimately discuss compliance and are not customer-facing rendered copy.
+# Rendered pages only. Markdown docs are out of scope: they may legitimately
+# discuss compliance and are not customer-facing rendered copy.
 INCLUDE_EXTS = (".html", ".htm", ".jinja", ".jinja2", ".j2", ".astro")
 
 # Explicit cert/claim-builder source files scanned even though they are .py.
 # (Add basenames here when claim strings live in code rather than templates.)
-INCLUDE_BASENAMES = ("signature_service.py",)
+INCLUDE_BASENAMES = ()
 
 EXCLUDE_DIRS = {
     ".git", "node_modules", ".next", ".open-next", ".wrangler", ".venv",
@@ -403,29 +402,29 @@ def is_allowlisted(relpath: str, lineno: int, entries) -> bool:
 # --------------------------------------------------------------------------- #
 
 _SELFTEST_POSITIVE = [
-    '<p class="footnote">Signed via PurpleSign. UETA / E-SIGN compliant.</p>',
-    "<p>Signed via PurpleSign. UETA/E-SIGN compliant.</p>",
-    "Our CTMS is 21 CFR Part 11 compliant.",
+    '<p class="footnote">Signed via Acme Sign. UETA / E-SIGN compliant.</p>',
+    "<p>Signed via Acme Sign. UETA/E-SIGN compliant.</p>",
+    "Our records system is 21 CFR Part 11 compliant.",
     "HIPAA compliant document storage for clinical sites.",
     "PI e-signatures — legally compliant, timestamped, re-sign built in.",
     "Fully compliant with SOC 2 Type II controls.",
     "Our platform is compliant with 21 CFR Part 11.",
     "We guarantee HIPAA compliance for your trial site.",
     "Achieve full Part 11 compliance out of the box.",
-    "Signed via PurpleSign. E-SIGN Act compliant.",  # real E-SIGN token, still caught
+    "Signed via Acme Sign. E-SIGN Act compliant.",  # real E-SIGN token, still caught
 ]
 
 _SELFTEST_NEGATIVE = [
     '<!-- never an unqualified "compliant" claim here -->',
     "{# CSP nonce keeps the indicator styles CSP-compliant #}",
     "Designed and tested against 21 CFR Part 11.",
-    "Nexrial is designed to support HIPAA-compliant clinical research operations.",
-    "We are not HIPAA compliant. Do not use QuillPDF for PHI.",
+    "Acme is designed to support HIPAA-compliant clinical research operations.",
+    "We are not HIPAA compliant. Do not use Acme for PHI.",
     "not covered by a BAA and is not a HIPAA-compliant service.",
     'q: "Are you HIPAA compliant?",',
     '<div class="compliance-row">',
     '<h2><span class="sec-num">9</span> HIPAA Compliance</h2>',
-    "Compliance-first CTMS for clinical research sites.",
+    "Compliance-first software for clinical research sites.",
     "Never miss a compliance date. Deadlines surface on your dashboard.",
     "{% if reg_urgent == 0 %}All compliant{% endif %}",
     "Structured, compliant, precise.",

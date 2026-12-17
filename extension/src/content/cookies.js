@@ -264,7 +264,7 @@
   // selectors above) server-render the banner and bind its handler from a
   // `defer`/async script that has not run yet. The click went into the void,
   // `rejected` latched on it, and the banner was then hidden: no choice
-  // recorded, exactly the silent no-op the listing says cannot happen.
+  // recorded, exactly the silent no-op Quell promises cannot happen.
   //
   // Two changes. (1) Nothing is clicked while the document is still parsing:
   // `defer` scripts run before DOMContentLoaded, so the first attempt waits

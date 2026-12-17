@@ -712,7 +712,7 @@ console.log('Live-apply (no reload):');
 // --- LIVE-APPLY: Clean Web switches both ways without a reload ---
 console.log('Live-apply (Clean Web round trip):');
 {
-  // Waits on STATE, not on a clock (0.6.0 review #3: a fixed 10 s wait on a
+  // Waits on STATE, not on a clock (0.6.0: a fixed 10 s wait on a
   // storage.sync change went 298/2 under load). Each step first proves the
   // content script is live on the page it is about to act on, then waits for
   // the navigation itself. The bound (60 s) only exists so a real failure ends.
@@ -2408,7 +2408,7 @@ console.log('Engines — undoClean survives a site-added fragment:');
 // banner when the user asks to review consent (Complianz "Manage consent",
 // OneTrust's floating button) — same control, now visible, the user already
 // accepted. The vendor's own consent-state cookie is what says a choice exists.
-console.log('Cookie reject-all — the vendor consent cookie wins (review finding a):');
+console.log('Cookie reject-all — the vendor consent cookie wins:');
 {
   const src = (SETTINGS_SRC + '\n' + readFileSync(path.join(EXT, 'src/content/cookies.js'), 'utf8'));
   const stubOn = `window.chrome={storage:{local:{get:async(d)=>({...d,cookieReject:true})},onChanged:{addListener(){}}},runtime:{sendMessage(){}}};`;
@@ -2482,7 +2482,7 @@ console.log('Cookie reject-all — the vendor consent cookie wins (review findin
 // --- PR #875 review (b): a disconnect is not a confirmation ------------------
 // A click that went into the void and was followed by the CMP re-rendering its
 // banner (replacing the node) used to latch `rejected` with no choice made.
-console.log('Cookie reject-all — a re-render is not a confirmation (review finding b):');
+console.log('Cookie reject-all — a re-render is not a confirmation:');
 {
   const src = (SETTINGS_SRC + '\n' + readFileSync(path.join(EXT, 'src/content/cookies.js'), 'utf8'));
   const stubOn = `window.chrome={storage:{local:{get:async(d)=>({...d,cookieReject:true})},onChanged:{addListener(){}}},runtime:{sendMessage(){}}};`;
@@ -2790,7 +2790,7 @@ console.log('Pop-ups layer (off by default; never hides page content):');
     for (const x of all) {
       const last = x.trim().split(/[\s>+~]+/).pop().toLowerCase();
       if (['main', 'article', 'header', 'footer', 'nav', 'section', 'div'].includes(last)
-          || /^(html|body)(?![\w-])|^:root/.test(last)          // html/body in ANY form (review #2)
+          || /^(html|body)(?![\w-])|^:root/.test(last)          // html/body in ANY form
           || /^[#.](main|content|page|app|root|wrapper|container)$/.test(last)
           || /^[#.]?(modal|modal-backdrop|overlay|popup|dialog|ui-widget-overlay|ui-dialog|lightbox|backdrop)$/.test(last)) bad.push(x);
     }

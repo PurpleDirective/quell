@@ -118,7 +118,7 @@ for (const [name, body, want] of [
     'IDN: punycode accepted, raw Unicode refused (the browser always reports punycode)');
 }
 
-console.log('Report Worker — only Quell may post (review #7):');
+console.log('Report Worker — only Quell may post:');
 {
   const MOZ = 'moz-extension://0c7e7a3e-1b2c-4d5e-8f90-123456789abc';
   for (const [name, origin, want] of [
@@ -154,7 +154,7 @@ console.log('Report Worker — only Quell may post (review #7):');
   ok(r.status === 403 && e.CLIENT_LIMITER.keys.length === 0, 'a refused origin never reaches the limiter or the database');
 }
 
-console.log('Report Worker — the host rule is the extension\'s, shared (review #6):');
+console.log('Report Worker — the host rule is the extension\'s, shared:');
 {
   const extSrc = readFileSync(path.join(DIR, '../../extension/src/shared/report-host.js'), 'utf8');
   const wSrc = readFileSync(path.join(DIR, 'src/index.js'), 'utf8');

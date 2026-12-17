@@ -204,7 +204,8 @@ anyone, for free, so for ads we recommend it.
 - It does **not** track you. It sends a breakage report only when you choose to
   (a domain and a version number), and anonymous usage counts only if you said
   yes. When you remove Quell, the browser opens a goodbye page whose address
-  carries the Quell version and browser name (see
+  carries the Quell version and browser name (and the install id, only while
+  usage counts are on; see
   [Privacy & permissions](#privacy--permissions)).
 
 ## Install (developer / unpacked)
@@ -258,8 +259,9 @@ requires its `technicalAndInteraction` data-collection permission. The uninstall
 extension **sync** storage, so the browser syncs them to **your own** browser
 account (Google / Mozilla) when you are signed in with sync on;
 Purple Directive never receives them. Firefox for Android and Opera do not sync
-extension settings, so there they stay on the device. Three grant-bound switches (other engines,
-cookie banners, pop-ups) and the hidden-items counter stay on each device.
+extension settings, so there they stay on the device. The switches tied to a permission
+(other engines, cookie banners, pop-ups, links, the affiliate warning and the AI on websites
+access), the usage-counts answer and the hidden-items counter stay on each device.
 Settings from 0.5.x move from `storage.local` to `storage.sync` on update without
 loss. Besides the usage counts above (asked once, ticked by default) and the uninstall
 page's version and browser, the only thing sent to Purple Directive is a breakage report
@@ -267,19 +269,28 @@ you choose to send.
 
 The base install requests `storage`, `declarativeNetRequest` (rule-based blocking
 Quell can't read your traffic through), `scripting`, and `activeTab` (so the popup
-can show how many requests the rules stopped in the tab you opened it on).
-`webNavigation` is optional and asked for only by the affiliate-swap warning. The
-broad **all-sites** permission is *optional* too. It is requested only if you turn on
-**Cookie banners**, **Pop-ups**, **Links** or **AI on websites**, and only then can
-those layers run on the pages you visit. Switch them all off and Quell hands the
-access back (`permissions.remove`, from the popup on that click, and on browser start
-for state that is already off). The exception is while the DuckDuckGo / Brave / Yahoo
-switch is on: in Chrome, removing all-sites access takes those hosts with it, and only
-a click in the popup may ask for them back, so the access is handed back the next time
-you switch one of those features off in the popup. Switching any of them on again asks
-again. Leave them all off and Quell never touches a page outside Google/Bing search.
-If the access is revoked from the browser's extensions page instead, the switches
-that need it go off with it, so the popup never shows a feature as on that cannot run.
+can read the address of the tab you opened it on, for the This site card, and how
+many requests the rules stopped there). `webNavigation` is optional and asked for
+only by the affiliate-swap warning.
+
+The broad **all-sites** permission is *optional* too. It is requested only when you
+turn on **Cookie banners**, **Pop-ups** or **Links**, press the allow button under
+**AI on websites**, or say yes on the first-run or "What's new" card, and only then can
+Quell run scripts on the pages you visit.
+Without it, Quell runs scripts only on Google and Bing search (and DuckDuckGo, Brave
+and Yahoo if you allowed those); elsewhere only its network rules act, such as the
+AI on websites rules, which block known AI scripts without reading the page.
+Switch Cookie banners, Pop-ups and Links off, with the AI on websites access never
+granted, and Quell hands the access back (`permissions.remove`, from the popup on
+that click, and on browser start for state that is already off). Once granted for AI
+on websites (the allow button, or a yes on either card), the access stays until you
+remove it on the browser's extensions page.
+While the DuckDuckGo / Brave / Yahoo switch is on, the browser-start hand-back waits:
+in Chrome, removing all-sites access takes those hosts with it, and only a click in
+the popup may ask for them back, so the access is handed back the next time you
+switch one of those features off in the popup. If the access is revoked from the
+browser's extensions page, the switches that need it go off with it, so the popup
+never shows a feature as on that cannot run.
 
 The breakage report needs no host permission (it is a plain CORS request).
 On Firefox, `data_collection_permissions` requires `none` and lists

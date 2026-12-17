@@ -28,14 +28,14 @@ def ok(cond, name):
         print(f"  ✗ FAIL {name}")
 
 
-print("Pop-ups rule filter — html/body in any form (review #2):")
+print("Pop-ups rule filter — html/body in any form:")
 for sel in ["body", "html", "body.newsletter-open", "html.no-scroll", "body[data-modal]",
             "body:not(.x)", "html > body.modal-open", ".page body.nl", "BODY.Newsletter", ":root"]:
     ok(not b.popup_selector_ok(sel), f"rejects {sel!r}")
 for sel in [".body-newsletter", "#bodyNewsletter", "div.newsletter[data-body]", ".htmlwidget-signup"]:
     ok(b.popup_selector_ok(sel), f"keeps {sel!r} (names contain html/body, subject is not the page)")
 
-print("Pop-ups rule filter — bare generic modal / overlay shells (review #1):")
+print("Pop-ups rule filter — bare generic modal / overlay shells:")
 for sel in [".modal", ".modal-backdrop", ".overlay", "#popup", ".ui-widget-overlay", ".ui-dialog",
             "div.modal", ".modal.fade.in", 'div[class^="background-"]', "#modal-overlay",
             ".mfp-bg", ".pum", ".elementor-popup-modal", ".dialog-lightbox-widget",
