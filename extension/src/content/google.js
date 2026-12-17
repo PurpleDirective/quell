@@ -12,8 +12,7 @@
 // "AI Overview" label, same block shape — so the old single switch hid both.
 // But those are opposite user intentions: the overview above the results is
 // unsolicited, while a PAA answer is AI the user explicitly clicked to see.
-// Hiding the second one reads as "Quell broke Google", which is the review
-// that caps every competitor in this niche. So the label pass now has to know
+// Hiding the second one reads as "Quell broke Google". So the label pass now has to know
 // WHERE a match sits, not just that it matched.
 //
 // Every mode applies LIVE: a popup toggle re-runs applyState() on the open tab

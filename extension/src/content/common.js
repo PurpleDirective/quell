@@ -48,8 +48,7 @@ window.Quell = window.Quell || {
   // choices, storage.local for grant-bound switches). This is what makes a
   // popup toggle affect the page the user is ALREADY looking at. Without it
   // every toggle silently needed a reload, which reads as "the extension
-  // doesn't work" — the top cause of 1-star reviews in this niche (see
-  // store/COMPETITIVE-LANDSCAPE §backlog 2).
+  // doesn't work".
   onSettingsChange(keys, cb) {
     globalThis.QuellSettings.onChange(keys, cb);
   },

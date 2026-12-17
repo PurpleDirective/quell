@@ -1,29 +1,27 @@
 # Quell
 
-**Quiet the web.** A free, open-source browser extension that removes the noise you
-didn't ask for — forced AI features (Google AI Overviews, AI Mode, Gemini, Bing
-Copilot, DuckDuckGo/Brave/Yahoo AI answers), cookie-consent banners, and — if you
-want — newsletter pop-ups, chat widgets and "open in app" banners.
+**Quiet the web.** Quell is a free, open-source browser extension that removes the noise you
+didn't ask for: AI features in search (Google AI Overviews, AI Mode, Gemini, Bing Copilot,
+DuckDuckGo/Brave/Yahoo AI answers) and cookie-consent banners, plus newsletter pop-ups, chat
+widgets and "open in app" banners if you want.
 
-**[→ Install from the Chrome Web Store](https://chromewebstore.google.com/detail/hipifmmjmbnkhfajkbmcjkajlfjiehho)** — for Chrome, Brave, Vivaldi and other browsers that install from the Chrome Web Store.
+**[→ Install from the Chrome Web Store](https://chromewebstore.google.com/detail/hipifmmjmbnkhfajkbmcjkajlfjiehho)**. It works in Chrome, Brave, Vivaldi and the other browsers that install from the Chrome Web Store. The same source tree builds Firefox (desktop and Android).
 
-Chrome (and the other browsers that install from the Chrome Web Store) and Firefox (desktop and
-Android), from one source tree.
-Free. No account. No ads, no profiling; anonymous usage counts only if you say yes. Made by Purple Directive.
+Free, no account, no ads and no profiling. Anonymous usage counts are sent only if you say yes. Made by Purple Directive.
 
 ## Why
 
 Only ~30% of people find new AI features in their apps useful; 40%+ call them an
-annoyance or hype (Prophet 2026; Stanford HAI 2026). Existing "AI blockers" are
-either paywalled with dark patterns or fragile single-site hacks. Quell is the
-honest one: the blocking core is **free forever**, it collects **nothing** to run (anonymous usage counts are asked once on first run, box ticked by default, off any time),
-it **never hides a real search result** (every surface has an organic-result guard
-with a regression test), and its blocklist is kept fresh by an automated pipeline
-so it doesn't rot when sites change.
+annoyance or hype (Prophet 2026; Stanford HAI 2026). Most "AI blockers" are either
+paywalled with dark patterns or fragile single-site hacks. Quell's blocking core is free and
+stays free. It needs no data to run (anonymous usage counts are asked for once on first run,
+with the box ticked by default, and you can turn them off any time). It never hides a real
+search result: every surface has an organic-result guard with a regression test. An automated
+pipeline keeps its blocklist current as sites change.
 
-## Three groups, plain switches
+## The popup
 
-The popup has four groups — **Search**, **Cookie banners**, **Pop-ups**, **Links** — each
+The popup has four groups, **Search**, **Cookie banners**, **Pop-ups** and **Links**, each
 with one switch for the group and plain-language switches for each surface, plus:
 
 - **This site** — every per-site control in one card: *Keep AI on this site*,
@@ -45,7 +43,7 @@ with one switch for the group and plain-language switches for each surface, plus
 ## What it blocks today
 
 - **Google** — AI Overviews and AI Mode, on all 190 Google country domains. Two modes:
-  - *Hide AI* — surgically removes the AI blocks, keeps the rest of Google.
+  - *Hide AI* removes the AI blocks and keeps the rest of Google.
   - *Classic results* ("Clean Web" in the code) — forces Google's classic web results (`udm=14`); selector-proof,
     so it does not depend on Google's markup staying the same.
   Per-surface switches: the AI Overview, AI Mode entry points, Gemini promos and
@@ -96,9 +94,7 @@ with one switch for the group and plain-language switches for each surface, plus
   refusal, so with this switch on Quell stops blocking the four it can press
   that its network layer otherwise blocks (OneTrust, Cookiebot, Didomi, Osano —
   one dynamic allow rule, removed again when the switch goes off); every other
-  consent platform stays blocked. Before 0.6.0's live verification this was
-  missed: the network layer blocked `cdn.cookielaw.org` and the reject click
-  had nothing to press. The click waits until the page has
+  consent platform stays blocked. The click waits until the page has
   finished parsing (so the platform's own script is listening), counts only
   once the platform hides its banner or records the choice, and is retried at
   most twice if it did not — including when the platform re-renders its banner
@@ -171,15 +167,14 @@ first time.
 extension/            the extension: manifest.json, src/, generated rules/
 pipeline/             build_rules.py, package.sh, bump.sh, make_manifest.py, fetch_reports.py, weekly-refresh.sh
 server/report-worker/ the "This site looks broken" Cloudflare Worker (deploy.sh supplies ids from the environment)
-store/                LISTING.md, privacy-policy.md, make-assets.mjs, assets/, logo-v2/
+store/                privacy-policy.md
 tests/                Playwright suite (run.sh)
-docs/                 RUNTIME-RULES-POLICY.md
 tools/                compliant-claims linter
 ```
 
-Contributor and agent rules: [DIRECTIVE.md](DIRECTIVE.md).
+Rules for contributors: [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Rule pipeline (Phase 2 — live)
+## Rule pipeline
 
 `pipeline/build_rules.py` regenerates the cookie rules from the EasyList Cookie
 List (and, since 0.6.0, `rules/popups.json` for the pop-ups layer): network block rules (`rules/cookie-cmp-easylist.json`), a generic hide
@@ -194,21 +189,21 @@ upstream rules change.
 
 ## Roadmap
 
-- More AI surfaces — Gemini in Gmail/Docs/Drive, Meta AI, Grok on X, YouTube AI.
+- More AI surfaces: Gemini in Gmail/Docs/Drive, Meta AI, Grok on X, YouTube AI.
 - A device-wide DNS option, and "Do Not Train" / opt-out signals.
 
 **Not on the roadmap: ad-blocking.** uBlock Origin already does that better than
-anyone, for free. For ads, we recommend uBlock Origin — pointing you to the better
-tool is the honest thing to do.
+anyone, for free, so for ads we recommend it.
 
 ## What it does NOT do (on purpose)
 
-- It does **not** "delete your data from AI servers" — no client tool can. The
-  honest version (send opt-out signals, surface every platform's opt-out controls)
-  ships in a later phase.
-- It does **not** stop AI globally — only in your browser, on your device.
-- It does **not** track you or phone home. The only thing it ever sends is a
-  breakage report you choose to send (a domain and a version number).
+- It does **not** "delete your data from AI servers", because no client tool can. What
+  a tool can do is send opt-out signals and point you to each platform's opt-out
+  controls; that is planned.
+- It does **not** stop AI globally, only in your browser, on your device.
+- It does **not** track you. It sends nothing you haven't agreed to: a breakage
+  report you choose to send (a domain and a version number), and anonymous usage
+  counts only if you said yes (see [Privacy & permissions](#privacy--permissions)).
 
 ## Install (developer / unpacked)
 
@@ -221,7 +216,7 @@ Chrome and other Chromium browsers:
 Firefox: `bash pipeline/package.sh`, then `about:debugging` → *This Firefox* →
 *Load Temporary Add-on* → `dist/build/firefox/manifest.json`.
 
-## Browsers — one source tree
+## Browsers from one source tree
 
 `extension/manifest.json` is the Chrome manifest. `pipeline/make_manifest.py`
 derives the Firefox one (event-page background instead of a service worker,
@@ -259,7 +254,7 @@ requires its `technicalAndInteraction` data-collection permission. The uninstall
 (`/quell/goodbye?v=&b=`, plus `&i=<install id>` only while counts are on) asks why. Policy:
 `store/privacy-policy.md`. Your choices are kept in the browser's
 extension **sync** storage, so the browser syncs them to **your own** browser
-account (Google / Mozilla) when you are signed in with sync on —
+account (Google / Mozilla) when you are signed in with sync on;
 Purple Directive never receives them. Firefox for Android and Opera do not sync
 extension settings, so there they stay on the device. Three grant-bound switches (other engines,
 cookie banners, pop-ups) and the hidden-items counter stay on each device.
@@ -283,13 +278,10 @@ If the access is revoked from the browser's extensions page instead, both
 switches go off with it, so the popup never shows a feature as on that cannot
 run.
 
-**Store data declarations** (0.6.0): Chrome Web Store — *Web history*,
-limited to the hostname the user chooses to report; Firefox —
-`data_collection_permissions` required `none`, optional `browsingActivity` +
-`technicalAndInteraction`. Used only for fixing site breakage; never sold,
-shared, or used for unrelated purposes or creditworthiness. Full answers in
-`store/LISTING.md`. The breakage report needs no extra permission (it is a
-plain CORS request).
+The breakage report needs no extra permission (it is a plain CORS request).
+On Firefox, `data_collection_permissions` requires `none`; `browsingActivity`
+and `technicalAndInteraction` are optional, and Firefox asks for them before
+the breakage report or the usage counts send anything.
 
 ## Versions and releases
 
@@ -307,7 +299,7 @@ Every version sent to a store is published here as a tagged
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).
 
 ## Support
 

@@ -6,7 +6,7 @@ on regulated, customer-facing Purple Directive surfaces.
 WHY THIS EXISTS
 ---------------
 Purple Directive has a PERMANENT truthful-language rule:
-  this repository's regulated-language rule (see DIRECTIVE.md)
+  this repository's regulated-language rule (see CONTRIBUTING.md)
 Never write "21 CFR Part 11 Compliant" / "HIPAA Compliant" (or any bare
 "<standard> compliant") on a product surface. Part 11, HIPAA, SOC 2, ISO 27001,
 UETA/E-SIGN, etc. have no certification body that issues a "Compliant" stamp, so a
@@ -99,7 +99,7 @@ EXCLUDE_DIRS = {
 }
 
 DEFAULT_ALLOWLIST = "tools/compliant-claims-allowlist.txt"
-RULE_PATH = "DIRECTIVE.md (regulated language)"
+RULE_PATH = "CONTRIBUTING.md (regulated language)"
 
 # --------------------------------------------------------------------------- #
 # Matching vocabulary                                                          #

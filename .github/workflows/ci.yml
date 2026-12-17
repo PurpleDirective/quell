@@ -52,7 +52,7 @@ jobs:
             app=false
             while IFS= read -r f; do
               case "$f" in
-                docs/*|README.md|AGENTS.md|CLAUDE.md|DIRECTIVE.md|LICENSE|NOTICE) ;;
+                docs/*|README.md|AGENTS.md|CLAUDE.md|CONTRIBUTING.md|LICENSE|NOTICE) ;;
                 *) app=true; break ;;
               esac
             done <<EOF
@@ -131,8 +131,8 @@ jobs:
           if len(google) < 150:
               fail.append(f'google domain coverage regressed: {len(google)} (expected ~190)')
 
-          # <all_urls> must stay OPTIONAL — the privacy claim in the store
-          # listing and the launch copy both depend on it.
+          # <all_urls> must stay OPTIONAL — the privacy policy and the
+          # README's permissions section both depend on it.
           if '<all_urls>' in m.get('host_permissions', []):
               fail.append('<all_urls> must be OPTIONAL, never a baseline host_permission')
           if '<all_urls>' not in m.get('optional_host_permissions', []):

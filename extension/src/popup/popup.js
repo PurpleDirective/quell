@@ -340,7 +340,7 @@ function renderHero(s) {
     sub.textContent = t('on_sub', [since]);
   }
   if (wn) { h.textContent = t('on_head'); sub.hidden = true; }
-  // A page Quell cannot run on gets the release notes instead of the rows (Tyrian 12-15).
+  // A page Quell cannot run on gets the release notes instead of the rows.
   // Notes written for another version are never shown: the rows stay instead.
   const noRun = state === 'no-run' && !PAGE_VIEW && browserPage && notesCurrent();
   if (noRun) renderNoRunNews();

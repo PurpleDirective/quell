@@ -1126,8 +1126,8 @@ console.log('Pipeline artifacts:');
 // --- Phase 1: solicited vs unsolicited AI ---------------------------------
 // The differentiator. An AI Overview above the results is unsolicited; a PAA
 // answer is AI the user clicked to see. Google ships them as the same object,
-// so the old single switch could not tell them apart and hid both — the
-// "this extension broke Google" review that caps every competitor here.
+// so the old single switch could not tell them apart and hid both, which
+// reads as "this extension broke Google".
 console.log('Google surfaces (PAA vs overview):');
 {
   const page = await ctx.newPage();

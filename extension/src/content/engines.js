@@ -12,7 +12,7 @@
 //
 // 'clean' is the strongest mode wherever it exists, because it is selector-proof:
 // the engine simply does not build the surface, so markup churn cannot break it.
-// Measured 2026-09-10 — see store/QUELL-ENGINES recon:
+// Measured 2026-09-10:
 //   DuckDuckGo  assist=false   (DDG's own nav exposes assist=true, so it is a real toggle)
 //   Brave       summary=0      (#llm-snippet is never created at all)
 //   Yahoo       none found     — 'clean' is not offered there rather than faked
