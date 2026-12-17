@@ -1,25 +1,20 @@
 #!/usr/bin/env python3
 """
 lint_compliant_claims.py — flag UNQUALIFIED "compliant" / "compliance" overclaims
-on regulated, customer-facing Purple Directive surfaces.
+on customer-facing pages.
 
 WHY THIS EXISTS
 ---------------
-Purple Directive has a PERMANENT truthful-language rule:
-  this repository's regulated-language rule (see DIRECTIVE.md)
-Never write "21 CFR Part 11 Compliant" / "HIPAA Compliant" (or any bare
-"<standard> compliant") on a product surface. Part 11, HIPAA, SOC 2, ISO 27001,
-UETA/E-SIGN, etc. have no certification body that issues a "Compliant" stamp, so a
-bare claim invites a sponsor/auditor follow-up the product cannot substantiate.
-Approved phrasings instead:
-  - "designed and tested against 21 CFR Part 11"
-  - "implements the controls of HIPAA §164.312"
-  - "validated against ICH-GCP §X.X"
-  - "designed to meet the requirements of UETA / E-SIGN"
+The rule (see "Careful wording about the law" in CONTRIBUTING.md): never write a
+bare "<standard> compliant" on a product surface. Most standards (GDPR, HIPAA,
+SOC 2, ISO 27001, 21 CFR Part 11, ...) have no body that issues a "Compliant"
+stamp, so a bare claim cannot be substantiated. Say what the product does instead,
+for example:
+  - "designed and tested against <standard>"
+  - "implements the controls of <section>"
 
-This overclaim has recurred. A per-review manual catch is probabilistic; this
-lint makes it structural — it runs locally and in CI (pre-merge), converting a
-recurring manual catch into a guard.
+The lint runs locally and in CI (pre-merge), so the rule does not depend on a
+reviewer catching it.
 
 WHAT IT FLAGS  (see the matcher docs below)
 --------------------------------------------------------------
@@ -51,9 +46,9 @@ it reads as an unqualified product claim:
 DOCUMENTED GAP (precision over recall — a merge-blocking lint must not cry wolf):
 a bare "we are compliant" with NO standard token and NO intensifier on the line is
 deliberately NOT flagged — it collides with legitimate UI states ("All compliant",
-a delegation log that "is compliant" once signed). Every one of the 3 historical
-incidents was a "<standard> Compliant" claim, all of which ARE caught. Reviewers
-still catch the rare standardless case; new patterns can be added here.
+a delegation log that "is compliant" once signed). Real overclaims have taken the
+"<standard> Compliant" shape, which IS caught. Reviewers still catch the rare
+standardless case; new patterns can be added here.
 
 USAGE
 -----
@@ -79,27 +74,24 @@ import sys
 # Scope: which files count as "regulated customer-facing surfaces"            #
 # --------------------------------------------------------------------------- #
 
-# Rendered/marketing surfaces. NOTE: internal compliance docs (*.md under
-# compliance/, validation/, audits/) are intentionally OUT of scope — they
-# legitimately discuss compliance and are not customer-facing rendered copy.
+# Rendered pages only. Markdown docs are out of scope: they may legitimately
+# discuss compliance and are not customer-facing rendered copy.
 INCLUDE_EXTS = (".html", ".htm", ".jinja", ".jinja2", ".j2", ".astro")
 
 # Explicit cert/claim-builder source files scanned even though they are .py.
 # (Add basenames here when claim strings live in code rather than templates.)
-INCLUDE_BASENAMES = ("signature_service.py",)
+INCLUDE_BASENAMES = ()
 
 EXCLUDE_DIRS = {
     ".git", "node_modules", ".next", ".open-next", ".wrangler", ".venv",
     "__pycache__", "dist", "build", ".pytest_cache", "archive", ".mypy_cache",
-    # Per-product archive folders (e.g. products/*/_archive/) are retired,
-    # non-customer-facing copy — same intent as the top-level archive
-    # exclusion. Without this, a stale claim in archived HTML (that git now
-    # tracks) fails the lint on every unrelated PR.
+    # Archive folders hold retired, non-customer-facing copy; a stale claim
+    # there must not fail the lint on every unrelated PR.
     "_archive",
 }
 
 DEFAULT_ALLOWLIST = "tools/compliant-claims-allowlist.txt"
-RULE_PATH = "DIRECTIVE.md (regulated language)"
+RULE_PATH = "CONTRIBUTING.md (Careful wording about the law)"
 
 # --------------------------------------------------------------------------- #
 # Matching vocabulary                                                          #
@@ -179,10 +171,8 @@ ATTR_RE = re.compile(r"(?:class|id)\s*=\s*\"([^\"]*)\"", re.IGNORECASE)
 # Headline positions: the browser-tab title, the social-share title, and the
 # hero <h1>. A bare "compliant" here is a claim about the product even with no
 # standard on the same line, because the page's own subject supplies the
-# standard. This closes the gap documented in classify_compliant(): purplesign.app
-# served "Send documents for signature. Compliant where it counts." in all three
-# of these positions for 44 days while the body copy correctly said "designed and
-# tested against 21 CFR Part 11" — and every gate passed it.
+# standard. This closes the gap documented in classify_compliant(): a headline
+# such as "Compliant where it counts." names no standard, yet makes the claim.
 HEADLINE_RE = re.compile(
     r"<title[^>]*>.*?</title>"
     r"|<meta[^>]*(?:og:title|twitter:title)[^>]*>"
@@ -412,29 +402,29 @@ def is_allowlisted(relpath: str, lineno: int, entries) -> bool:
 # --------------------------------------------------------------------------- #
 
 _SELFTEST_POSITIVE = [
-    '<p class="footnote">Signed via PurpleSign. UETA / E-SIGN compliant.</p>',
-    "<p>Signed via PurpleSign. UETA/E-SIGN compliant.</p>",
-    "Our CTMS is 21 CFR Part 11 compliant.",
+    '<p class="footnote">Signed via Acme Sign. UETA / E-SIGN compliant.</p>',
+    "<p>Signed via Acme Sign. UETA/E-SIGN compliant.</p>",
+    "Our records system is 21 CFR Part 11 compliant.",
     "HIPAA compliant document storage for clinical sites.",
     "PI e-signatures — legally compliant, timestamped, re-sign built in.",
     "Fully compliant with SOC 2 Type II controls.",
     "Our platform is compliant with 21 CFR Part 11.",
     "We guarantee HIPAA compliance for your trial site.",
     "Achieve full Part 11 compliance out of the box.",
-    "Signed via PurpleSign. E-SIGN Act compliant.",  # real E-SIGN token, still caught
+    "Signed via Acme Sign. E-SIGN Act compliant.",  # real E-SIGN token, still caught
 ]
 
 _SELFTEST_NEGATIVE = [
     '<!-- never an unqualified "compliant" claim here -->',
     "{# CSP nonce keeps the indicator styles CSP-compliant #}",
     "Designed and tested against 21 CFR Part 11.",
-    "Nexrial is designed to support HIPAA-compliant clinical research operations.",
-    "We are not HIPAA compliant. Do not use QuillPDF for PHI.",
+    "Acme is designed to support HIPAA-compliant clinical research operations.",
+    "We are not HIPAA compliant. Do not use Acme for PHI.",
     "not covered by a BAA and is not a HIPAA-compliant service.",
     'q: "Are you HIPAA compliant?",',
     '<div class="compliance-row">',
     '<h2><span class="sec-num">9</span> HIPAA Compliance</h2>',
-    "Compliance-first CTMS for clinical research sites.",
+    "Compliance-first software for clinical research sites.",
     "Never miss a compliance date. Deadlines surface on your dashboard.",
     "{% if reg_urgent == 0 %}All compliant{% endif %}",
     "Structured, compliant, precise.",

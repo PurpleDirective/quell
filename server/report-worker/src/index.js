@@ -39,7 +39,7 @@ const LABEL = '(?!-)[a-z0-9-]{1,63}(?<!-)';
 const HOST_RE = new RegExp(`^(?=.{1,253}$)${LABEL}(?:\\.${LABEL})*\\.(?:[a-z]{2,63}|xn--[a-z0-9-]{1,59})$`);
 const PRIVATE_SUFFIXES = ['.local', '.localhost', '.internal', '.lan', '.home.arpa', '.test', '.example', '.invalid', '.onion'];
 
-// WHO may post (0.6.0 review #7, owner default: restrict). A report comes
+// WHO may post (since 0.6.0: restricted). A report comes
 // from Quell's own popup, so the browser sets Origin to the extension:
 //   chrome-extension://<CHROME_EXTENSION_ID>  Chrome Web Store build
 //   chrome-extension://<OPERA_EXTENSION_ID>   Opera Add-ons build. Opera signs

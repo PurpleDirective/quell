@@ -11,7 +11,7 @@
 #                                            permission (Chrome disables the extension on
 #                                            update until the user accepts), a removed
 #                                            feature, reset or migrated settings, a changed
-#                                            default. 1.0.0 itself is the owner's call.
+#                                            default.
 #
 # When unsure between two, the smaller bump is wrong only if users would be surprised.
 # Refuses to run if the current version is not the latest published release, so a

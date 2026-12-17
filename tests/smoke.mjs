@@ -55,7 +55,7 @@ const GOOGLE_FIXTURE = `<!doctype html><html><head><title>q - Google Search</tit
   <div class="MjjYud" id="organic-normal"><a href="https://example.com/y"><h3>Regular result</h3></a></div>
 </div></div></body></html>`;
 
-// Phase 1 fixture. The point of it: Google renders a People-also-ask answer
+// Solicited-vs-unsolicited fixture. The point of it: Google renders a People-also-ask answer
 // with the SAME "AI Overview" label and the same data-attrid as the
 // unsolicited overview above the results. #paa-item-2 exists to catch the
 // regression where hiding a PAA answer climbs out of its own item and takes
@@ -220,7 +220,7 @@ const CLEAN_FIXTURE = `<!doctype html><html><body style="overflow:hidden">
 </body></html>`;
 
 // --- Engine fixtures (DuckDuckGo / Brave / Yahoo) --------------------------
-// Built from markup measured live on 2026-09-10 (see the engine recon). Each
+// Built from markup measured live on 2026-09-10. Each
 // one carries a deliberate TRAP: an organic result that a naive selector would
 // hit. Those traps are the point — Quell erasing a real result is worse than
 // any AI block it fails to hide.
@@ -712,7 +712,7 @@ console.log('Live-apply (no reload):');
 // --- LIVE-APPLY: Clean Web switches both ways without a reload ---
 console.log('Live-apply (Clean Web round trip):');
 {
-  // Waits on STATE, not on a clock (0.6.0 review #3: a fixed 10 s wait on a
+  // Waits on STATE, not on a clock (0.6.0: a fixed 10 s wait on a
   // storage.sync change went 298/2 under load). Each step first proves the
   // content script is live on the page it is about to act on, then waits for
   // the navigation itself. The bound (60 s) only exists so a real failure ends.
@@ -1123,11 +1123,11 @@ console.log('Pipeline artifacts:');
   ok(easylist.n > 50 && easylist.ids === easylist.n, `EasyList dNR ruleset valid (${easylist.n} unique rules)`);
 }
 
-// --- Phase 1: solicited vs unsolicited AI ---------------------------------
-// The differentiator. An AI Overview above the results is unsolicited; a PAA
+// --- Solicited vs unsolicited AI ------------------------------------------
+// An AI Overview above the results is unsolicited; a PAA
 // answer is AI the user clicked to see. Google ships them as the same object,
-// so the old single switch could not tell them apart and hid both — the
-// "this extension broke Google" review that caps every competitor here.
+// so the old single switch could not tell them apart and hid both, which
+// reads as "this extension broke Google".
 console.log('Google surfaces (PAA vs overview):');
 {
   const page = await ctx.newPage();
@@ -2408,7 +2408,7 @@ console.log('Engines — undoClean survives a site-added fragment:');
 // banner when the user asks to review consent (Complianz "Manage consent",
 // OneTrust's floating button) — same control, now visible, the user already
 // accepted. The vendor's own consent-state cookie is what says a choice exists.
-console.log('Cookie reject-all — the vendor consent cookie wins (review finding a):');
+console.log('Cookie reject-all — the vendor consent cookie wins:');
 {
   const src = (SETTINGS_SRC + '\n' + readFileSync(path.join(EXT, 'src/content/cookies.js'), 'utf8'));
   const stubOn = `window.chrome={storage:{local:{get:async(d)=>({...d,cookieReject:true})},onChanged:{addListener(){}}},runtime:{sendMessage(){}}};`;
@@ -2425,7 +2425,7 @@ console.log('Cookie reject-all — the vendor consent cookie wins (review findin
   };
   const clicked = (pg) => pg.evaluate(() => document.body.dataset.rejected === '1');
   const CMPLZ = `<div id="cmp" class="cmplz-cookiebanner cmplz-hidden"><button class="cmplz-btn cmplz-deny" onclick="document.body.dataset.rejected='1';document.getElementById('cmp').classList.add('cmplz-hidden')">Deny</button></div>`;
-  // The exact reviewer walk: prior ACCEPT recorded in Complianz's cookies, the
+  // The exact case: prior ACCEPT recorded in Complianz's cookies, the
   // user opens "Manage consent" (the plugin removes cmplz-hidden) inside the
   // 20 s window. Before the fix: flipped to deny + forced reload.
   const REVEAL = `setTimeout(()=>document.getElementById('cmp').classList.remove('cmplz-hidden'),300);`;
@@ -2482,7 +2482,7 @@ console.log('Cookie reject-all — the vendor consent cookie wins (review findin
 // --- PR #875 review (b): a disconnect is not a confirmation ------------------
 // A click that went into the void and was followed by the CMP re-rendering its
 // banner (replacing the node) used to latch `rejected` with no choice made.
-console.log('Cookie reject-all — a re-render is not a confirmation (review finding b):');
+console.log('Cookie reject-all — a re-render is not a confirmation:');
 {
   const src = (SETTINGS_SRC + '\n' + readFileSync(path.join(EXT, 'src/content/cookies.js'), 'utf8'));
   const stubOn = `window.chrome={storage:{local:{get:async(d)=>({...d,cookieReject:true})},onChanged:{addListener(){}}},runtime:{sendMessage(){}}};`;
@@ -2500,7 +2500,7 @@ console.log('Cookie reject-all — a re-render is not a confirmation (review fin
     await pg.close();
     return out;
   };
-  // The reviewer's case J: first click lands before any handler exists; the
+  // A race: first click lands before any handler exists; the
   // CMP then re-renders (new node) and binds. The ladder must follow it.
   {
     const r = await run(`document.addEventListener('DOMContentLoaded',()=>setTimeout(()=>{
@@ -2735,7 +2735,7 @@ console.log('Pop-ups layer (off by default; never hides page content):');
     ok(await vis(pg, '#m'), 'a rule-matched element that wraps <main> is kept visible (data-quell-keep)');
     await pg.close();
   }
-  // Review #1 (the reviewer's own harness, reproduced): a SITE rule that is
+  // A SITE rule that is
   // just the site's modal shell (`.modal`) must not take its login or cart
   // dialog with it — while a newsletter modal matched by the same rule still
   // goes. And a GENERIC rule that lands on a sign-in form is put back.
@@ -2790,7 +2790,7 @@ console.log('Pop-ups layer (off by default; never hides page content):');
     for (const x of all) {
       const last = x.trim().split(/[\s>+~]+/).pop().toLowerCase();
       if (['main', 'article', 'header', 'footer', 'nav', 'section', 'div'].includes(last)
-          || /^(html|body)(?![\w-])|^:root/.test(last)          // html/body in ANY form (review #2)
+          || /^(html|body)(?![\w-])|^:root/.test(last)          // html/body in ANY form
           || /^[#.](main|content|page|app|root|wrapper|container)$/.test(last)
           || /^[#.]?(modal|modal-backdrop|overlay|popup|dialog|ui-widget-overlay|ui-dialog|lightbox|backdrop)$/.test(last)) bad.push(x);
     }

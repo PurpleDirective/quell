@@ -741,7 +741,7 @@ console.log('Brave Search: the "Ask" tab goes with the AI answer:');
   ok(off.ask && off.all, 'Leave it: the Ask tab stays');
 }
 
-// ------------------------------------------------ H. Fable review fixes ------------------
+// ------------------------------------------------ H. Review fixes ------------------------
 console.log('Review fixes: safety net, user gestures, columns, login pages, What’s new card, popup fit, links, headings, Bing:');
 {
   const LONGP = 'Placeholder paragraph with plenty of words so that the page clearly has content of its own. '.repeat(12);
