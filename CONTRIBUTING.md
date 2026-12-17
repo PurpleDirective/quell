@@ -11,7 +11,7 @@ when a doc and the tree disagree.
 - `server/report-worker/`: the Cloudflare Worker behind the breakage report and the usage counts
 - `store/privacy-policy.md`: the privacy policy
 - `tests/`: the Playwright suite (`tests/run.sh`)
-- `tools/`: the claims linter
+- `tools/`: the claims linter, and `popup-preview/` for viewing the popup outside the browser
 
 ## Rules every change keeps
 - **Organic results are never hidden.** Every surface keeps its organic-result guard and a
@@ -30,12 +30,15 @@ when a doc and the tree disagree.
 - **Tests use local fixtures**, never live Google or Bing traffic.
 - **No runtime dependencies** in the extension, and no AGPL code anywhere.
 - **Careful wording about the law.** No bare "compliant" claims (GDPR, CCPA and the like); say
-  what Quell does instead. `python3 tools/lint_compliant_claims.py` checks this, and CI runs it.
+  what Quell does instead. `python3 tools/lint_compliant_claims.py` checks the HTML pages and
+  CI runs it; the locale strings, README and privacy policy are checked by review.
+- **No prices** in the code, docs or listings.
 
 ## Versions
-`pipeline/bump.sh patch|minor|major` is the only way the version changes (MAJOR.MINOR.PATCH, both
-manifests). Each version sent to a store becomes a git tag and a GitHub Release with the exact
-packages that were submitted.
+`pipeline/bump.sh patch|minor|major` is the only way the version changes (MAJOR.MINOR.PATCH). It
+writes `extension/manifest.json`; `pipeline/make_manifest.py` derives the Firefox manifest from it.
+The maintainers upload to the stores by hand, and each version sent to a store becomes a git tag
+and a GitHub Release with the exact packages that were submitted.
 
 ## Report worker
 `server/report-worker/deploy.sh` takes the Cloudflare account id and D1 database id from

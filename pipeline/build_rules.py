@@ -4,7 +4,7 @@
 Two outputs, built independently (either can fail loudly without the other
 shipping half-written):
 
-COOKIES (Phase 2)
+COOKIES
 
 Fetches the EasyList Cookie List (CC BY-SA 3.0, see /NOTICE) and emits:
 

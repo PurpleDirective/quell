@@ -201,9 +201,11 @@ anyone, for free, so for ads we recommend it.
   a tool can do is send opt-out signals and point you to each platform's opt-out
   controls; that is planned.
 - It does **not** stop AI globally, only in your browser, on your device.
-- It does **not** track you. It sends nothing you haven't agreed to: a breakage
-  report you choose to send (a domain and a version number), and anonymous usage
-  counts only if you said yes (see [Privacy & permissions](#privacy--permissions)).
+- It does **not** track you. It sends a breakage report only when you choose to
+  (a domain and a version number), and anonymous usage counts only if you said
+  yes. When you remove Quell, the browser opens a goodbye page whose address
+  carries the Quell version and browser name (see
+  [Privacy & permissions](#privacy--permissions)).
 
 ## Install (developer / unpacked)
 
@@ -259,29 +261,31 @@ Purple Directive never receives them. Firefox for Android and Opera do not sync
 extension settings, so there they stay on the device. Three grant-bound switches (other engines,
 cookie banners, pop-ups) and the hidden-items counter stay on each device.
 Settings from 0.5.x move from `storage.local` to `storage.sync` on update without
-loss. Besides the usage counts above (asked once, ticked by default), the only thing sent to Purple Directive is a
-breakage report you choose to send.
+loss. Besides the usage counts above (asked once, ticked by default) and the uninstall
+page's version and browser, the only thing sent to Purple Directive is a breakage report
+you choose to send.
 
-The base install requests only `storage`, `declarativeNetRequest` (rule-based
-blocking Quell can't read your traffic through), and `scripting`. The broad
-**all-sites** permission is *optional* — it's requested only if you turn on
-**Cookie banners** or **Pop-ups**, and only then can those layers run on the
-pages you visit. Switch both off and Quell hands the access back
-(`permissions.remove`, from the popup on that click, and on browser start for
-state that is already off — except while the DuckDuckGo / Brave / Yahoo switch is
-on, because in Chrome removing all-sites access takes those hosts with it and only
-a click in the popup may ask for them back; then it is handed back the next time
-you switch Cookie banners or Pop-ups off in the popup); switching either on again
-asks again. Leave both
-off and Quell never touches a page outside Google/Bing search.
-If the access is revoked from the browser's extensions page instead, both
-switches go off with it, so the popup never shows a feature as on that cannot
-run.
+The base install requests `storage`, `declarativeNetRequest` (rule-based blocking
+Quell can't read your traffic through), `scripting`, and `activeTab` (so the popup
+can show how many requests the rules stopped in the tab you opened it on).
+`webNavigation` is optional and asked for only by the affiliate-swap warning. The
+broad **all-sites** permission is *optional* too. It is requested only if you turn on
+**Cookie banners**, **Pop-ups**, **Links** or **AI on websites**, and only then can
+those layers run on the pages you visit. Switch them all off and Quell hands the
+access back (`permissions.remove`, from the popup on that click, and on browser start
+for state that is already off). The exception is while the DuckDuckGo / Brave / Yahoo
+switch is on: in Chrome, removing all-sites access takes those hosts with it, and only
+a click in the popup may ask for them back, so the access is handed back the next time
+you switch one of those features off in the popup. Switching any of them on again asks
+again. Leave them all off and Quell never touches a page outside Google/Bing search.
+If the access is revoked from the browser's extensions page instead, the switches
+that need it go off with it, so the popup never shows a feature as on that cannot run.
 
-The breakage report needs no extra permission (it is a plain CORS request).
-On Firefox, `data_collection_permissions` requires `none`; `browsingActivity`
-and `technicalAndInteraction` are optional, and Firefox asks for them before
-the breakage report or the usage counts send anything.
+The breakage report needs no host permission (it is a plain CORS request).
+On Firefox, `data_collection_permissions` requires `none` and lists
+`browsingActivity` and `technicalAndInteraction` as optional. The breakage report
+needs both and the usage counts need `technicalAndInteraction`; Firefox asks before
+either sends anything.
 
 ## Versions and releases
 

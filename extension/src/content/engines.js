@@ -18,7 +18,7 @@
 //   Yahoo       none found     — 'clean' is not offered there rather than faked
 //
 // Selectors below anchor on the ORGANIC-results containers proven by
-// containment checks in that recon; none can match an organic result.
+// containment checks on those pages; none can match an organic result.
 
 (async () => {
   const CONFIG = {

@@ -7,19 +7,19 @@
 //                text-resilient pass (find the "AI Overview" label, hide its
 //                block) so it survives most markup churn.
 //
-// Phase 1 (2026-09-10) splits 'hide' by SURFACE. Google renders a
+// Since 2026-09-10 'hide' is split by SURFACE. Google renders a
 // People-Also-Ask answer as the same object as an AI Overview — same
 // "AI Overview" label, same block shape — so the old single switch hid both.
 // But those are opposite user intentions: the overview above the results is
 // unsolicited, while a PAA answer is AI the user explicitly clicked to see.
-// Hiding the second one reads as "Quell broke Google". So the label pass now has to know
-// WHERE a match sits, not just that it matched.
+// Hiding the second one reads as "Quell broke Google". So the label pass now
+// has to know WHERE a match sits, not just that it matched.
 //
 // Every mode applies LIVE: a popup toggle re-runs applyState() on the open tab
 // instead of waiting for a reload.
 
 (async () => {
-  // Whole AI-block selectors (the part the Phase 2 pipeline keeps fresh).
+  // Whole AI-block selectors (the part the rules pipeline keeps fresh).
   // Kept as an array because each one now has to be composed with the PAA
   // guard below at runtime, depending on the user's per-surface settings.
   // data-attrid="AIOverview" is Google's own name for the block and does not

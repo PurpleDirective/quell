@@ -55,7 +55,7 @@ const GOOGLE_FIXTURE = `<!doctype html><html><head><title>q - Google Search</tit
   <div class="MjjYud" id="organic-normal"><a href="https://example.com/y"><h3>Regular result</h3></a></div>
 </div></div></body></html>`;
 
-// Phase 1 fixture. The point of it: Google renders a People-also-ask answer
+// Solicited-vs-unsolicited fixture. The point of it: Google renders a People-also-ask answer
 // with the SAME "AI Overview" label and the same data-attrid as the
 // unsolicited overview above the results. #paa-item-2 exists to catch the
 // regression where hiding a PAA answer climbs out of its own item and takes
@@ -220,7 +220,7 @@ const CLEAN_FIXTURE = `<!doctype html><html><body style="overflow:hidden">
 </body></html>`;
 
 // --- Engine fixtures (DuckDuckGo / Brave / Yahoo) --------------------------
-// Built from markup measured live on 2026-09-10 (see the engine recon). Each
+// Built from markup measured live on 2026-09-10. Each
 // one carries a deliberate TRAP: an organic result that a naive selector would
 // hit. Those traps are the point — Quell erasing a real result is worse than
 // any AI block it fails to hide.
@@ -1123,8 +1123,8 @@ console.log('Pipeline artifacts:');
   ok(easylist.n > 50 && easylist.ids === easylist.n, `EasyList dNR ruleset valid (${easylist.n} unique rules)`);
 }
 
-// --- Phase 1: solicited vs unsolicited AI ---------------------------------
-// The differentiator. An AI Overview above the results is unsolicited; a PAA
+// --- Solicited vs unsolicited AI ------------------------------------------
+// An AI Overview above the results is unsolicited; a PAA
 // answer is AI the user clicked to see. Google ships them as the same object,
 // so the old single switch could not tell them apart and hid both, which
 // reads as "this extension broke Google".
@@ -2425,7 +2425,7 @@ console.log('Cookie reject-all — the vendor consent cookie wins (review findin
   };
   const clicked = (pg) => pg.evaluate(() => document.body.dataset.rejected === '1');
   const CMPLZ = `<div id="cmp" class="cmplz-cookiebanner cmplz-hidden"><button class="cmplz-btn cmplz-deny" onclick="document.body.dataset.rejected='1';document.getElementById('cmp').classList.add('cmplz-hidden')">Deny</button></div>`;
-  // The exact reviewer walk: prior ACCEPT recorded in Complianz's cookies, the
+  // The exact case: prior ACCEPT recorded in Complianz's cookies, the
   // user opens "Manage consent" (the plugin removes cmplz-hidden) inside the
   // 20 s window. Before the fix: flipped to deny + forced reload.
   const REVEAL = `setTimeout(()=>document.getElementById('cmp').classList.remove('cmplz-hidden'),300);`;
@@ -2500,7 +2500,7 @@ console.log('Cookie reject-all — a re-render is not a confirmation (review fin
     await pg.close();
     return out;
   };
-  // The reviewer's case J: first click lands before any handler exists; the
+  // A race: first click lands before any handler exists; the
   // CMP then re-renders (new node) and binds. The ladder must follow it.
   {
     const r = await run(`document.addEventListener('DOMContentLoaded',()=>setTimeout(()=>{
@@ -2735,7 +2735,7 @@ console.log('Pop-ups layer (off by default; never hides page content):');
     ok(await vis(pg, '#m'), 'a rule-matched element that wraps <main> is kept visible (data-quell-keep)');
     await pg.close();
   }
-  // Review #1 (the reviewer's own harness, reproduced): a SITE rule that is
+  // A SITE rule that is
   // just the site's modal shell (`.modal`) must not take its login or cart
   // dialog with it — while a newsletter modal matched by the same rule still
   // goes. And a GENERIC rule that lands on a sign-in form is put back.

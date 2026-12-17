@@ -1,25 +1,20 @@
 #!/usr/bin/env python3
 """
 lint_compliant_claims.py — flag UNQUALIFIED "compliant" / "compliance" overclaims
-on regulated, customer-facing Purple Directive surfaces.
+on customer-facing pages.
 
 WHY THIS EXISTS
 ---------------
-Purple Directive has a PERMANENT truthful-language rule:
-  this repository's regulated-language rule (see CONTRIBUTING.md)
-Never write "21 CFR Part 11 Compliant" / "HIPAA Compliant" (or any bare
-"<standard> compliant") on a product surface. Part 11, HIPAA, SOC 2, ISO 27001,
-UETA/E-SIGN, etc. have no certification body that issues a "Compliant" stamp, so a
-bare claim invites a sponsor/auditor follow-up the product cannot substantiate.
-Approved phrasings instead:
-  - "designed and tested against 21 CFR Part 11"
-  - "implements the controls of HIPAA §164.312"
-  - "validated against ICH-GCP §X.X"
-  - "designed to meet the requirements of UETA / E-SIGN"
+The rule (see "Careful wording about the law" in CONTRIBUTING.md): never write a
+bare "<standard> compliant" on a product surface. Most standards (GDPR, HIPAA,
+SOC 2, ISO 27001, 21 CFR Part 11, ...) have no body that issues a "Compliant"
+stamp, so a bare claim cannot be substantiated. Say what the product does instead,
+for example:
+  - "designed and tested against <standard>"
+  - "implements the controls of <section>"
 
-This overclaim has recurred. A per-review manual catch is probabilistic; this
-lint makes it structural — it runs locally and in CI (pre-merge), converting a
-recurring manual catch into a guard.
+The lint runs locally and in CI (pre-merge), so the rule does not depend on a
+reviewer catching it.
 
 WHAT IT FLAGS  (see the matcher docs below)
 --------------------------------------------------------------
@@ -91,15 +86,13 @@ INCLUDE_BASENAMES = ("signature_service.py",)
 EXCLUDE_DIRS = {
     ".git", "node_modules", ".next", ".open-next", ".wrangler", ".venv",
     "__pycache__", "dist", "build", ".pytest_cache", "archive", ".mypy_cache",
-    # Per-product archive folders (e.g. products/*/_archive/) are retired,
-    # non-customer-facing copy — same intent as the top-level archive
-    # exclusion. Without this, a stale claim in archived HTML (that git now
-    # tracks) fails the lint on every unrelated PR.
+    # Archive folders hold retired, non-customer-facing copy; a stale claim
+    # there must not fail the lint on every unrelated PR.
     "_archive",
 }
 
 DEFAULT_ALLOWLIST = "tools/compliant-claims-allowlist.txt"
-RULE_PATH = "CONTRIBUTING.md (regulated language)"
+RULE_PATH = "CONTRIBUTING.md (Careful wording about the law)"
 
 # --------------------------------------------------------------------------- #
 # Matching vocabulary                                                          #
@@ -179,10 +172,8 @@ ATTR_RE = re.compile(r"(?:class|id)\s*=\s*\"([^\"]*)\"", re.IGNORECASE)
 # Headline positions: the browser-tab title, the social-share title, and the
 # hero <h1>. A bare "compliant" here is a claim about the product even with no
 # standard on the same line, because the page's own subject supplies the
-# standard. This closes the gap documented in classify_compliant(): purplesign.app
-# served "Send documents for signature. Compliant where it counts." in all three
-# of these positions for 44 days while the body copy correctly said "designed and
-# tested against 21 CFR Part 11" — and every gate passed it.
+# standard. This closes the gap documented in classify_compliant(): a headline
+# such as "Compliant where it counts." names no standard, yet makes the claim.
 HEADLINE_RE = re.compile(
     r"<title[^>]*>.*?</title>"
     r"|<meta[^>]*(?:og:title|twitter:title)[^>]*>"
