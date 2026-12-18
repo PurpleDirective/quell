@@ -2016,6 +2016,34 @@ console.log('Popup — all-sites access is given back when Cookie banners and Po
     await pg.close();
   }
 
+  // AI on websites: switching the group off withdraws its ask and gives the access back.
+  {
+    const pg = await open({ local: { aiWebOn: true, aiWebAccess: true }, granted: ['<all_urls>'] });
+    await pg.click('#aiWeb');
+    await pg.waitForTimeout(300);
+    const c = await calls(pg);
+    // aiWebOn is a synced setting and aiWebAccess a per-device one, so they may be written separately.
+    const setOn = idx(c, 'storage.set', (o) => o.aiWebOn === false);
+    const setAsk = idx(c, 'storage.set', (o) => o.aiWebAccess === false);
+    const rem = idx(c, 'permissions.remove', isAll);
+    ok(setOn >= 0 && setAsk >= 0 && rem > Math.max(setOn, setAsk),
+      `AI on websites off: switched off and the ask withdrawn, THEN <all_urls> removed (set@${setOn}/${setAsk}, remove@${rem})`);
+    ok(!(await granted(pg)).includes('<all_urls>'), 'AI on websites off: the access is actually gone');
+    ok(idx(c, 'permissions.request') < 0, 'AI on websites off: nothing is asked for');
+    ok(/gave back its access to all sites/.test(await info(pg)), 'AI on websites off: the popup says so, in words');
+    await pg.close();
+  }
+  {
+    const pg = await open({ local: { aiWebOn: true, aiWebAccess: true, cookieEnabled: true }, granted: ['<all_urls>'] });
+    await pg.click('#aiWeb');
+    await pg.waitForTimeout(300);
+    ok(idx(await calls(pg), 'permissions.remove') < 0 && (await granted(pg)).includes('<all_urls>'),
+      'AI on websites off while Cookie banners is still on: the access is KEPT');
+    ok(await pg.evaluate(() => window.__st.local.aiWebAccess === false),
+      'AI on websites off while Cookie banners is still on: its own ask is still withdrawn');
+    await pg.close();
+  }
+
   // Never while either one is still on.
   {
     const pg = await open({ local: { cookieEnabled: true, popupsEnabled: true }, granted: ['<all_urls>'] });

@@ -881,12 +881,19 @@ $('grantBase').addEventListener('click', async () => {
 
 // AI on websites: the group master and the four switches are plain settings
 // (the network rules need no access); hiding buttons and panels on pages needs
-// the all-sites grant, asked for here on the click and released with the
-// others when nothing uses it.
-for (const [id, key] of [['aiWeb', 'aiWebOn'], ['aiWebButtons', 'aiWebButtons'], ['aiWebChat', 'aiWebChat'],
+// the all-sites grant, asked for on the allow button. Switching the group off
+// withdraws that ask and gives the access back when nothing else uses it, like
+// Cookie banners, Pop-ups and Links; switching it on again shows the allow row.
+for (const [id, key] of [['aiWebButtons', 'aiWebButtons'], ['aiWebChat', 'aiWebChat'],
   ['aiWebSupport', 'aiWebSupport'], ['aiWebReplay', 'aiWebReplay']]) {
   $(id).addEventListener('change', async (e) => { await save({ [key]: e.target.checked }); await render(); });
 }
+$('aiWeb').addEventListener('change', async (e) => {
+  showInfo('');
+  if (e.target.checked) await save({ aiWebOn: true });
+  else if (await save({ aiWebOn: false, aiWebAccess: false })) await releaseAllSitesIfUnused();
+  await render();
+});
 $('aiWebGrant').addEventListener('click', async () => {
   if (!hasChrome || !chrome.permissions) return;
   if (GRANT_IN_TAB) { openPageView({ grant: 'aiweb' }); return; }
