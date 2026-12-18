@@ -280,11 +280,11 @@ Quell run scripts on the pages you visit.
 Without it, Quell runs scripts only on Google and Bing search (and DuckDuckGo, Brave
 and Yahoo if you allowed those); elsewhere only its network rules act, such as the
 AI on websites rules, which block known AI scripts without reading the page.
-Switch Cookie banners, Pop-ups and Links off, with the AI on websites access never
-granted, and Quell hands the access back (`permissions.remove`, from the popup on
-that click, and on browser start for state that is already off). Once granted for AI
-on websites (the allow button, or a yes on either card), the access stays until you
-remove it on the browser's extensions page.
+Switch Cookie banners, Pop-ups, Links and AI on websites off and Quell hands the
+access back (`permissions.remove`, from the popup on that click, and on browser start
+for state that is already off). Switching AI on websites on again shows its allow
+button again, unless Cookie banners, Pop-ups or Links still hold the access; then it
+is used again with no prompt.
 While the DuckDuckGo / Brave / Yahoo switch is on, the browser-start hand-back waits:
 in Chrome, removing all-sites access takes those hosts with it, and only a click in
 the popup may ask for them back, so the access is handed back the next time you

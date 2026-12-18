@@ -264,13 +264,16 @@ chrome.permissions.onRemoved.addListener(async () => {
 // and only the popup, on a click, can ask for those back.
 async function releaseAllSitesIfUnused() {
   const s = await readSettings();
-  if (s.cookieEnabled || s.popupsEnabled || s.enginesEnabled || s.linksEnabled || s.aiWebAccess) return;
+  // AI on websites uses the access only while it is both on and allowed: a switch
+  // turned off before the popup cleared its ask (or off on another device) must
+  // not hold the access forever.
+  if (s.cookieEnabled || s.popupsEnabled || s.enginesEnabled || s.linksEnabled || (s.aiWebOn && s.aiWebAccess)) return;
   const held = await chrome.permissions.contains({ origins: ['<all_urls>'] }).catch(() => false);
   if (!held) return;
   // Re-read: a popup click can grant access for a feature switched on in the
   // moment since the first read (browser start). Never take it back from that.
   const now = await readSettings();
-  if (now.cookieEnabled || now.popupsEnabled || now.enginesEnabled || now.linksEnabled || now.aiWebAccess) return;
+  if (now.cookieEnabled || now.popupsEnabled || now.enginesEnabled || now.linksEnabled || (now.aiWebOn && now.aiWebAccess)) return;
   await chrome.permissions.remove({ origins: ['<all_urls>'] }).catch(() => false);
 }
 
