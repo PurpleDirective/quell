@@ -1,0 +1,50 @@
+# pd-receipt config for Quell (schema 1; read from the BASE commit only).
+#
+# pd-receipt is for local pre-push and release verification. GitHub Actions (.github/workflows/ci.yml and
+# rules-refresh.yml) stays the check for public pull requests and the weekly rules refresh; nothing here replaces it.
+#
+# CI job -> block(s):
+#   quell-rules-integrity -> rules-integrity (tools/check_rules_integrity.py: the same checks as the job's inline
+#                            validation step) and rules-filter (its second step, pipeline/test_build_rules.py)
+#   quell-smoke           -> smoke (tools/receipt_smoke.mjs, which ends in `bash tests/run.sh` with QUELL_HEADLESS_ONLY=1)
+#   compliant-claims, secret-scan, changes, ci-ok -> not blocks; they stay in CI.
+#
+# Scope: `ignore` is the CI `changes` job's skip list (docs/*, README.md, AGENTS.md, CLAUDE.md, CONTRIBUTING.md,
+# LICENSE, NOTICE). Any other changed file runs every block (fail closed, like CI).
+schema = 1
+repo = "quell"
+ignore = ["docs/**", "README.md", "AGENTS.md", "CLAUDE.md", "CONTRIBUTING.md", "LICENSE", "NOTICE"]
+
+# Python 3 stdlib only, no network: any executor.
+[section.rules-integrity]
+cmd = ["python3", "tools/check_rules_integrity.py"]
+cost = "cheap"
+est_s = 5
+select = { mode = "always" }
+mac_accounting = "exit-code"
+mac_accounting_reason = "a structural check of the manifest and generated rulesets, not a test suite: its exit code is the whole result"
+
+[section.rules-filter]
+cmd = ["python3", "pipeline/test_build_rules.py"]
+cost = "cheap"
+est_s = 5
+after = ["rules-integrity"]
+select = { mode = "always" }
+mac_accounting = "exit-code"
+mac_accounting_reason = "a stdlib self-checking script that prints pass/fail lines and exits non-zero on any failure; it writes no JUnit XML"
+
+# The block starts with an empty HOME, so tools/receipt_smoke.mjs first installs CI's pinned Playwright (the pin is read
+# from ci.yml) and its Chromium under $HOME/.cache/quell-smoke, then runs tests/run.sh headless only (no display needed).
+# Executor needs: Node 22.5+, npm, bash, python3, network, and Chromium's Linux system libraries already installed
+# (CI's `--with-deps` needs root). On the Mac: inside its Linux VM only (os = "linux").
+[section.smoke]
+cmd = ["node", "tools/receipt_smoke.mjs"]
+cost = "heavy"
+est_s = 600
+needs = { cores = 2, mem_gb = 3 }
+after = ["rules-integrity"]
+executors = ["box", "mac"]
+os = "linux"
+select = { mode = "always" }
+mac_accounting = "exit-code"
+mac_accounting_reason = "tests/run.sh runs several node scripts and one python script that print pass/fail lines; it writes no JUnit XML, so its exit code (non-zero if any file failed) is the whole result"
