@@ -2041,6 +2041,23 @@ console.log('Popup — all-sites access is given back when Cookie banners and Po
       'AI on websites off while Cookie banners is still on: the access is KEPT');
     ok(await pg.evaluate(() => window.__st.local.aiWebAccess === false),
       'AI on websites off while Cookie banners is still on: its own ask is still withdrawn');
+    // On again while the access is still held: it is used again, no prompt.
+    await pg.click('#aiWeb');
+    await pg.waitForTimeout(300);
+    ok(await pg.evaluate(() => window.__st.local.aiWebOn === true && window.__st.local.aiWebAccess === true),
+      'AI on websites on again while the access is held: it is used again');
+    ok(idx(await calls(pg), 'prompt') < 0, '...without a prompt');
+    await pg.close();
+  }
+  {
+    // On again after the access went back: only the switch is saved, the allow row shows.
+    const pg = await open({ local: { aiWebOn: false, aiWebAccess: false }, granted: [] });
+    await pg.click('#aiWeb');
+    await pg.waitForTimeout(300);
+    ok(await pg.evaluate(() => window.__st.local.aiWebOn === true && window.__st.local.aiWebAccess === false),
+      'AI on websites on without the access: the switch is saved, the ask is not');
+    ok(idx(await calls(pg), 'permissions.request') < 0, '...and nothing is asked for on the switch itself');
+    ok(await pg.evaluate(() => !document.getElementById('aiWebAccessRow').hidden), '...and the allow row shows');
     await pg.close();
   }
 

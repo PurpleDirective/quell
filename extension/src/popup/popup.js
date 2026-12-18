@@ -469,7 +469,7 @@ function aiWebStatus(s, paused) {
   if (hid || blocked) {
     return [hid ? t('hid_here', [I.num(hid)]) : '', blocked ? tp('scripts_blocked', blocked) : ''].filter(Boolean).join(' · ');
   }
-  if (!s.aiWebAccess && (s.aiWebButtons || s.aiWebChat)) return t('aiweb_need_access');
+  if (!s.aiWebAccess && (s.aiWebButtons || s.aiWebChat || s.aiWebSupport)) return t('aiweb_need_access');
   return !host || !tab.reachable ? t('on_other_pages') : t('watching');
 }
 // The Links row and the sign-up prompt line (0.7.4), kept apart from rowStatus.
@@ -781,7 +781,7 @@ $('engines').addEventListener('change', async (e) => {
 // the click itself), the engines switch goes off and the user is told why.
 async function releaseAllSitesIfUnused() {
   if (!hasChrome || !chrome.permissions) return;
-  if (current.cookieEnabled || current.popupsEnabled || current.linksEnabled || current.aiWebAccess) return; // still in use
+  if (current.cookieEnabled || current.popupsEnabled || current.linksEnabled || (current.aiWebOn && current.aiWebAccess)) return; // still in use
   const held = await chrome.permissions.contains({ origins: ALL_SITES }).catch(() => false);
   if (!held) return;
   const keepEngines = await enginesOn(current);
@@ -890,7 +890,13 @@ for (const [id, key] of [['aiWebButtons', 'aiWebButtons'], ['aiWebChat', 'aiWebC
 }
 $('aiWeb').addEventListener('change', async (e) => {
   showInfo('');
-  if (e.target.checked) await save({ aiWebOn: true });
+  if (e.target.checked) {
+    // Access still held for another feature: use it again rather than leave
+    // page hiding off behind the (collapsed) allow row. contains() never prompts.
+    const held = hasChrome && chrome.permissions
+      && await chrome.permissions.contains({ origins: ALL_SITES }).catch(() => false);
+    await save(held ? { aiWebOn: true, aiWebAccess: true } : { aiWebOn: true });
+  }
   else if (await save({ aiWebOn: false, aiWebAccess: false })) await releaseAllSitesIfUnused();
   await render();
 });

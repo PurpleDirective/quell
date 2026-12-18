@@ -404,12 +404,22 @@ for (const [label, storage] of [
   ['Cookie banners on', { cookieEnabled: true }],
   ['Pop-ups on', { popupsEnabled: true }],
   ['the other engines on (their hosts would go with it)', { enginesEnabled: true }],
+  ['AI on websites on and allowed', { aiWebOn: true, aiWebAccess: true }],
 ]) {
   const h = boot({ granted: ['<all_urls>'], storage, sync: {}, tabs: [] });
   await h.chrome.runtime.onStartup.fire();
   await settle();
   ok(h.of('permissions.remove').length === 0 && h.state.granted.has('<all_urls>'),
     `startup with ${label} keeps <all_urls>`);
+}
+{
+  // AI on websites switched off while its ask was never cleared (an earlier
+  // version, or off on another device): the access is not in use and goes back.
+  const h = boot({ granted: ['<all_urls>'], storage: { aiWebOn: false, aiWebAccess: true }, sync: {}, tabs: [] });
+  await h.chrome.runtime.onStartup.fire();
+  await settle();
+  ok(h.of('permissions.remove').some((o) => JSON.stringify(o) === '["<all_urls>"]'),
+    'startup with AI on websites off but its ask left set removes <all_urls>');
 }
 {
   // Nothing held: nothing to remove.
