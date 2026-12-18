@@ -19,11 +19,29 @@ export const i18nInit = (lang = 'en') => `${FAKE_SRC};
   const data = ${JSON.stringify({ en: localeData('en'), [lang]: localeData(lang) })};
   const i18n = window.__makeFakeI18n(${JSON.stringify(lang)}, (l) => data[l] || {});
   let held;
-  Object.defineProperty(window, 'chrome', {
-    configurable: true,
-    get() { return held; },
-    set(v) { if (v && typeof v === 'object' && !v.i18n) v.i18n = i18n; held = v; },
-  });
+  try {
+    Object.defineProperty(window, 'chrome', {
+      configurable: true,
+      get() { return held; },
+      set(v) { if (v && typeof v === 'object' && !v.i18n) v.i18n = i18n; held = v; },
+    });
+  } catch (_) {
+    // Full Chromium builds (new headless and headed) define window.chrome as a
+    // non-configurable, writable data property, so it cannot be wrapped; only the
+    // headless shell, which has no window.chrome, takes the path above. Start it
+    // empty, as the wrapper did, and give any later stub without its own i18n the
+    // fake one through a hidden getter that answers only for the object currently
+    // at window.chrome. Differences from the wrapper: the in-operator finds i18n
+    // on every object, a stub's own i18n set to undefined stays undefined, and the
+    // fake is not an own key (Object.keys and JSON of a stub leave it out).
+    window.chrome = undefined;
+    Object.defineProperty(Object.prototype, 'i18n', {
+      configurable: true,
+      enumerable: false,
+      get() { return this === window.chrome ? i18n : undefined; },
+      set(v) { Object.defineProperty(this, 'i18n', { value: v, writable: true, configurable: true, enumerable: true }); },
+    });
+  }
 })();`;
 
 export async function installI18n(ctx, lang = 'en') {
